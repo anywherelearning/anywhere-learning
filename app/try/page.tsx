@@ -44,8 +44,11 @@ const MOMENTS: { src: string; guide: string; skill: string; alt: string; rot: nu
   { src: '/images/fall/party-planner-math-cover.jpg', guide: 'Party Planner Math', skill: 'budgets + fractions', alt: 'Kids at a table set for the Italian night they planned', rot: -3 },
   { src: '/images/fall/market-stall.jpg', guide: 'Market Stall Pitch', skill: 'pricing + persuasive writing', alt: 'A girl at her popcorn stand with a $2 sign she made', rot: 2 },
   { src: '/images/fall/community-service-business.jpg', guide: 'Marketing Campaign Creator', skill: 'persuasive writing + counting', alt: 'A boy at a table with the banner he made for his babysitting app', rot: -1.5 },
-  { src: '/images/fall/grow-it-eat-it.jpg', guide: 'Grow It, Eat It', skill: 'biology', alt: 'A girl planting tomatoes in pots on the deck', rot: 2.5 },
-  { src: '/images/fall/garden-plot-planner-cover.jpg', guide: 'Garden Plot Planner', skill: 'measuring + area', alt: 'A girl, her dad and her brother measuring the garden box they built', rot: -2 },
+  // Road trip + travel day match the Dec 2026 gas and Universal reel ads, so
+  // people who clicked those see that activity here. Photos from inside each
+  // guide (guides/assets), not every one is the cover.
+  { src: '/images/fall/road-trip-calculator-pump.jpg', guide: 'Road Trip Calculator', skill: 'gas money + route planning', alt: 'A girl filling the car with gas after working out what it would cost', rot: 2.5 },
+  { src: '/images/fall/travel-day.jpg', guide: 'Travel Day Itinerary Challenge', skill: 'schedules + time math', alt: 'A boy checking the day plan he made, on his phone at the theme park', rot: -2 },
   { src: '/images/fall/kitchen-math-v2.jpg', guide: 'Kitchen Math & Meal Planning', skill: 'servings + package prices', alt: 'A girl in a store aisle reading her own shopping list', rot: 1.5 },
 ];
 
@@ -162,14 +165,15 @@ export default async function TryPage() {
           <div className="mx-auto grid max-w-[1320px] items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
             <div className="text-center lg:order-1 lg:text-left">
               <Eyebrow center className="lg:!inline-flex">
-                {TRIAL_DAYS} days free &middot; Ages 6&ndash;14
+                {`${TRIAL_DAYS} days`}{' '} free &middot; Ages 6&ndash;14
               </Eyebrow>
-              <h1 className="mb-5 mt-4 font-display text-[clamp(2.4rem,5.4vw,4.6rem)] leading-[1.02] tracking-tight text-balance">
-                Real things. <span className="italic text-forest">Real learning.</span> Right at home.
+              <h1 className="mb-5 mt-4 font-display text-[clamp(2.2rem,4.6vw,3.9rem)] leading-[1.04] tracking-tight text-balance">
+                Real jobs for kids 6 to 14,{' '}
+                <span className="italic text-forest">with the math and writing already inside.</span>
               </h1>
               <p className="mx-auto mb-7 max-w-[520px] text-[17px] leading-[1.62] text-gray-600 text-pretty md:text-xl lg:mx-0">
-                120+ step-by-step activities you do together. Plan a party: that&apos;s budgets and fractions. Run a
-                stall: that&apos;s pricing and persuasive writing. Real school subjects, inside a real job.
+                120+ step-by-step jobs you do together. Plan a party: that&apos;s budgets and fractions. Run a stall:
+                that&apos;s pricing and persuasive writing.
               </p>
               <div className="mx-auto max-w-[460px] lg:mx-0">
                 <div className={`relative rounded-2xl border border-[#e7d3b0] bg-[#FBF3DC] px-5 pb-5 pt-6 text-left ${PAPER_SHADOW}`}>
@@ -239,6 +243,39 @@ export default async function TryPage() {
           </ScrollReveal>
         </section>
 
+        {/* ════════ 01b THE PROBLEM, in parents' own words (notes/VOICE-OF-PARENT.md) ════════ */}
+        <section className="bg-cream px-6 pb-20 md:px-16 md:pb-24">
+          <ScrollReveal>
+            <div className={`relative mx-auto max-w-[760px] -rotate-[0.4deg] bg-white px-7 pb-9 pt-10 md:px-12 ${PAPER_SHADOW}`}>
+              <Tape className="left-1/2 -translate-x-1/2 -rotate-2" />
+              <Eyebrow>Sound familiar?</Eyebrow>
+              <h2 className="mt-4 font-display text-[clamp(1.7rem,3.2vw,2.5rem)] leading-[1.08] tracking-tight text-balance">
+                If you feel like you&apos;re never doing enough with them,{' '}
+                <span className="italic text-forest">you&apos;re not alone.</span>
+              </h2>
+              <ul className="m-0 mt-6 list-none space-y-3 p-0 text-[17px] leading-[1.55] text-gray-700">
+                {[
+                  "They say they're bored, then go back to the screen.",
+                  "You do things for them because it's faster, and you know it.",
+                  'The kid who used to ask a hundred questions has gone quiet about learning.',
+                ].map((t) => (
+                  <li key={t} className="flex gap-3">
+                    <span aria-hidden="true" className="mt-[11px] h-1.5 w-1.5 flex-none rounded-full bg-[#C97B5C]" />
+                    <span>{t}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 text-[17px] leading-[1.65] text-gray-600">
+                Most of us are trying hard. What&apos;s usually missing is the next step: one real job, set up so your
+                kid does the thinking and you&apos;re right there beside them.
+              </p>
+              <p className="mt-3 text-[17px] font-semibold leading-[1.6] text-forest-dark">
+                That&apos;s what every guide in the library is.
+              </p>
+            </div>
+          </ScrollReveal>
+        </section>
+
         {/* ════════ 02 WHAT YOU GET ════════ */}
         <section className="px-6 py-20 md:px-16 md:py-24" style={{ background: '#F2EFE4' }}>
           <div className="mx-auto max-w-[1240px]">
@@ -248,10 +285,20 @@ export default async function TryPage() {
                 <h2 className="mt-4 font-display text-[clamp(1.8rem,3.4vw,2.75rem)] leading-[1.06] tracking-tight text-balance">
                   A map, a month, a record.
                 </h2>
-                <p className="mt-3 text-lg leading-[1.65] text-gray-600">
-                  No more deciding what to do. Each kid gets their own trail, you get a plan every month, and every
-                  activity you finish adds to what they&apos;ve learned.
-                </p>
+                <ul className="m-0 mt-4 list-none space-y-2.5 p-0 text-[17px] leading-[1.6] text-gray-600">
+                  {[
+                    ['The map', "picks the next activity for each kid, matched to their age and the time you have, so you're never stuck deciding what to do."],
+                    ['This Month', "gives the month one focus and a short list to choose from, so there's always something ready without you planning it."],
+                    ['The record', "fills itself in as you go, one per kid, so you can see what they've learned and show anyone who asks."],
+                  ].map(([b, t]) => (
+                    <li key={b} className="flex gap-3">
+                      <CheckIcon />
+                      <span>
+                        <strong className="font-semibold text-ink">{b}</strong> {t}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </ScrollReveal>
             <ScrollReveal delay={100}>
@@ -458,21 +505,39 @@ export default async function TryPage() {
               </p>
               <p className="mt-1 text-[14px] text-gray-500">About {m.priceMonthly} a month</p>
               <ul className="m-0 mt-6 list-none space-y-3 p-0 text-[15.5px] text-gray-700">
-                {[
-                  `${TRIAL_DAYS} days free, $0 today`,
-                  founder
-                    ? `Then ${m.priceYear}, locked in for life (new members pay $${POST_FOUNDER_PRICE_USD} after ${FOUNDER_RATE_CLOSES_LABEL})`
-                    : `Then ${m.priceYear}`,
-                  'Every guide, the map, the monthly plan and the record',
-                  'Basecamp: a live session with me every month',
-                  '14-day money-back guarantee on top',
-                ].map((t) => (
-                  <li key={t} className="flex gap-3">
-                    <CheckIcon />
-                    <span>{t}</span>
-                  </li>
-                ))}
+                <li className="flex gap-3">
+                  <CheckIcon />
+                  <span>
+                    <strong className="font-semibold text-ink">Everything in the library:</strong> all 120+ guides,
+                    the map, the monthly plan and the record
+                  </span>
+                </li>
               </ul>
+              <p className="mb-0 mt-6 text-[12px] font-semibold uppercase tracking-[0.16em] text-gold-dark">Also included</p>
+              <ul className="m-0 mt-3 list-none space-y-3 p-0 text-[15.5px] text-gray-700">
+                <li className="flex gap-3">
+                  <CheckIcon />
+                  <span>
+                    <strong className="font-semibold text-ink">Basecamp, live with me every month.</strong> 40 minutes
+                    on Zoom, the first Thursday of the month. Bring your questions, and kids are welcome for
+                    show-and-tell at the end. Replays are in your account.
+                  </span>
+                </li>
+                <li className="flex gap-3">
+                  <CheckIcon />
+                  <span>
+                    <strong className="font-semibold text-ink">A weekly pick.</strong>{' '}Once your membership starts,
+                    every week I send you one guide that&apos;s a good fit for this week, so you don&apos;t have to look.
+                  </span>
+                </li>
+              </ul>
+              <p className="mb-0 mt-6 border-t border-forest-dark/10 pt-5 text-[14.5px] leading-[1.6] text-gray-600">
+                {`${TRIAL_DAYS} days`}{' '} free, $0 today. Then {m.priceYear}
+                {founder
+                  ? `, locked in for life (new members pay $${POST_FOUNDER_PRICE_USD} after ${FOUNDER_RATE_CLOSES_LABEL})`
+                  : ''}
+                . 14-day money-back guarantee on top.
+              </p>
               <TrialButton className="mt-7 w-full">Start my free trial</TrialButton>
             </div>
             <p className="mt-5 text-center text-[14.5px] text-gray-600">
@@ -523,6 +588,16 @@ export default async function TryPage() {
               <p className="mt-[22px] text-[14.5px] text-cream/[0.62]">
                 $0 today &middot; then {m.priceYear} &middot; cancel anytime
               </p>
+              <div className="mx-auto mt-12 max-w-[560px] border-t border-cream/20 pt-8 text-left">
+                <p className="m-0 text-[16.5px] leading-[1.7] text-cream/[0.88]">
+                  <strong className="font-semibold text-cream">P.S.</strong> If you&apos;re not sure yet, start the{' '}
+                  {`${TRIAL_DAYS} days`}{' '} free and do one guide together this weekend. If it isn&apos;t right for your family,
+                  cancel before day {TRIAL_DAYS} and you pay nothing.
+                  {founder &&
+                    ` Join before ${FOUNDER_RATE_CLOSES_LABEL} and your ${m.price} a year stays ${m.price} for as long as you're a member.`}
+                </p>
+                <p className="mb-0 mt-3 font-display text-[22px] italic text-gold-light">Amelie</p>
+              </div>
             </ScrollReveal>
           </div>
         </section>
