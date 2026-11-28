@@ -101,6 +101,7 @@ export async function GET(req: NextRequest) {
       subId: subscriptions.id,
       userId: subscriptions.userId,
       stripeCustomerId: subscriptions.stripeCustomerId,
+      stripeSubscriptionId: subscriptions.stripeSubscriptionId,
       stripePriceId: subscriptions.stripePriceId,
       currentPeriodEnd: subscriptions.currentPeriodEnd,
       cancelAtPeriodEnd: subscriptions.cancelAtPeriodEnd,
@@ -144,6 +145,14 @@ export async function GET(req: NextRequest) {
   const results: { email: string; ok: boolean; error?: string }[] = [];
   for (const row of rows) {
     try {
+      // A member who picked "switch to monthly" on the cancel page has a
+      // subscription schedule moving them to $15/month at this renewal. The
+      // yearly renewal email would wrongly announce the annual charge.
+      const liveSub = await stripe.subscriptions.retrieve(row.stripeSubscriptionId);
+      if (liveSub.schedule) {
+        results.push({ email: row.email, ok: true, error: 'skipped: switching to monthly' });
+        continue;
+      }
       // Create a one-off billing-portal session so the "Manage my
       // membership" CTA in the email drops them straight into Stripe.
       const portal = await stripe.billingPortal.sessions.create({
@@ -202,13 +211,15 @@ export async function GET(req: NextRequest) {
     }
   }
 
-  const sent = results.filter((r) => r.ok).length;
+  const sent = results.filter((r) => r.ok && !r.error).length;
+  const skipped = results.filter((r) => r.ok && r.error).length;
   console.log(`[cron] renewal reminders: ${sent}/${rows.length} sent`);
 
   return NextResponse.json({
     matched: rows.length,
     sent,
-    failed: rows.length - sent,
+    skipped,
+    failed: rows.length - sent - skipped,
     results,
     grants,
     checkins,

@@ -34,7 +34,8 @@ import { stripe } from '@/lib/stripe';
 import { getClerk, findOrCreateClerkUser, generateSignInUrl, upsertUser } from '@/lib/member-provision';
 import { db } from '@/lib/db';
 import { users, subscriptions, stripeEvents, sentEmails, exitSurveys, mapPurchases, accessGrants } from '@/lib/db/schema';
-import { eq, and, ne, gt } from 'drizzle-orm';
+import { eq, and, ne, gt, desc } from 'drizzle-orm';
+import { EXIT_REASON_FRESH_MS, exitReasonLabel } from '@/lib/exit-reasons';
 import { subscribeAndTag, applyAndRemoveTags } from '@/lib/convertkit';
 import { metaMatchFromMetadata, sendMetaEvent } from '@/lib/meta-capi';
 import { FALL_OFFER, FALL_OFFER_PRICE_USD } from '@/lib/fall-offer';
@@ -78,6 +79,34 @@ function offerFirstYearPrice(offer: string | undefined, isFounder: boolean): str
 }
 
 /**
+ * The reason this person picked on the in-site cancel page, if they did so
+ * within the last day. Used to skip the email survey and to name the reason
+ * in the owner alert. Never throws.
+ */
+async function recentExitReason(email: string): Promise<string | undefined> {
+  try {
+    const rows = await db
+      .select({ reason: exitSurveys.reason })
+      .from(exitSurveys)
+      .where(
+        and(
+          eq(exitSurveys.email, email.toLowerCase()),
+          gt(exitSurveys.reasonAt, new Date(Date.now() - EXIT_REASON_FRESH_MS)),
+        ),
+      )
+      .orderBy(desc(exitSurveys.reasonAt))
+      .limit(1);
+    return rows[0]?.reason ?? undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function reasonLine(reason: string | undefined): string | null {
+  return reason ? `Reason picked on the cancel page: ${exitReasonLabel(reason) ?? reason}` : null;
+}
+
+/**
  * Create an exit-survey row for a cancellation email. Its uuid becomes the
  * opaque token in the email's one-tap reason links (no email address in
  * URLs). Best-effort: on failure the email simply omits the survey block.
@@ -87,6 +116,9 @@ async function createExitSurvey(
   kind: 'trial-cancel' | 'member-cancel',
   plan: 'annual' | 'monthly',
 ): Promise<string | undefined> {
+  // Already answered on the cancel page (/account/cancel) moments ago: don't
+  // ask the same question again in the email.
+  if (await recentExitReason(email)) return undefined;
   try {
     const rows = await db
       .insert(exitSurveys)
@@ -160,6 +192,7 @@ async function sendTrialCanceledOnce(
       '',
       `Email: ${user.email}`,
       `Plan: ${planLabel(planForPriceId(priceId))}`,
+      reasonLine(await recentExitReason(user.email)),
     ]);
   }
   let claimId: string | undefined;
@@ -1058,6 +1091,7 @@ async function upsertSubscriptionFromStripe(sub: Stripe.Subscription) {
       `Email: ${user.email}`,
       `Plan: ${planLabel(plan, sub.metadata?.offer)}`,
       `Access ends: ${shortDate(periodEnd)}`,
+      reasonLine(await recentExitReason(user.email)),
     ]);
     const firstName = await firstNameForClerkId(user.clerkId);
     const base = process.env.NEXT_PUBLIC_URL || 'https://anywherelearning.co';

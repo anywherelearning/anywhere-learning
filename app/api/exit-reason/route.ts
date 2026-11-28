@@ -16,11 +16,11 @@ import { db } from '@/lib/db';
 import { exitSurveys } from '@/lib/db/schema';
 import { subscribeAndTag } from '@/lib/convertkit';
 import { standardLimiter, checkRateLimit } from '@/lib/rate-limit';
+import { EXIT_REASON_KEYS } from '@/lib/exit-reasons';
 
 export const dynamic = 'force-dynamic';
 
-/** Must match EXIT_REASONS in emails/TrialCanceled.tsx. */
-const VALID_REASONS = new Set(['price', 'time', 'engagement', 'ages', 'other']);
+const VALID_REASONS = EXIT_REASON_KEYS;
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

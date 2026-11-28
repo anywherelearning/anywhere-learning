@@ -201,7 +201,7 @@ export default function AccountSettings({
                   so it's hidden while trialing. */}
               {member.isTrialing ? null : member.billingPortalAvailable ? (
                 <Link
-                  href="/api/billing/portal"
+                  href="/account/cancel"
                   className="font-body font-medium text-[13px] text-gray-500 no-underline hover:text-forest-dark transition-colors"
                 >
                   Cancel subscription
@@ -444,7 +444,7 @@ function FooterRow({ children }: { children: React.ReactNode }) {
  * ends the trial early (charges the saved card) so downloads unlock right away.
  */
 function TrialUpgradeCard({ member }: { member: Member }) {
-  const [working, setWorking] = useState<null | 'subscribe' | 'cancel' | 'resume'>(null);
+  const [working, setWorking] = useState<null | 'subscribe' | 'resume'>(null);
   const [error, setError] = useState<string | null>(null);
 
   const startsLabel = member.nextRenewalAt;
@@ -471,7 +471,7 @@ function TrialUpgradeCard({ member }: { member: Member }) {
 
   async function handleCancelToggle(resume: boolean) {
     setError(null);
-    setWorking(resume ? 'resume' : 'cancel');
+    setWorking('resume');
     try {
       const res = await fetch('/api/checkout/cancel-trial', {
         method: 'POST',
@@ -550,14 +550,12 @@ function TrialUpgradeCard({ member }: { member: Member }) {
           </button>
           <p className="m-0 mt-3 font-body text-[12.5px] text-gray-500">
             Not for you?{' '}
-            <button
-              type="button"
-              onClick={() => handleCancelToggle(false)}
-              disabled={working !== null}
-              className="bg-transparent border-0 p-0 font-body text-[12.5px] text-gray-500 underline decoration-gray-300 underline-offset-2 cursor-pointer hover:text-forest-dark disabled:opacity-60"
+            <Link
+              href="/account/cancel"
+              className="font-body text-[12.5px] text-gray-500 underline decoration-gray-300 underline-offset-2 hover:text-forest-dark"
             >
-              {working === 'cancel' ? 'Canceling…' : 'Cancel your trial'}
-            </button>
+              Cancel your trial
+            </Link>
             . You&apos;ll keep access until {startsLabel} and never be charged.
           </p>
         </div>

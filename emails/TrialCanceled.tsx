@@ -26,14 +26,9 @@ const baseUrl = process.env.NEXT_PUBLIC_URL || 'https://anywherelearning.co';
 const SITE = 'https://anywherelearning.co';
 const LOGO_CREAM = `${SITE}/email-logo-cream.png`;
 
-/** The one-tap exit-survey choices. Keys must match /api/exit-reason's allowlist. */
-export const EXIT_REASONS: Array<{ key: string; label: string }> = [
-  { key: 'price', label: 'It got too expensive' },
-  { key: 'time', label: 'We never found the time to use it' },
-  { key: 'engagement', label: "My kids didn't take to the activities" },
-  { key: 'ages', label: 'Not the right ages or stages for us' },
-  { key: 'other', label: 'Something else' },
-];
+/** The one-tap exit-survey choices (shared with the cancel page). */
+export { EXIT_REASONS } from '@/lib/exit-reasons';
+import { EXIT_REASONS } from '@/lib/exit-reasons';
 
 /**
  * Trial-canceled confirmation. Sent the moment a free trial is canceled
