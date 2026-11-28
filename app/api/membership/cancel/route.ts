@@ -11,7 +11,7 @@
  *                 members keep access until the end of what they paid for.
  *                 Same Stripe state the billing portal's "Cancel plan" sets,
  *                 so every existing webhook email/tag path still fires.
- *   - 'monthly' : annual paying members only (the "too expensive" fallback).
+ *   - 'monthly' : yearly plans, trial or paid (the "too expensive" fallback). Trials just swap price; paid:
  *                 Attaches a subscription schedule: the current annual period
  *                 runs out untouched, then the plan continues at the monthly
  *                 price. No charge or proration today. The schedule releases
@@ -102,11 +102,10 @@ export async function POST(req: NextRequest) {
 
   if (
     action === "monthly" &&
-    (isTrial || plan !== "annual" || row.status !== "active")
+    (plan !== "annual" || !["active", "trialing"].includes(row.status))
   ) {
     return json(409, {
-      error:
-        "Switching to monthly is only for yearly memberships that are already paid.",
+      error: "Switching to monthly is only for yearly memberships.",
     });
   }
 
@@ -117,7 +116,9 @@ export async function POST(req: NextRequest) {
       email,
       kind:
         action === "monthly"
-          ? "member-switch-monthly"
+          ? isTrial
+            ? "trial-switch-monthly"
+            : "member-switch-monthly"
           : isTrial
             ? "trial-cancel"
             : "member-cancel",
@@ -173,7 +174,58 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // action === 'monthly'
+    // action === 'monthly', free trial: nothing has been paid yet, so just
+    // swap the price. The trial end date stays put and the first charge on
+    // that date becomes $15 instead of the yearly price. First-year offer
+    // discounts (Black Friday, Skills Map owner, co-op...) were priced for the
+    // yearly plan, so they're dropped along with the offer tag that makes the
+    // trial-ending email quote a discounted yearly price.
+    if (isTrial) {
+      const item = live.items.data[0];
+      const sub = await stripe.subscriptions.update(row.subId, {
+        items: [{ id: item.id, price: STRIPE_PRICES.MEMBERSHIP_MONTHLY }],
+        proration_behavior: "none",
+        cancel_at_period_end: false,
+        discounts: "", // "" clears them; [] is ignored by Stripe
+        metadata: { offer: "" },
+      });
+      try {
+        await db
+          .update(subscriptions)
+          .set({
+            stripePriceId: STRIPE_PRICES.MEMBERSHIP_MONTHLY,
+            cancelAtPeriodEnd: false,
+            updatedAt: new Date(),
+          })
+          .where(eq(subscriptions.stripeSubscriptionId, row.subId));
+      } catch {
+        /* webhook will catch up */
+      }
+      try {
+        await sendOwnerAlertEmail({
+          subject: `Trial switched to monthly instead of canceling: ${email}`,
+          text: [
+            "A free trial was about to be canceled and switched to monthly instead.",
+            "",
+            `Email: ${email}`,
+            `Reason picked: ${exitReasonLabel(reason) ?? reason}`,
+            `Trial ends: ${row.periodEnd.toDateString()}`,
+            "Their first charge on that date is $15, then $15 a month.",
+          ].join("\n"),
+        });
+      } catch (err) {
+        console.warn("[membership/cancel] owner alert failed:", err);
+      }
+      const trialEnd = sub.trial_end
+        ? new Date(sub.trial_end * 1000)
+        : row.periodEnd;
+      return json(200, {
+        ok: true,
+        done: "monthly",
+        switchesOn: trialEnd.toISOString(),
+      });
+    }
+
     if (live.cancel_at_period_end) {
       // They canceled earlier and came back: undo that first, then schedule.
       await stripe.subscriptions.update(row.subId, {

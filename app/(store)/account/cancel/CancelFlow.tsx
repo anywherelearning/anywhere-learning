@@ -40,8 +40,7 @@ export default function CancelFlow({ subject }: { subject: CancelSubject }) {
   const [error, setError] = useState<string | null>(null);
 
   const what = subject.isTrial ? 'trial' : 'membership';
-  const canSwitchToMonthly =
-    !subject.isTrial && subject.plan === 'annual' && !subject.switchingToMonthly;
+  const canSwitchToMonthly = subject.plan === 'annual' && !subject.switchingToMonthly;
 
   if (subject.alreadyEnding && step === 'reason') {
     return (
@@ -135,14 +134,22 @@ export default function CancelFlow({ subject }: { subject: CancelSubject }) {
             Would monthly be easier?
           </h2>
           <p className="mt-3 mb-0 font-body text-[15.5px] leading-[1.6] text-gray-700">
-            Instead of canceling, you can switch to <strong className="text-forest-dark">${subject.monthlyPrice} a month</strong>{' '}
-            when your year ends on {subject.endsOn}. Nothing changes before then, and nothing is
-            charged today. After that, you can stop any month you like.
+            {subject.isTrial ? (
+              <>
+                Instead of canceling, you can switch to the{' '}
+                <strong className="text-forest-dark">${subject.monthlyPrice} a month</strong>
+                {` plan. Your trial carries on as normal, and on ${subject.endsOn} you'd pay $${subject.monthlyPrice} instead of the full year. After that, you can stop any month you like.`}
+              </>
+            ) : (
+              <>
+                Instead of canceling, you can switch to{' '}
+                <strong className="text-forest-dark">${subject.monthlyPrice} a month</strong>
+                {` when your year ends on ${subject.endsOn}. Nothing changes before then, and nothing is charged today. After that, you can stop any month you like.`}
+              </>
+            )}
           </p>
           <p className="mt-3 mb-0 font-body text-[13.5px] leading-[1.55] text-gray-500">
-            Over a full twelve months, monthly adds up to more than your {`$${subject.yearlyPrice} year`}.
-            It&apos;s the better fit if you&apos;d rather pay a little at a time, or you might only
-            need a few more months.
+            {`Over a full twelve months, monthly adds up to more than the $${subject.yearlyPrice} yearly plan. It's the better fit if you'd rather pay a little at a time, or you might only need a few months.`}
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <button type="button" className={primaryBtn} disabled={working !== null} onClick={() => submit('monthly')}>
@@ -215,8 +222,9 @@ export default function CancelFlow({ subject }: { subject: CancelSubject }) {
             You&apos;re switched to monthly
           </h2>
           <p className="mt-3 mb-0 font-body text-[15.5px] leading-[1.6] text-gray-700">
-            Nothing changes until {subject.endsOn}. From then on it&apos;s ${subject.monthlyPrice} a
-            month, and you can stop any month from your account.
+            {subject.isTrial
+              ? `Your trial carries on until ${subject.endsOn}. Then your first charge is $${subject.monthlyPrice}, and it's $${subject.monthlyPrice} a month after that. You can stop any month from your account.`
+              : `Nothing changes until ${subject.endsOn}. From then on it's $${subject.monthlyPrice} a month, and you can stop any month from your account.`}
           </p>
           <p className="mt-3 mb-0 font-body text-[15.5px] leading-[1.6] text-gray-700">
             I&apos;m really glad you&apos;re staying.
