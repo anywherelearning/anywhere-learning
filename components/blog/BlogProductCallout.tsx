@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { getFallbackProductBySlug } from '@/lib/fallback-products';
 import { MEMBERSHIP_PRICE_YEAR } from '@/lib/membership';
+import { SKILLS_MAP } from '@/lib/skills-map';
 
 interface BlogProductCalloutProps {
   /** The activity slug the post wants to highlight. Used to look up the product
@@ -16,14 +17,29 @@ export default function BlogProductCallout({ slug, context }: BlogProductCallout
   const product = getFallbackProductBySlug(slug);
   if (!product) return null;
 
-  // Every activity is included with the Membership.
-  const pitch = {
-    eyebrow: 'In the Membership',
-    body: context || product.shortDescription,
-    ctaLabel: 'Unlock with membership',
-    ctaHref: '/#membership',
-    priceLine: `${MEMBERSHIP_PRICE_YEAR} or $15/mo · 120+ activities`,
-  };
+  // Every activity is included with the Membership. The Skills Map is the one
+  // thing also sold on its own, so its card leads with the one-time purchase
+  // and keeps the membership as the second option.
+  const isSkillsMap = slug === SKILLS_MAP.slug;
+  const pitch = isSkillsMap
+    ? {
+        eyebrow: 'Parent guide',
+        body: context || product.shortDescription,
+        ctaLabel: 'Get the Skills Map',
+        ctaHref: `/shop/${SKILLS_MAP.slug}`,
+        priceLine: `$${SKILLS_MAP.priceUsd} one-time · also in the membership`,
+        secondaryLabel: 'Or get it with the membership',
+        secondaryHref: '/#membership',
+      }
+    : {
+        eyebrow: 'In the Membership',
+        body: context || product.shortDescription,
+        ctaLabel: 'Unlock with membership',
+        ctaHref: '/#membership',
+        priceLine: `${MEMBERSHIP_PRICE_YEAR} or $15/mo · 120+ activities`,
+        secondaryLabel: 'See the activity',
+        secondaryHref: `/shop/${product.slug}`,
+      };
 
   return (
     // Standard vertical margin. The injector (lib content-blocks pipeline)
@@ -84,10 +100,10 @@ export default function BlogProductCallout({ slug, context }: BlogProductCallout
             </span>
           </div>
           <Link
-            href={`/shop/${product.slug}`}
+            href={pitch.secondaryHref}
             className="tap mt-3 text-[13px] font-semibold text-forest-dark hover:text-forest transition-colors"
           >
-            See the activity &rarr;
+            {pitch.secondaryLabel} &rarr;
           </Link>
         </div>
       </div>
