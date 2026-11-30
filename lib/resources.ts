@@ -2114,13 +2114,16 @@ const resources: ResourcePage[] = [
   {
     slug: 'life-skills-for-kids',
     title: 'Life Skills for Kids by Age: What to Teach and When',
-    metaDescription: 'Life skills for kids by age, 6 to 14: what each skill is, why it matters, and what it looks like when kids actually have it. From a former teacher.',
+    seoTitle: 'Essential Life Skills for Kids by Age (6 to 14)',
+    metaDescription: 'Essential life skills for kids by age, 6 to 14: an at-a-glance chart, a checklist for ages 6, 8, 10, 12 and 14, and what it looks like in a real family.',
     excerpt: 'The essential life skills every child needs, organized by age group. What each skill is, why it matters developmentally, and what it looks like when kids actually have it.',
     topic: 'future-ready-skills',
     publishedAt: '2026-03-21',
-    dateModified: '2026-09-07',
+    dateModified: '2026-11-30',
     keywords: [
       'life skills for kids by age',
+      'essential life skills for kids',
+      'life skills activities for kids by age',
       'essential life skills kids should know',
       'life skills checklist kids',
       'teaching life skills at home',
@@ -2136,11 +2139,18 @@ const resources: ResourcePage[] = [
     heroImage: '/images/life-skills-garden-bed-hero.jpeg',
     heroImageAlt: 'Two kids working together to fill a raised garden bed with soil',
     content: [
-      { type: 'summary', text: 'Life skills are the practical, emotional, and cognitive abilities kids need to function independently and thrive in the real world. They include everything from cooking and money management to emotional regulation, critical thinking, and communication. Research consistently shows these skills matter more for long-term success than academic performance alone, and the best way to teach them is through everyday life, not worksheets.' },
+      { type: 'summary', text: 'Life skills are the practical, emotional and thinking abilities kids need to run their own day and, eventually, their own life: cooking, money, getting around, handling feelings, solving problems and getting along with people. Kids build them through real responsibility, a little more each year, and the same real tasks carry math, reading and writing along with them. This guide shows what to expect at each age from 6 to 14.' },
 
-      { type: 'paragraph', text: 'Ask most parents what they want for their kids and the answer is some version of the same thing: I want them to be capable, confident, and able to handle life. Not just academically. Actually handle life. Cook a meal, manage money, resolve a conflict, think critically, bounce back from failure, talk to a stranger without falling apart.' },
-      { type: 'paragraph', text: 'The problem is that none of those skills show up on a report card. Schools spend years on algebra and essay structure but almost no time on emotional regulation, financial literacy, or how to have a hard conversation. So the job falls to parents. And most of us are figuring it out as we go.' },
+      { type: 'paragraph', text: 'Ask most parents what they want for their kids and you hear some version of the same thing: I want them to be capable and confident, able to handle real life. Cook a meal, manage some money, sort out a disagreement with a friend, bounce back when something goes wrong, talk to an adult they don\'t know.' },
+      { type: 'paragraph', text: 'Most of those skills only grow with practice, and practice needs real chances: a real job in the kitchen, real money to manage, a real problem that is theirs to solve. Those chances don\'t show up on their own in a busy week, so this guide lays out what to aim for at each age, with a quick chart, the detail by age band, and a checklist you can use.' },
       { type: 'paragraph', text: 'This guide breaks down the life skills kids actually need, organized by age: what each one is, why it matters, and what it looks like when a child has it. If you are looking for hands-on ideas for building these skills, our [real-world learning guide](/guides/real-world-learning) covers the how. You can also download our free [Capable Kid Guide](/guides/capable-kid), an age-by-age skills checklist you can keep on the fridge.' },
+      { type: 'heading', level: 2, text: 'Life skills by age at a glance' },
+      { type: 'table', caption: 'Life skills for kids by age: a starting point, since every child grows at their own pace', headers: ['Age', 'Around the house', 'Money', 'Getting around', 'People and feelings'], rows: [
+        ['6 to 7', 'Dresses, tidies toys, sets the table, helps cook', 'Counts coins, saves for one small thing', 'Knows their address and a parent\'s phone number', 'Names feelings, asks for help, takes turns'],
+        ['8 to 9', 'Folds laundry, sweeps, makes a simple snack', 'Pays at the till and checks the change', 'Orders for themselves, asks a shop clerk for help', 'Sorts out a small fight with a friend using words'],
+        ['10 to 11', 'Cooks a simple meal, does their own laundry', 'Manages an allowance and a savings goal', 'Packs their own bag, walks to familiar places', 'Handles disappointment without losing the whole day'],
+        ['12 to 14', 'Plans and cooks a family meal, small repairs', 'Budgets a week of meals, earns their own money', 'Takes the bus, books an appointment by phone', 'Has a hard conversation, sets a boundary'],
+      ]},
 
       { type: 'heading', level: 2, text: 'What counts as a life skill?' },
       { type: 'paragraph', text: 'Life skills go way beyond chores and cooking. They fall into a few big categories, and kids need all of them, not just the practical ones.' },
@@ -2156,10 +2166,10 @@ const resources: ResourcePage[] = [
       ]},
       { type: 'paragraph', text: 'These categories are not independent. They stack. Emotional regulation makes critical thinking possible. Communication makes conflict resolution possible. Practical competence builds the confidence that makes social risk-taking possible. A child who can do their own laundry but falls apart at the first sign of conflict is missing emotional skills. A child who stays calm in a disagreement but cannot cook a meal or manage ten dollars is missing practical skills. The goal is the whole picture, not just the convenient parts.' },
 
-      { type: 'heading', level: 2, text: 'Why life skills matter as much as academics' },
-      { type: 'paragraph', text: 'There is a growing body of research showing that life skills predict long-term outcomes better than academic performance. The [OECD\'s Future of Education and Skills 2030 project](https://www.oecd.org/en/about/projects/future-of-education-and-skills-2030.html) identifies self-regulation, collaboration, creative thinking, and responsibility as core competencies for the future. [Harvard\'s Center on the Developing Child](https://developingchild.harvard.edu/resource-guides/guide-executive-function/) names executive function skills (planning, focus, self-control, flexibility) as the foundation for everything else a child will learn.' },
-      { type: 'paragraph', text: 'The [World Economic Forum\'s Future of Jobs Report 2025](https://www.weforum.org/publications/the-future-of-jobs-report-2025/) lists analytical thinking, resilience, flexibility, creative thinking, and curiosity among the top skills employers need. Not one of those is a school subject. They are life skills, built through practice, not worksheets.' },
-      { type: 'paragraph', text: 'This does not mean academics do not matter. It means academics alone are not enough. A child who reads well, thinks critically, manages their emotions, and can cook dinner is better prepared for adulthood than a child who only reads well.' },
+      { type: 'heading', level: 2, text: 'Life skills and academics grow in the same tasks' },
+      { type: 'paragraph', text: 'Researchers and employers keep landing on the same list. The [OECD\'s Future of Education and Skills 2030 project](https://www.oecd.org/en/about/projects/future-of-education-and-skills-2030.html) identifies self-regulation, collaboration, creative thinking, and responsibility as core competencies for the future. [Harvard\'s Center on the Developing Child](https://developingchild.harvard.edu/resource-guides/guide-executive-function/) names executive function skills (planning, focus, self-control, flexibility) as the foundation for everything else a child will learn.' },
+      { type: 'paragraph', text: 'The [World Economic Forum\'s Future of Jobs Report 2025](https://www.weforum.org/publications/the-future-of-jobs-report-2025/) lists analytical thinking, resilience, flexibility, creative thinking, and curiosity among the top skills employers need. They\'re built through practice, the same way reading and math are.' },
+      { type: 'paragraph', text: 'The good news is that you don\'t have to choose. Planning a party on a budget is math. Writing a trip plan someone else can follow is writing. Cooking dinner for the family is fractions, timing and reading a recipe. When kids do real things, the academics come along with the life skills.' },
 
       { type: 'heading', level: 2, text: 'Life skills for kids ages 0 to 6' },
       { type: 'paragraph', text: 'Between birth and age six, the brain forms more neural connections than at any other time in life. This is not the age for formal instruction. It is the age when emotional patterns, physical habits, and social instincts are being wired in through everyday experience. What looks like "just playing" is actually the most intensive skill-building period your child will ever go through.' },
@@ -2197,6 +2207,20 @@ const resources: ResourcePage[] = [
       { type: 'paragraph', text: 'Digital literacy is no longer a separate category from "real" literacy. It is literacy. In 2026, the ability to evaluate whether a source is credible, to use AI as a thinking tool without outsourcing your judgment, to understand that your digital footprint is permanent, and to recognize when technology is affecting your mental health, these are not optional enrichment skills. They are survival skills. Banning technology from your teen\'s life does not build digital literacy any more than banning books builds reading skills. The skill is judgment: knowing when to use a tool, when to put it down, and how to tell the difference between information and manipulation.' },
       { type: 'tip', title: 'The 11-16+ priority', text: 'Three things that matter most: give them real responsibility with real consequences (not simulations), have honest conversations about hard topics (money, relationships, failure, identity), and let them manage something meaningful on their own (a schedule, a budget, a commitment). The goal is a teen who arrives at adulthood having already practiced the hard parts.' },
 
+      { type: 'heading', level: 2, text: 'What this looks like at our house' },
+      { type: 'paragraph', text: 'My kids are 13 and 10, and none of this came from lessons about life skills. It came from jobs that are actually theirs:' },
+      { type: 'list', ordered: false, items: [
+        'Each of them finds a recipe every week and cooks it. They also bake snacks for the family, usually doubling the recipe.',
+        'My son takes the city bus on his own to his activities. My daughter rides with him or a friend.',
+        'They pack their own bags for day trips. My daughter still gets a quick last check from me; my son is fully on his own.',
+        'They plan their own sleepovers from start to finish.',
+        'They buy birthday and Christmas presents with their own money, and they set the budget themselves.',
+        'My daughter runs a bottle and can refund business, and she hired her brother.',
+        'My son is building a small business making websites for local businesses that don\'t have one. The pitch, the pricing and the emails are all his.',
+        'When we travel, they talk for their dad in Spanish: in taxis, shuttles and shops.',
+      ]},
+      { type: 'paragraph', text: 'Each one started as one small job and grew from there. That is really the whole method: pick one skill, hand it over, and let it be theirs.' },
+
       { type: 'heading', level: 2, text: 'How life skills actually develop' },
       { type: 'paragraph', text: 'Life skills do not develop through instruction. They develop through experience, repetition, and gradually increasing independence. Understanding how this process works helps you recognize real skill-building when you see it, even when it does not look like "learning."' },
       { type: 'paragraph', text: 'The developmental science is clear on three things:' },
@@ -2216,7 +2240,7 @@ const resources: ResourcePage[] = [
         'Self-management: planning, focus, follow-through, and the ability to start hard things independently',
         'Adaptability: handling change, recovering from failure, adjusting plans when things go wrong',
       ]},
-      { type: 'paragraph', text: 'Notice what is not on that list: memorizing facts, completing worksheets, getting high test scores. Those things have their place. But they are not what prepares a child for the world they are actually going to live in.' },
+      { type: 'paragraph', text: 'Notice that every skill on that list grows through doing. Kids build them the same way they build reading: a little practice, often, with something real at stake.' },
       { type: 'pull-quote', text: 'A child who reads well, thinks critically, manages their emotions, and can cook dinner is better prepared for adulthood than a child who only reads well.' },
 
       { type: 'heading', level: 2, text: 'Common mistakes parents make with life skills' },
@@ -2224,13 +2248,14 @@ const resources: ResourcePage[] = [
         'Skipping emotional skills because they do not look like "learning." Emotional regulation is not a soft add-on. It is the foundation. A child who cannot manage frustration will struggle with every practical, social, and cognitive skill on this list, regardless of how many chores they can do.',
         'Confusing compliance with competence. A child who does chores because you told them to is obedient. A child who notices the kitchen is dirty and cleans it without being asked is competent. These are different skills with different developmental roots.',
         'Waiting too long to start. If your 12-year-old has never cooked a meal or done laundry, start today. The research on developmental windows does not mean it is too late. It means the earlier you start, the more naturally the skills take root.',
-        'Overweighting academic skills. A child who reads above grade level but cannot manage their own emotions, handle money, or resolve a conflict with a peer has significant skill gaps. Life skills and academic skills are not in competition. But when parents have limited time, they almost always prioritize academics. The research says that is backwards.',
+        'Waiting until they are older. Cooking, money and getting around often get pushed to "later", and later arrives fast. A 9-year-old who cooks one simple meal a week has a head start that is hard to catch up on at 15.',
         'Treating all skills as equal. They are not. Emotional regulation, critical thinking, and communication are force multipliers, they make every other skill easier to develop. If you have to choose where to focus, start there.',
         'Rescuing instead of scaffolding. There is a difference between supporting a child through a hard moment and solving it for them. Every time you rescue, you rob them of the experience that builds the skill. The goal is to be present without being in control.',
       ]},
 
       { type: 'heading', level: 2, text: 'A life skills checklist by age' },
       { type: 'paragraph', text: 'This is a starting point, not a rigid standard. Every child develops differently. Use it as a guide for what to aim for, not a scorecard. If you would rather know where your own kid stands, [the free life skills quiz](/quiz) takes two minutes and names the one skill to work on next.' },
+      { type: 'paragraph', text: 'Want it on paper? The free [life skills checklist](/ideas/life-skills-ideas) has 28 skills to tick off, and [chores by age](/ideas/chores-by-age-ideas) has 30 chores from age 2 to 14.' },
       { type: 'heading', level: 3, text: 'By age 6' },
       { type: 'list', ordered: false, items: [
         'Can name basic emotions and ask for help when upset',
@@ -2238,6 +2263,14 @@ const resources: ResourcePage[] = [
         'Helps with simple household tasks (setting table, putting toys away, feeding pets)',
         'Can follow a simple two-step routine independently',
         'Uses words to express needs and resolve small conflicts',
+      ]},
+      { type: 'heading', level: 3, text: 'By age 8' },
+      { type: 'list', ordered: false, items: [
+        'Folds their own laundry and puts it away',
+        'Makes a simple snack or breakfast on their own',
+        'Pays for something at a store and checks the change',
+        'Orders for themselves at a restaurant',
+        'Tries three things before asking for help',
       ]},
       { type: 'heading', level: 3, text: 'By age 10' },
       { type: 'list', ordered: false, items: [
@@ -2249,6 +2282,15 @@ const resources: ResourcePage[] = [
         'Can plan and pack for an overnight trip',
         'Asks "how do you know?" when hearing a claim',
       ]},
+      { type: 'heading', level: 3, text: 'By age 12' },
+      { type: 'list', ordered: false, items: [
+        'Cooks a few simple meals start to finish',
+        'Does their own laundry from start to finish',
+        'Saves toward a goal over several weeks',
+        'Packs for a trip and gets around a familiar area alone',
+        'Makes a phone call to book something',
+      ]},
+      { type: 'paragraph', text: 'For more on this age, see [10 life skills kids need before 12](/blog/life-skills-before-12).' },
       { type: 'heading', level: 3, text: 'By age 14' },
       { type: 'list', ordered: false, items: [
         'Can plan and cook a meal for the family',
@@ -2263,9 +2305,11 @@ const resources: ResourcePage[] = [
 
       { type: 'faq', items: [
         { question: 'What are life skills for kids?', answer: 'Life skills are the practical abilities a child needs to run their own day and, eventually, their own life: feeding themselves, handling money, managing time, speaking up, solving a problem without an adult, and recovering when something goes wrong. They are learned by doing real tasks with real stakes, not by being told about them. This guide sorts them by the age a kid can realistically own each one.' },
+        { question: 'What life skills should a 6-year-old have?', answer: 'At 6, most kids can dress themselves, brush their teeth with reminders, help set the table, put toys away, name how they feel and ask for help. They can also learn their address and a parent\'s phone number. Keep it to small, real jobs they can finish.' },
         { question: 'What life skills should a 10-year-old know?', answer: 'By age 10, most kids should be able to cook a simple meal, do laundry, manage a small amount of money, resolve peer conflicts without adult scripting, handle disappointment, pack for a trip independently, and ask basic critical thinking questions about the information they encounter.' },
         { question: 'How do I teach life skills without a curriculum?', answer: 'Include your child in real life: cook together, budget together, fix things together. Give them real responsibility with real consequences. Ask questions instead of giving answers. And let them fail in safe environments where the stakes are low enough to learn from.' },
         { question: 'What are the most important life skills for kids?', answer: 'Research consistently points to emotional regulation, critical thinking, communication, self-management, and adaptability as the skills most predictive of long-term success. Practical skills like cooking and money management matter too, but the emotional and cognitive foundations come first.' },
+        { question: 'What life skills should a 14-year-old have?', answer: 'By 14, most kids can plan and cook a family meal, do their own laundry, manage their own schedule, budget money they earn or receive, take the bus or book an appointment, have a hard conversation, and look after themselves safely for a day or two.' },
         { question: 'Is it too late to start teaching life skills to my teenager?', answer: 'No. Teens learn fast when given real responsibility. Start with one area (cooking, budgeting, scheduling) and build from there. The key is real stakes: let them manage actual money, plan actual events, and experience actual consequences.' },
         { question: 'How do life skills fit into everyday family life?', answer: 'Life skills are the easiest thing to teach at home because they happen through everyday life. Cooking is math, science, and reading. Budgeting is financial literacy. Planning a trip is geography, logistics, and project management. Whether you homeschool or your kids go to school, you do not need a separate "life skills" time slot. Just include your kids in the real stuff.' },
         { question: 'What life skills should kids know before leaving home?', answer: 'Before leaving home, teens should be able to cook basic meals, do laundry, manage a budget, schedule their own appointments, navigate transportation, handle basic home repairs, communicate professionally (email, phone calls), resolve conflicts without a mediator, and manage their own health and hygiene independently.' },

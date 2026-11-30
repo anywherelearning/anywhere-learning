@@ -119,7 +119,9 @@ export function getArticleBodyText(content: ContentBlock[]): string {
       return '';
     })
     .filter(Boolean)
-    .join(' ');
+    .join(' ')
+    // Structured data is plain text: keep link words, drop the [..](url) markup.
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 }
 
 /* ─── Inline Markdown Link Parser ─── */

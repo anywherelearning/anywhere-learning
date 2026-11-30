@@ -274,7 +274,7 @@ export default async function ResourceDetailPage({ params }: ResourcePageProps) 
     mainEntity: faqItems.map((item) => ({
       '@type': 'Question',
       name: item.question,
-      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      acceptedAnswer: { '@type': 'Answer', text: item.answer.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') },
     })),
   } : null;
 
