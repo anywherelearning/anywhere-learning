@@ -9723,6 +9723,97 @@ const posts: BlogPost[] = [
     relatedSlugs: ['worldschooling-el-salvador', 'worldschool-day-structure', 'homeschool-while-traveling', 'siblings-worldschooling-bond', 'slow-travel-over-bucket-list', 'choosing-worldschool-destinations'],
   },
   {
+    slug: 'travel-journal-ideas-for-kids',
+    title: 'Travel Journal Ideas for Kids: 7 Projects Beyond the Notebook',
+    seoTitle: 'Travel Journal Ideas for Kids: 7 Real Projects',
+    excerpt: 'A notebook is a fine start, but kids remember a trip best when they make something real out of it: a review scored out of 100, a page on a family website, an illustrated map, a talk show. Seven travel journal projects from our two winters on the road, and what each one teaches.',
+    metaDescription: 'Travel journal ideas for kids 6 to 14 that go past the notebook: country reviews, an illustrated map, a travel website, audiobooks, songs and a talk show.',
+    hook: 'At the end of every trip, my kids score the country out of 100. Panama got 81.',
+    category: 'travel-worldschool',
+    pillarSlug: 'worldschooling-guide',
+    publishedAt: '2026-11-30',
+    keywords: ['travel journal ideas for kids', 'travel journal for kids', 'kids travel journal prompts', 'travel projects for kids', 'worldschooling projects', 'what to do with kids while traveling', 'travel writing for kids', 'family travel journal'],
+    readTimeMinutes: 10,
+    author: amelie,
+    recommendedProduct: 'my-review-column',
+    draft: true,
+    heroImage: '/images/travel-journal-costa-rica-map-hero.jpeg',
+    heroImageAlt: 'A boy presenting a hand-drawn illustrated map of Costa Rica with its food, volcano, animals, flag and facts, taped to a railing with green hills behind',
+    content: [
+      { type: 'summary', text: 'A travel journal for kids does not have to be a notebook. The projects that stick are the ones kids make for a real audience: a review of the country scored out of 100, an illustrated map, a page on a family travel website, a story set where you are, a song, a talk show. Each one turns what they saw into writing, math, research and speaking, and gives them something they will want to look at again years later.' },
+
+      { type: 'paragraph', text: 'Most travel journal advice is about the notebook: prompts, stickers, ticket stubs. That is a lovely start, and for some kids it is enough. For a lot of kids, though, the notebook ends up at the bottom of the bag by day four.' },
+      { type: 'paragraph', text: 'What worked for us was giving every trip a project with an audience. Something the kids would show someone, read out loud or publish. Over two winters in Central America, these are the seven that worked, what each one teaches, and how to start one on your next trip, even if it is a weekend away.' },
+
+      { type: 'heading', level: 2, text: '1. Score the country out of 100' },
+      { type: 'paragraph', text: 'At the end of every trip, my kids write a review of the country, scored out of 100. There are ten categories worth ten points each, and every point they take off needs a reason. Panama got 81. The mosquitoes cost it a point. The 15 km taxi ride for $4 made it into the review too.' },
+      { type: 'paragraph', text: 'It sounds like a game, and it is, but look at what is inside it: choosing fair categories, defending a number with evidence, comparing prices with home, and writing an opinion someone else could disagree with. We did the same with every ride at Disney.' },
+      { type: 'tip', title: 'How to start', text: 'Agree on the categories together before the trip (food, nature, people, getting around, value for money...), so the scoring feels fair. Kids score separately, then compare. The interesting part is always where they disagree.' },
+      { type: 'product-callout', slug: 'my-review-column', pinned: true, context: 'My Review Column turns this into a full project: a blind taste test, a rating system your kid invents, then real reviews with an opinion, a reason, proof and one fair downside.' },
+
+      { type: 'heading', level: 2, text: '2. Draw an illustrated map of the country' },
+      { type: 'paragraph', text: 'In Costa Rica, my son made a big hand-drawn map of the country and presented it on video. Everything he learned went on it: the food (gallo pinto, chifrijo, batidos), what grows there, the Irazú volcano and its height, the waterfalls, the forests and beaches, and a fact box with the population, the size, the seasons, the language and the capital.' },
+      { type: 'paragraph', text: 'A map like this is geography, research and design on one page. They have to decide what matters enough to make the cut, find the numbers, and fit it all in a space that still reads. Presenting it out loud afterwards is the part that shows you how much actually stuck.' },
+
+      { type: 'heading', level: 2, text: '3. Publish a page on a family travel website' },
+      { type: 'paragraph', text: 'Last winter we made a simple family travel website, and each kid published a page about every country. In Panama, my son wrote about the canal and Monkey Island. My daughter wrote about the wildlife in Soberanía National Park and how Panamanians celebrate Christmas.' },
+      { type: 'paragraph', text: 'Knowing someone will read it changes everything. A kid writing for grandparents and friends picks a topic they care about, does the research and fixes the mistakes before publishing, because now it matters. A free website builder is plenty, and a shared document or email to the family works too.' },
+      { type: 'product-callout', slug: 'mini-magazine-creator', pinned: true, context: 'Prefer paper? Mini Magazine Creator walks your kid through planning, writing and laying out a real magazine for real readers.' },
+
+      { type: 'heading', level: 2, text: '4. Write a story set where you are' },
+      { type: 'paragraph', text: 'In Florida, each kid wrote a story set in the places we were visiting. One was about a mysterious house in the Keys, the other about baby sea turtles hatching. Then they recorded them as narrated audiobooks, with a picture for every scene.' },
+      { type: 'paragraph', text: 'A real setting gives a story something to hold on to. They use the street names, the weather, the animals and the details they noticed that week, and recording it adds reading out loud with expression, which is harder than it looks.' },
+      { type: 'product-callout', slug: 'adventure-story-map', pinned: true, context: 'Adventure Story Map helps your kid build a story around a real map, place by place, before writing a word.' },
+
+      { type: 'heading', level: 2, text: '5. One story, two points of view' },
+      { type: 'paragraph', text: 'In Panama City, my two wrote a book together about the same made-up treasure hunt in Santa Catalina, but each told it from their own point of view. They illustrated it and recorded the narration. Same events, two completely different stories.' },
+      { type: 'paragraph', text: 'This one is great for siblings who travel together and see the same things differently. It is perspective-taking in a very concrete way, and it makes kids notice that the way you tell something changes what the reader thinks happened.' },
+
+      { type: 'heading', level: 2, text: '6. Turn what they learned into a song' },
+      { type: 'paragraph', text: 'In El Salvador, each kid wrote an informative text about the country, then turned it into a song: a tune everyone knows with brand new lyrics, sung to teach the rest of the family.' },
+      { type: 'paragraph', text: 'Fitting facts into a melody is surprisingly hard. Every line has to be short, true and the right number of syllables, so they cut, choose and rewrite far more than they would for a paragraph. And the facts stick, for them and for whoever has to listen to it twenty times.' },
+
+      { type: 'heading', level: 2, text: '7. Host a talk show about the trip' },
+      { type: 'paragraph', text: 'Our travel website ends with a family talk show about the trip, with my son as the host and my daughter as his guest.' },
+      { type: 'image', src: '/images/travel-journal-talk-show.jpeg', alt: 'A boy and a girl sitting in wicker chairs facing each other, filming a talk-show style interview about their trip, palm trees outside the window behind them', caption: 'The end-of-trip talk show, with my son as the host.' },
+      { type: 'paragraph', text: 'An interview is speaking, listening and thinking on your feet at the same time. Writing good questions is the real skill: "Did you like it?" gets one word, while "What surprised you the most?" gets a story.' },
+
+      { type: 'heading', level: 2, text: 'And this year: a camera' },
+      { type: 'paragraph', text: 'This winter, the kids started photography lessons, and we bought them a digital camera. They are learning to use it properly and to make a great photo, not just take one. A photo journal with one picture a day and a line about why they took it might be the next project on this list.' },
+
+      { type: 'heading', level: 2, text: 'How to make a travel journal project work' },
+      { type: 'list', ordered: false, items: [
+        'One project per trip or per country. More than that and none of them gets finished.',
+        'Give it an audience: grandparents, friends, the family at dinner. That is what makes kids care about getting it right.',
+        'Let them pick the topic inside the project. The best pages come from what caught their attention, not what you think they should cover.',
+        'Finish it before you leave, or within a week of getting home. After that, the memories fade and so does the motivation.',
+        'You help with the planning and the tech. The words, the choices and the drawings are theirs.',
+      ]},
+
+      { type: 'heading', level: 2, text: 'Which project for which age' },
+      { type: 'heading', level: 3, text: 'Ages 6 to 8' },
+      { type: 'paragraph', text: 'The illustrated map and the country score work well, with you writing down what they say. A song with simple lyrics is perfect at this age. Keep it to one sitting or two.' },
+      { type: 'heading', level: 3, text: 'Ages 9 to 11' },
+      { type: 'paragraph', text: 'A story set where you are, the two-perspective book or a page on the family website. They can research, write a full page and record themselves reading it.' },
+      { type: 'heading', level: 3, text: 'Ages 12 to 14' },
+      { type: 'paragraph', text: 'Hand them the bigger formats: running the family website, hosting the talk show, a map with real numbers on it, or a review with all ten categories argued properly.' },
+
+      { type: 'heading', level: 2, text: 'No trip? It works at home too' },
+      { type: 'paragraph', text: 'Every one of these works for a weekend away, a visit to the grandparents or your own town. Score a museum out of 100. Draw a map of your neighbourhood with the best snack, the best tree and the scariest dog. Interview a grandparent about a trip they took. The point is the same: something real to make, and someone real to show it to.' },
+
+      { type: 'paragraph', text: 'If you want projects like these ready to go, with steps, examples and levels for different ages, that is what the Anywhere Learning membership is for: 120+ real-world activities for ages 6 to 14 that work at home or on the road.' },
+
+      { type: 'faq', items: [
+        { question: 'What should kids write in a travel journal?', answer: 'Kids can write a daily line about what surprised them, but they stay more motivated with a project that has an audience: a review of the place scored out of 100, a page for a family website, a story set where they are, or questions for an interview. Give them one clear thing to make per trip.' },
+        { question: 'How do you make a travel journal fun for kids?', answer: 'Turn it into something they will show someone. Scoring a country out of 100, drawing an illustrated map, writing a song about the place or hosting a talk show about the trip all feel like play, and each one has real writing, research and speaking inside it.' },
+        { question: 'What age can kids start a travel journal?', answer: 'Kids as young as 6 can do one, with you writing down what they say. Drawing a map, scoring the trip and making up a song work well at 6 to 8. From 9, most kids can research and write a full page, and from 12 they can run a bigger project like a website or an interview.' },
+        { question: 'Do kids need a special travel journal notebook?', answer: 'No. A plain notebook, a free website builder, a phone for recording or a big sheet of paper for a map is all you need. The project matters more than the notebook.' },
+        { question: 'Can kids do a travel journal without traveling far?', answer: 'Yes. Every project works for a weekend trip, a visit to family or your own town: score a museum out of 100, map your neighbourhood, or interview a grandparent about a trip they took.' },
+      ]},
+    ],
+    relatedSlugs: ['kids-learning-a-language-while-traveling', 'worldschooling-el-salvador', 'homeschool-while-traveling', 'worldschool-day-structure', 'road-trip-math', 'real-world-writing-for-kids'],
+  },
+  {
     slug: 'plan-a-party-math-kids',
     title: "Using Math to Plan a Party: A Kids' Project With a Budget",
     excerpt: 'Hand your kid the guest list and a fixed budget, and planning a party turns into multiplication, division, recipe scaling, price comparison and budgeting, with a deadline they actually care about. How to run it at home, step by step, for ages 6 to 14.',
