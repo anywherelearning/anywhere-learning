@@ -54,12 +54,13 @@ export async function generateMetadata({ searchParams }: BlogPageProps): Promise
     // The main blog title is absolute so the site suffix doesn't push it
     // past the SERP cutoff; category and page titles keep the suffix.
     title: title === BLOG_TITLE ? { absolute: BLOG_TITLE } : title,
-    description: BLOG_DESCRIPTION,
+    description: cat ? blogCategories[cat].description : BLOG_DESCRIPTION,
     alternates: { canonical },
     openGraph: {
       title: `${title} | Anywhere Learning`,
-      description:
-        'Practical homeschool ideas, worldschool inspiration, low-prep activities, and deschooling tips for families raising future-ready kids.',
+      description: cat
+        ? blogCategories[cat].description
+        : 'Practical homeschool ideas, worldschool inspiration, low-prep activities, and deschooling tips for families raising future-ready kids.',
       url: canonical,
       type: 'website',
       images: [
@@ -120,13 +121,21 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
   const startIndex = (safePage - 1) * POSTS_PER_PAGE;
   const gridPosts = allGridPosts.slice(startIndex, startIndex + POSTS_PER_PAGE);
 
+  // A category view describes itself (its own URL, name and posts), so
+  // Google doesn't read it as a copy of /blog and pick /blog as canonical.
+  const ldUrl = activeCategory
+    ? `https://anywherelearning.co/blog?category=${activeCategory}`
+    : 'https://anywherelearning.co/blog';
   const collectionJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Anywhere Learning Blog',
-    description:
-      'Practical ideas, real-world inspiration, and honest encouragement for homeschool and worldschool families.',
-    url: 'https://anywherelearning.co/blog',
+    name: activeCategory
+      ? `${blogCategories[activeCategory].label} | Anywhere Learning Blog`
+      : 'Anywhere Learning Blog',
+    description: activeCategory
+      ? blogCategories[activeCategory].description
+      : 'Practical ideas, real-world inspiration, and honest encouragement for homeschool and worldschool families.',
+    url: ldUrl,
     publisher: {
       '@type': 'Organization',
       name: 'Anywhere Learning',
@@ -134,7 +143,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
     },
     mainEntity: {
       '@type': 'ItemList',
-      itemListElement: allPosts.map((post, i) => ({
+      itemListElement: posts.map((post, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         url: `https://anywherelearning.co/blog/${post.slug}`,
@@ -258,10 +267,15 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
               style={{ borderColor: activeCategory ? blogCategories[activeCategory].color : '#588157' }}
             >
               {activeCategory && (
-                <h2 className="mb-6 text-center font-display text-[24px] leading-tight">
-                  {blogCategories[activeCategory].label}
-                  {safePage > 1 ? `, page ${safePage}` : ''}
-                </h2>
+                <div className="mb-6 text-center">
+                  <h2 className="font-display text-[24px] leading-tight">
+                    {blogCategories[activeCategory].label}
+                    {safePage > 1 ? `, page ${safePage}` : ''}
+                  </h2>
+                  <p className="mx-auto mt-2 max-w-[620px] text-[15px] leading-[1.55] text-gray-600">
+                    {blogCategories[activeCategory].description}
+                  </p>
+                </div>
               )}
 
               {/* Page 1: the latest post as a wide card, beside the newsletter card */}

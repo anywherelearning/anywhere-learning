@@ -68,15 +68,15 @@ export interface BlogPost {
   draft?: boolean;
 }
 
-export const blogCategories: Record<BlogCategory, { label: string; color: string }> = {
-  'ai-digital-literacy': { label: 'AI & Digital Literacy',    color: '#7b8fa1' },
-  'creativity-maker':    { label: 'Creativity & Maker',       color: '#c47a8f' },
-  'future-ready-skills': { label: 'Future-Ready Skills',      color: '#6b7b6b' },
-  'homeschool-journey':  { label: 'Homeschool Journey',       color: '#d4a373' },
-  'nature-learning':     { label: 'Nature & Outdoor STEM',    color: '#6b8e6b' },
-  'real-world-skills':   { label: 'Real-World Learning',      color: '#8b7355' },
-  'stem-for-kids':       { label: 'STEM for Kids',            color: '#3d5c3b' },
-  'travel-worldschool':  { label: 'Travel & Worldschooling',  color: '#c4836a' },
+export const blogCategories: Record<BlogCategory, { label: string; color: string; description: string }> = {
+  'ai-digital-literacy': { label: 'AI & Digital Literacy',    color: '#7b8fa1', description: 'How to talk with kids about AI, screens, and the internet, and how to build real digital literacy at home without handing them a tablet and walking away.' },
+  'creativity-maker':    { label: 'Creativity & Maker',       color: '#c47a8f', description: 'Making, building, designing, and inventing with kids. Hands-on creative projects that use what you already have and teach real skills along the way.' },
+  'future-ready-skills': { label: 'Future-Ready Skills',      color: '#6b7b6b', description: 'The skills kids need for a world that keeps changing: problem-solving, communication, money sense, and independence, and how to practice them in everyday family life.' },
+  'homeschool-journey':  { label: 'Homeschool Journey',       color: '#d4a373', description: 'Deschooling, daily rhythms, sample schedules, and the honest side of homeschooling. Practical encouragement for families starting out or rethinking how learning looks at home.' },
+  'nature-learning':     { label: 'Nature & Outdoor STEM',    color: '#6b8e6b', description: 'Outdoor learning ideas that turn walks, gardens, and backyards into science. Nature journaling, seasonal activities, and outdoor STEM for kids of all ages.' },
+  'real-world-skills':   { label: 'Real-World Learning',      color: '#8b7355', description: 'Math, writing, and life skills hidden in real tasks: cooking, shopping, budgeting, and running a household. Learning that happens because the job is real.' },
+  'stem-for-kids':       { label: 'STEM for Kids',            color: '#3d5c3b', description: 'Low-prep STEM activities and engineering challenges for kids, built around real questions instead of worksheets. Science, technology, engineering, and math you can do at home.' },
+  'travel-worldschool':  { label: 'Travel & Worldschooling',  color: '#c4836a', description: 'Worldschooling and learning on the road: travel days, new places, and turning a trip into real learning for the whole family.' },
 };
 
 /** Default product recommendation for each blog category (used by auto-injection) */
