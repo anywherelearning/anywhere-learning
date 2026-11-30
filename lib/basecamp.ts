@@ -39,6 +39,17 @@ export const BASECAMP_ANNOUNCEMENTS: Record<string, string> = {
   '2026-12-03': '2026-11-24', // approved by Amelie Nov 1 2026
 };
 
+/**
+ * What each session is about, shown under the date on the Basecamp card.
+ * Write it like a talk title a parent would want to show up for. Sessions
+ * without one fall back to "This month's trail: <skill of the month>".
+ */
+export const BASECAMP_SUBJECTS: Record<string, string> = {
+  '2026-12-03': "Making it by hand: how to start this month's activities in ten minutes, and how to adjust them for your kids' ages",
+  // Jan 7 workshop walks through the Budget Challenge, so this one goes past it.
+  '2027-01-14': 'Money smarts: how to hand your kids real money decisions this month, and what to do when they get one wrong',
+};
+
 /** Replays, newest first. Add one after each session (unlisted video link). */
 export const BASECAMP_REPLAYS: { date: string; title: string; url: string }[] = [];
 

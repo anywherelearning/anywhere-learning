@@ -316,8 +316,11 @@ const DECEMBER_2026 = {
   seasonal: {
     // Holidays and winter break, from the reserve pool so nothing overlaps
     // another month or the making set above.
+    // The fan shows the first three, with the SECOND one in the middle on top:
+    // keep the most holiday-specific pick (gift budget) in slot two.
     slugs: [
       'cultural-celebration-journal',     // how other families, near and far, celebrate this season
+      'gift-budget-challenge',            // plan the holiday gifts with one real budget
       'imaginary-world',                  // a whole world to invent over the long break
       'invent-a-sport',                   // burn off energy with a game nobody has played before
       'theme-park',                       // design and open a theme park on a stay-home day
@@ -329,9 +332,9 @@ const DECEMBER_2026 = {
     eyebrow: 'Seasonal pick',
     title: 'Holidays and the long break',
     blurb:
-      "The holidays bring traditions, family, and a lot of days at home. This set makes the most of them: noticing how different families celebrate, inventing a whole world or a brand new sport, opening a theme park in the living room, and a deck of cards for the days you all need to get outside.",
+      "The holidays bring traditions, family, and a lot of days at home. This set makes the most of them: planning the gifts with a real budget, noticing how different families celebrate, inventing a whole world or a brand new sport, opening a theme park in the living room, and a deck of cards for the days you all need to get outside.",
     extras: {
-      read: { slug: 'winter-stem-activities-kids', title: 'Winter STEM Activities for Kids: 12 Outdoor Experiments in the Cold' },
+      read: { slug: 'holiday-budget-challenge-kids', title: 'Holiday Budget Challenge for Kids: Let Them Plan the Gifts With Real Money' },
       books: [
         { ages: 'Ages 3–7', title: 'The Snowy Day', author: 'Ezra Jack Keats', cover: '/books/the-snowy-day.jpg', link: 'https://bookshop.org/book/9780670654000' },
         { ages: 'Ages 11–14', title: "Brian's Winter", author: 'Gary Paulsen', cover: '/books/brians-winter.jpg', link: 'https://bookshop.org/book/9780307929587' },

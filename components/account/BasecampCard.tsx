@@ -7,8 +7,10 @@ export type BasecampCardData = {
   dayLabel: string;
   /** '8:00 PM ET' */
   timeLabel: string;
-  /** This month's skill, the session's 10-minute topic. */
-  topic: string;
+  /** The session month's skill (the 10-minute trail); null if that month isn't written yet. */
+  topic: string | null;
+  /** What this session is about (BASECAMP_SUBJECTS); falls back to the topic line. */
+  subject?: string | null;
   /** Null for guests: the member zone also renders behind the paywall teaser. */
   zoomUrl: string | null;
   googleUrl: string | null;
@@ -75,7 +77,11 @@ export default function BasecampCard({ data }: { data: BasecampCardData }) {
 
             <div style={{ marginTop: 18, display: 'grid', gap: 6 }}>
               <div style={{ ...plate, fontSize: 21 }}>{data.dayLabel} · {data.timeLabel}</div>
-              <div style={{ fontSize: 14, color: 'rgba(246,241,228,0.8)' }}>This month&apos;s trail: {data.topic}</div>
+              {data.subject ? (
+                <div style={{ fontSize: 15.5, lineHeight: 1.5, maxWidth: '46ch', color: '#E8C99A' }}>{data.subject}</div>
+              ) : data.topic ? (
+                <div style={{ fontSize: 14, color: 'rgba(246,241,228,0.8)' }}>This month&apos;s trail: {data.topic}</div>
+              ) : null}
             </div>
 
             {data.zoomUrl ? (

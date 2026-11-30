@@ -318,7 +318,7 @@ function CalendarLeaf({ id, month, year, title, short, text }: { id: string; mon
   const flag = '#d0684a';
   const live = status !== 'idle';
   return (
-    <div className="tm-leaf" style={{ position: 'relative', background: '#fffdf8', borderRadius: 6, boxShadow: '0 30px 60px -30px rgba(58,44,23,0.55)', padding: '30px clamp(16px,3vw,22px) 20px' }}>
+    <div className="tm-leaf" style={{ position: 'relative', width: '100%', maxWidth: 320, justifySelf: 'center', background: '#fffdf8', borderRadius: 6, boxShadow: '0 30px 60px -30px rgba(58,44,23,0.55)', padding: '30px clamp(16px,3vw,22px) 20px' }}>
       <span aria-hidden="true" style={{ position: 'absolute', top: -9, left: 22, right: 22, display: 'flex', justifyContent: 'space-between' }}>
         {Array.from({ length: 11 }).map((_, i) => <span key={i} style={{ width: 8, height: 18, borderRadius: 4, background: '#8d8474', boxShadow: 'inset 0 -3px 0 rgba(0,0,0,0.25)' }} />)}
       </span>
@@ -333,7 +333,7 @@ function CalendarLeaf({ id, month, year, title, short, text }: { id: string; mon
         {short}{live && status !== 'done' ? ' Tap a day when it happens.' : ''}
       </p>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gap: 5, opacity: live ? 1 : 0.55, transition: 'opacity .3s' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gap: 4, opacity: live ? 1 : 0.55, transition: 'opacity .3s' }}>
         {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => <span key={i} aria-hidden="true" style={{ ...mono, fontSize: 9.5, textAlign: 'center', color: 'var(--am-muted)', letterSpacing: 0 }}>{d}</span>)}
         {Array.from({ length: lead }).map((_, i) => <span key={`b${i}`} />)}
         {Array.from({ length: daysInMonth }).map((_, i) => {
@@ -350,8 +350,8 @@ function CalendarLeaf({ id, month, year, title, short, text }: { id: string; mon
               aria-label={`${month} ${d}${on ? ', done' : ''}`}
               className="tm-day"
               style={{
-                aspectRatio: '1', borderRadius: 7, display: 'grid', placeItems: 'center', padding: 0,
-                fontSize: 12, fontWeight: 600, cursor: can ? 'pointer' : 'default',
+                aspectRatio: '1', borderRadius: 6, display: 'grid', placeItems: 'center', padding: 0,
+                fontSize: 11, fontWeight: 600, cursor: can ? 'pointer' : 'default',
                 background: on ? flag : 'rgba(58,44,23,0.05)', color: on ? '#fff' : 'var(--am-muted)',
                 border: isToday(d) && !on ? `2px solid ${flag}` : '1px solid rgba(58,44,23,0.06)',
               }}
@@ -644,7 +644,7 @@ export default function ThisMonthView(data: ThisMonthData) {
         @keyframes tmPop{0%{opacity:0;transform:translateY(10px) scale(.98)}100%{opacity:1;transform:none}}
         .tm-modal{animation:tmPop .22s ease}
         .tm-hero{display:grid;gap:34px;align-items:center}
-        @media (min-width:860px){.tm-hero{grid-template-columns:1fr 360px;gap:40px}}
+        @media (min-width:860px){.tm-hero{grid-template-columns:1fr 300px;gap:48px}}
         .tm-leaf{transform:rotate(1.2deg)}
         @media (max-width:520px){.tm-leaf{transform:none}}
         .tm-day:not(:disabled):hover{box-shadow:0 0 0 2px rgba(208,104,74,.45)}
