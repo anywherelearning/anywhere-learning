@@ -1,0 +1,69 @@
+{
+  "type": "list",
+  "slug": "kitchen-ideas",
+  "title": "30 Cooking & Kitchen Activities for Kids",
+  "tagline": "Fractions in the pancakes, budgeting in the cart. Thirty ways to cook up real math.",
+  "count": 30,
+  "ages": null,
+  "category": "Real-World Math",
+  "categoryName": "Kitchen & Cooking",
+  "avatar": "guides/assets/amelie-portrait.jpg",
+  "coverArt": "wc/home-bowl.jpg",
+  "howToUse": "Cooking is full of math and life skills hiding in plain sight. Pull your kids up to the counter and hand them a real job: measuring, counting, doubling a recipe, or pricing the ingredients. You guide and they do the work. Weave a few ideas into meals you are already making and the learning takes care of itself.",
+  "sections": [
+    {
+      "name": "Count & Measure",
+      "items": [
+        "Count out the right number of items for a recipe",
+        "Set the table with the correct number of everything",
+        "Measure with cups and spoons of different sizes",
+        "Weigh produce on a kitchen scale and compare",
+        "Convert between teaspoons tablespoons and cups",
+        "Time a boiling pot and predict when it will boil",
+        "Set a timer and calculate the halfway point",
+        "Pour two cups to different levels and make them equal"
+      ],
+      "art": "wc/home-measuring.jpg"
+    },
+    {
+      "name": "Fractions & Math",
+      "items": [
+        "Halve a recipe and figure out the new amounts",
+        "Double a recipe to practice multiplication",
+        "Slice pizza into equal eighths or cake into sixths",
+        "Compare prices per unit at the grocery store",
+        "Triple a recipe that serves four for twelve people",
+        "Track how many bananas the family eats in a week",
+        "Estimate how many cups of pasta fill a pot",
+        "Calculate the cost per serving of a meal"
+      ],
+      "art": "wc/home-pizza.jpg"
+    },
+    {
+      "name": "Real-World Skills",
+      "items": [
+        "Plan a meal on a $20 budget using the grocery flyer",
+        "Read a recipe start to finish before beginning",
+        "Time-stack a meal so everything is ready together",
+        "Reorganize a drawer or shelf (empty sort put back)",
+        "Name the shapes you cut: triangles rectangles circles",
+        "Pack a lunchbox efficiently (spatial reasoning)",
+        "Sort produce by size shape or color",
+        "Follow a recipe with no help from an adult"
+      ],
+      "art": "wc/home-groceries.jpg"
+    },
+    {
+      "name": "Cook Something",
+      "items": [
+        "Bake something from scratch measuring everything yourself",
+        "Cook eggs three different ways",
+        "Make a salad dressing by taste-testing ratios",
+        "Invent a smoothie recipe and write it down",
+        "Make ice cream in a bag (cream sugar vanilla ice salt)",
+        "Cook a full family meal start to finish"
+      ],
+      "art": "wc/home-pot.jpg"
+    }
+  ]
+}

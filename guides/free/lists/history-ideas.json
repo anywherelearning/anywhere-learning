@@ -1,0 +1,44 @@
+{
+  "type": "list",
+  "slug": "history-ideas",
+  "title": "11 Family History Activities for Kids",
+  "tagline": "Interview grandma, date the old photos, trace the family dish. History they belong to.",
+  "count": 11,
+  "ages": "Ages 6 to 12",
+  "category": "Planning & Problem-Solving",
+  "categoryName": "Life Skills & Money",
+  "avatar": "guides/assets/amelie-portrait.jpg",
+  "coverArt": "wc/life-album.jpg",
+  "howToUse": "History sticks when it is personal. Instead of dates to memorize, these ideas connect your kids to their own relatives, their town, and the food on their table. Sit down and explore one together, whether that is interviewing a grandparent or tracing where a favorite food came from. Pick whatever fits your family this week.",
+  "sections": [
+    {
+      "name": "Family History",
+      "items": [
+        "Interview a grandparent with five prepared questions and record it",
+        "Build a family timeline with birth years immigration dates and world events",
+        "Trace your family's immigration story and connect it to historical events",
+        "Date old family photos from visual clues (clothing cars hairstyles)",
+        "Cook a meal from your family's heritage country"
+      ],
+      "art": "wc/life-photos.jpg"
+    },
+    {
+      "name": "Local History",
+      "items": [
+        "Walk your downtown asking what is the oldest thing here",
+        "Visit a cemetery and compare dates spot epidemic or war clusters",
+        "Find a vintage tool and figure out how it works"
+      ],
+      "art": "wc/life-townhall.jpg"
+    },
+    {
+      "name": "Food History",
+      "items": [
+        "Pick one dish a week and trace its origin country and history",
+        "Track an ingredient's history (chocolate sugar tea potato)",
+        "Compare how a common food was made 100 years ago vs today (butter bread pasta)"
+      ],
+      "art": "wc/life-recipebook.jpg"
+    }
+  ]
+}

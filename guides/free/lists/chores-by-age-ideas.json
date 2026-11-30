@@ -1,0 +1,75 @@
+{
+  "type": "list",
+  "slug": "chores-by-age-ideas",
+  "title": "30 Chores for Kids by Age: 2 to 14, Plus a Daily Chore List",
+  "tagline": "Who does what from age 2 to 14, tweens included, plus the daily list. Post it once and retire the nagging.",
+  "count": 30,
+  "ages": "Ages 2 to 5",
+  "category": "Planning & Problem-Solving",
+  "categoryName": "Life Skills & Money",
+  "avatar": "guides/assets/amelie-portrait.jpg",
+  "coverArt": "wc/home-broom.jpg",
+  "howToUse": "Chores are not punishment. They are how kids learn they are capable of real contribution to the family. Find your child age group in the chart, pick a couple of chores, and teach them properly once instead of redoing it for them. Post the chart where everyone can see who does what, and let the chart do the reminding.",
+  "sections": [
+    {
+      "name": "Ages 2-5",
+      "items": [
+        "Put toys in a bin after playing",
+        "Carry dishes to the sink after meals",
+        "Put dirty clothes in the hamper",
+        "Set the table with the correct number of everything",
+        "Sort laundry by color",
+        "Water plants with a small watering can"
+      ],
+      "art": "wc/home-wateringcan.jpg"
+    },
+    {
+      "name": "Ages 6-8",
+      "items": [
+        "Load and unload the dishwasher",
+        "Fold simple laundry (towels socks t-shirts)",
+        "Sweep the kitchen floor",
+        "Feed pets independently on a schedule",
+        "Make their own bed each morning",
+        "Wipe down counters after meals"
+      ],
+      "art": "wc/home-laundry.jpg"
+    },
+    {
+      "name": "Ages 9-11 (tweens)",
+      "items": [
+        "Do their own laundry start to finish",
+        "Cook simple meals (eggs pasta sandwiches)",
+        "Clean a bathroom from start to finish",
+        "Pack their own bag for a trip or school day",
+        "Take out garbage and recycling without being asked",
+        "Help with grocery shopping using a list"
+      ],
+      "art": "wc/home-dishes.jpg"
+    },
+    {
+      "name": "Ages 12-14 (teens)",
+      "items": [
+        "Plan and cook a full family meal",
+        "Do basic home repairs (tighten screws hang pictures)",
+        "Run errands independently",
+        "Meal plan for a week on a budget",
+        "Schedule their own appointments",
+        "Handle a minor household emergency"
+      ],
+      "art": "wc/home-fryingpan.jpg"
+    },
+    {
+      "name": "Daily chore list (any age)",
+      "items": [
+        "Make their own bed before leaving the room",
+        "Clear their own dishes and wipe their spot at the table",
+        "Put dirty clothes in the hamper and yesterday’s clean ones away",
+        "Feed the pet or water one plant, same time every day",
+        "Ten-minute tidy of their own space before dinner",
+        "One shared-space job they own for the week (recycling, floor, bathroom sink)"
+      ],
+      "art": "wc/home-checklist.jpg"
+    }
+  ]
+}

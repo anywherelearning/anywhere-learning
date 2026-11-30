@@ -31,6 +31,12 @@ const ART: Record<string, { cover: string; sections: string[] }> = {
   'creative-ideas': { cover: 'wc/crafts-frame.jpg', sections: ['wc/builder-paintbrush.jpg', 'wc/explorer-story.jpg', 'wc/builder-tool.jpg'] },
   'travel-ideas': { cover: 'wc/on-the-road.jpg', sections: ['wc/walk-01.jpg', 'wc/researcher-photos.jpg', 'wc/explorer-trail-map.jpg'] },
   'resilience-ideas': { cover: 'wc/frust-puzzle.jpg', sections: ['wc/frust-cardhouse.jpg', 'wc/frust-balloon.jpg', 'wc/frust-hourglass.jpg'] },
+  'kitchen-ideas': { cover: 'wc/home-bowl.jpg', sections: ['wc/home-measuring.jpg', 'wc/home-pizza.jpg', 'wc/home-groceries.jpg', 'wc/home-pot.jpg'] },
+  'life-skills-ideas': { cover: 'wc/life-toolbox.jpg', sections: ['wc/life-piggybank.jpg', 'wc/life-keys.jpg', 'wc/home-sewing.jpg', 'wc/frust-puzzle.jpg'] },
+  'chores-by-age-ideas': { cover: 'wc/home-broom.jpg', sections: ['wc/home-wateringcan.jpg', 'wc/home-laundry.jpg', 'wc/home-dishes.jpg', 'wc/home-fryingpan.jpg', 'wc/home-checklist.jpg'] },
+  'kid-business-ideas': { cover: 'wc/life-lemonade.jpg', sections: ['wc/frust-cookie.jpg', 'wc/frust-coins.jpg', 'wc/life-chart.jpg'] },
+  'history-ideas': { cover: 'wc/life-album.jpg', sections: ['wc/life-photos.jpg', 'wc/life-townhall.jpg', 'wc/life-recipebook.jpg'] },
+  'ai-digital-ideas': { cover: 'wc/life-laptop.jpg', sections: ['wc/life-robot.jpg', 'wc/researcher-questions.jpg', 'wc/life-newspaper.jpg'] },
 };
 
 // Idea categories to the library's category colours (guides/render/template.mjs ACCENTS).

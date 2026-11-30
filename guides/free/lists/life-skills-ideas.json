@@ -1,0 +1,67 @@
+{
+  "type": "list",
+  "slug": "life-skills-ideas",
+  "title": "The Life Skills Checklist: 28 Skills for Kids",
+  "tagline": "Money, laundry, phone calls, real decisions. The 28 skills every capable kid collects.",
+  "count": 28,
+  "ages": null,
+  "category": "Planning & Problem-Solving",
+  "categoryName": "Life Skills & Money",
+  "avatar": "guides/assets/amelie-portrait.jpg",
+  "coverArt": "wc/life-toolbox.jpg",
+  "howToUse": "Start small and hand over real responsibility a little at a time, then resist the urge to step in and fix it. Whether it is the grocery run, the laundry, or a phone call, doing the real thing with you nearby beats any lesson about it. Work through the checklist slowly over months, not days, and let your kids surprise you with what they can handle.",
+  "sections": [
+    {
+      "name": "Money & Budgeting",
+      "items": [
+        "Give kids $30 and a meal to plan and buy within budget",
+        "Save for a specific goal and track progress visually",
+        "Play \"worth it or not\" when shopping",
+        "Help kids start a small business",
+        "Let each kid pick one cause to donate their own money to",
+        "Use cash for some purchases so they see money leaving",
+        "Compare two brands and decide which is the better deal",
+        "Count the change in a jar and guess the total first"
+      ],
+      "art": "wc/life-piggybank.jpg"
+    },
+    {
+      "name": "Independence",
+      "items": [
+        "Make a phone call to schedule an appointment",
+        "Navigate public transport: read a schedule buy a ticket figure out transfers",
+        "Hand them the grocery list and budget and wait in the car",
+        "Plan the next family outing from start to finish",
+        "Order food at a restaurant without a parent ordering for them",
+        "Ask a librarian or shop clerk for help finding something",
+        "Walk to a familiar destination alone"
+      ],
+      "art": "wc/life-keys.jpg"
+    },
+    {
+      "name": "Home Skills",
+      "items": [
+        "Do their own laundry start to finish",
+        "Cook five meals independently by age 12",
+        "Run a treasure hunt with a hand-drawn map",
+        "Clean a bathroom from start to finish",
+        "Sew a button or mend a small tear",
+        "Change a light bulb or tighten a loose screw",
+        "Pack their own bag for a trip or school day"
+      ],
+      "art": "wc/home-sewing.jpg"
+    },
+    {
+      "name": "Thinking Skills",
+      "items": [
+        "Guess how long a task will take then time it",
+        "Use the \"3-before-me\" rule: try three things before asking",
+        "Hand them a broken item and let them figure it out",
+        "Give them a real say in a portion of the family budget",
+        "Interview a grandparent with five prepared questions",
+        "Look at a problem from two sides before choosing"
+      ],
+      "art": "wc/frust-puzzle.jpg"
+    }
+  ]
+}
