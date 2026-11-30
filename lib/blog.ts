@@ -9743,12 +9743,12 @@ const posts: BlogPost[] = [
       { type: 'summary', text: 'A travel journal for kids does not have to be a notebook. The projects that stick are the ones kids make for a real audience: a review of the country scored out of 100, an illustrated map, a page on a family travel website, a story set where you are, a song, a talk show. Each one turns what they saw into writing, math, research and speaking, and gives them something they will want to look at again years later.' },
 
       { type: 'paragraph', text: 'Most travel journal advice is about the notebook: prompts, stickers, ticket stubs. That is a lovely start, and for some kids it is enough. For a lot of kids, though, the notebook ends up at the bottom of the bag by day four.' },
-      { type: 'paragraph', text: 'What worked for us was giving every trip a project with an audience. Something the kids would show someone, read out loud or publish. Over two winters in Central America, these are the seven that worked, what each one teaches, and how to start one on your next trip, even if it is a weekend away.' },
+      { type: 'paragraph', text: 'What worked for us was giving every trip a project with an audience. Something the kids would show someone, read out loud or publish. Over two winters of [worldschooling](/guides/worldschooling-guide) in Central America, these are the seven that worked, what each one teaches, and how to start one on your next trip, even if it is a weekend away.' },
 
       { type: 'heading', level: 2, text: '1. Score the country out of 100' },
       { type: 'paragraph', text: 'At the end of every trip, my kids write a review of the country, scored out of 100. There are ten categories worth ten points each, and every point they take off needs a reason. Panama got 81. The mosquitoes cost it a point. The 15 km taxi ride for $4 made it into the review too.' },
       { type: 'paragraph', text: 'It sounds like a game, and it is, but look at what is inside it: choosing fair categories, defending a number with evidence, comparing prices with home, and writing an opinion someone else could disagree with. We did the same with every ride at Disney.' },
-      { type: 'tip', title: 'How to start', text: 'Agree on the categories together before the trip (food, nature, people, getting around, value for money...), so the scoring feels fair. Kids score separately, then compare. The interesting part is always where they disagree.' },
+      { type: 'tip', title: 'How to start', text: 'Agree on the categories together before the trip (food, nature, people, getting around, value for money...), so the scoring feels fair. Kids score separately, then compare. The interesting part is always where they disagree, and defending a score is a small [family debate](/blog/family-debate-night-kids) in itself.' },
       { type: 'product-callout', slug: 'my-review-column', pinned: true, context: 'My Review Column turns this into a full project: a blind taste test, a rating system your kid invents, then real reviews with an opinion, a reason, proof and one fair downside.' },
 
       { type: 'heading', level: 2, text: '2. Draw an illustrated map of the country' },
@@ -9757,7 +9757,7 @@ const posts: BlogPost[] = [
 
       { type: 'heading', level: 2, text: '3. Publish a page on a family travel website' },
       { type: 'paragraph', text: 'Last winter we made a simple family travel website, and each kid published a page about every country. In Panama, my son wrote about the canal and Monkey Island. My daughter wrote about the wildlife in Soberanía National Park and how Panamanians celebrate Christmas.' },
-      { type: 'paragraph', text: 'Knowing someone will read it changes everything. A kid writing for grandparents and friends picks a topic they care about, does the research and fixes the mistakes before publishing, because now it matters. A free website builder is plenty, and a shared document or email to the family works too.' },
+      { type: 'paragraph', text: 'Knowing someone will read it changes everything (it is the same reason [real-world writing](/blog/real-world-writing-for-kids) works so well). A kid writing for grandparents and friends picks a topic they care about, does the research and fixes the mistakes before publishing, because now it matters. A free website builder is plenty, and a shared document or email to the family works too.' },
       { type: 'product-callout', slug: 'mini-magazine-creator', pinned: true, context: 'Prefer paper? Mini Magazine Creator walks your kid through planning, writing and laying out a real magazine for real readers.' },
 
       { type: 'heading', level: 2, text: '4. Write a story set where you are' },
@@ -9770,28 +9770,28 @@ const posts: BlogPost[] = [
       { type: 'paragraph', text: 'This one is great for siblings who travel together and see the same things differently. It is perspective-taking in a very concrete way, and it makes kids notice that the way you tell something changes what the reader thinks happened.' },
 
       { type: 'heading', level: 2, text: '6. Turn what they learned into a song' },
-      { type: 'paragraph', text: 'In El Salvador, each kid wrote an informative text about the country, then turned it into a song: a tune everyone knows with brand new lyrics, sung to teach the rest of the family.' },
+      { type: 'paragraph', text: 'In [El Salvador](/blog/worldschooling-el-salvador), each kid wrote an informative text about the country, then turned it into a song: a tune everyone knows with brand new lyrics, sung to teach the rest of the family.' },
       { type: 'paragraph', text: 'Fitting facts into a melody is surprisingly hard. Every line has to be short, true and the right number of syllables, so they cut, choose and rewrite far more than they would for a paragraph. And the facts stick, for them and for whoever has to listen to it twenty times.' },
 
       { type: 'heading', level: 2, text: '7. Host a talk show about the trip' },
       { type: 'paragraph', text: 'Our travel website ends with a family talk show about the trip. My son was in charge of the interviews: he interviewed his dad, me and his sister, and he had to ask each guest different questions. We worked on it together, talking about what makes a deeper question.' },
       { type: 'paragraph', text: 'My daughter was a guest, and she was also in charge of the ads. She made three: one for El Salvador mangoes, one for an invented towel that dries you instantly and one for an invented air conditioning company. In the end, they put it all together into one movie in iMovie.' },
       { type: 'image', src: '/images/travel-journal-talk-show.jpeg', alt: 'A boy and a girl sitting in wicker chairs facing each other, filming a talk-show style interview about their trip, palm trees outside the window behind them', caption: 'The end-of-trip talk show, with my son as the host.' },
-      { type: 'paragraph', text: 'An interview is speaking, listening and thinking on your feet at the same time. Writing good questions is the real skill: "Did you like it?" gets one word, while "What surprised you the most?" gets a story. The ads are persuasive writing in disguise: a product, an audience and a short time to convince them. And editing it all into one movie means planning the order, cutting what doesn’t work and making it flow.' },
+      { type: 'paragraph', text: 'An interview is speaking, listening and thinking on your feet at the same time. Writing good questions is the real skill: "Did you like it?" gets one word, while "What surprised you the most?" gets a story. The ads are persuasive writing in disguise: a product, an audience and a short time to convince them. And editing it all into one movie means planning the order, cutting what doesn’t work and making it flow, which is why [making videos](/blog/kids-making-videos-learning) is such good learning.' },
 
       { type: 'heading', level: 2, text: 'And this year: a camera' },
       { type: 'paragraph', text: 'This winter, the kids started photography lessons, and we bought them a digital camera. They are learning to use it properly and to make a great photo, not just take one. A photo journal with one picture a day and a line about why they took it might be the next project on this list.' },
 
       { type: 'heading', level: 2, text: 'How to make a travel journal project work' },
       { type: 'list', ordered: false, items: [
-        'One project per trip or per country. More than that and none of them gets finished.',
+        'One project per trip or per country. More than that and none of them gets finished. (Here is more on [homeschooling while traveling](/blog/homeschool-while-traveling).)',
         'Give it an audience: grandparents, friends, the family at dinner. That is what makes kids care about getting it right.',
         'Let them pick the topic inside the project. The best pages come from what caught their attention, not what you think they should cover.',
         'Finish it before you leave, or within a week of getting home. After that, the memories fade and so does the motivation.',
         'You help with the planning and the tech. The words, the choices and the drawings are theirs.',
       ]},
 
-      { type: 'heading', level: 2, text: 'Which project for which age' },
+      { type: 'heading', level: 2, text: 'Travel journal ideas by age' },
       { type: 'heading', level: 3, text: 'Ages 6 to 8' },
       { type: 'paragraph', text: 'The illustrated map and the country score work well, with you writing down what they say. A song with simple lyrics is perfect at this age. Keep it to one sitting or two.' },
       { type: 'heading', level: 3, text: 'Ages 9 to 11' },
@@ -9800,7 +9800,7 @@ const posts: BlogPost[] = [
       { type: 'paragraph', text: 'Hand them the bigger formats: running the family website, hosting the talk show, a map with real numbers on it, or a review with all ten categories argued properly.' },
 
       { type: 'heading', level: 2, text: 'No trip? It works at home too' },
-      { type: 'paragraph', text: 'Every one of these works for a weekend away, a visit to the grandparents or your own town. Score a museum out of 100. Draw a map of your neighbourhood with the best snack, the best tree and the scariest dog. Interview a grandparent about a trip they took. The point is the same: something real to make, and someone real to show it to.' },
+      { type: 'paragraph', text: 'Every one of these works for a weekend away, a visit to the grandparents or your own town. Score a museum out of 100. Draw a map of your neighbourhood with the best snack, the best tree and the scariest dog. Interview a grandparent about a trip they took. The point is the same: something real to make, and someone real to show it to. For more ideas that work on the road or close to home, the free [travel activities checklist](/ideas/travel-ideas) has 22.' },
 
       { type: 'paragraph', text: 'If you want projects like these ready to go, with steps, examples and levels for different ages, that is what the Anywhere Learning membership is for: 120+ real-world activities for ages 6 to 14 that work at home or on the road.' },
 
