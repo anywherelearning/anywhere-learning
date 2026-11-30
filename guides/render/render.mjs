@@ -5,7 +5,7 @@
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { buildHtml, buildMapHtml, buildDaysHtml, buildCapableHtml } from './template.mjs';
+import { buildHtml, buildMapHtml, buildDaysHtml, buildCapableHtml, buildListHtml } from './template.mjs';
 
 const args = process.argv.slice(2);
 const bonus = args.includes('--bonus');
@@ -17,7 +17,7 @@ const g = JSON.parse(fs.readFileSync(contentPath, 'utf8'));
 // The cover's time chip uses the member zone's label for this activity
 // (lib/activity-effort.ts + minsLabel in lib/activity-visuals.tsx), so the
 // two can never disagree.
-if (g.type !== 'map' && g.type !== 'days' && g.type !== 'capable') {
+if (g.type !== 'map' && g.type !== 'days' && g.type !== 'capable' && g.type !== 'list') {
   const effortSrc = fs.readFileSync(new URL('../../lib/activity-effort.ts', import.meta.url), 'utf8');
   const effort = effortSrc.match(new RegExp(`'${g.slug}':\\s*'(Quick|Half-Day|Project)'`))?.[1];
   if (effort) g.time = { Quick: 'Under an hour', 'Half-Day': 'Half-day', Project: 'Multi-day' }[effort];
@@ -32,7 +32,7 @@ if (backRefs?.length) {
   console.error(`Says "at the back" for a page in the guide. Name the page and say "at the end of the guide":\n  ${backRefs.join('\n  ')}`);
   process.exit(1);
 }
-const build = (m, o) => (g.type === 'map' ? buildMapHtml(g, m, { ...o, review, tpt }) : g.type === 'days' ? buildDaysHtml(g, m, { tpt }) : g.type === 'capable' ? buildCapableHtml(g, m) : buildHtml(g, m, { ...o, tpt }));
+const build = (m, o) => (g.type === 'map' ? buildMapHtml(g, m, { ...o, review, tpt }) : g.type === 'days' ? buildDaysHtml(g, m, { tpt }) : g.type === 'capable' ? buildCapableHtml(g, m) : g.type === 'list' ? buildListHtml(g, m, { tpt, heights: o?.heights }) : buildHtml(g, m, { ...o, tpt }));
 const tag = (bonus ? '-bonus' : '') + (review ? '-review' : '') + (tpt ? '-tpt' : '') + (preview ? '-preview' : '');
 const outDir = outArg ?? path.join('notes', 'guides');
 fs.mkdirSync(outDir, { recursive: true });
@@ -96,6 +96,14 @@ console.log('phone page heights', hs.join(','), '->', await pdf(`${g.slug}${tag}
 // Print: Letter pages in color and in ink-saving black and white. Warn on overflow.
 for (const m of ['print', 'print-bw']) {
   file = await load(build(m, { bonus }), 816);
+  if (g.type === 'list') {
+    // Measure every checklist section, the header and the closing boxes, then lay out the real pages.
+    const heights = await evaluate(`(() => { const pg = document.querySelector('.pg'); const cs = getComputedStyle(pg); const h = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect().height : 0; };
+      return { page: pg.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 8,
+        header: h('.lhead') + 16, closing: h('.lend') + 24,
+        sections: [...document.querySelectorAll('.lsec')].map((e) => ({ head: e.querySelector('.lsechead').getBoundingClientRect().height + 6 + 22 + 16, items: [...e.querySelectorAll('.lchecks li')].map((li) => li.getBoundingClientRect().height) })) }; })()`);
+    file = await load(build(m, { bonus, heights }), 816);
+  }
   await trimForPreview();
   // Each page spreads its sections apart until it fills the page (text size stays fixed).
   // The toolkit page first grows its cards (--rs), then the gaps between sections.

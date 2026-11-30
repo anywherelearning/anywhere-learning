@@ -1,0 +1,95 @@
+{
+  "type": "list",
+  "slug": "nature-walk-ideas",
+  "title": "Nature Walk Checklist: 50 Ideas for Kids",
+  "tagline": "Fifty ways to turn an ordinary stroll into the best part of the day. No gear, no prep, ages 2 to 12.",
+  "count": 50,
+  "ages": "Ages 2 to 12",
+  "category": "Outdoor Learning",
+  "categoryName": "Nature & Outdoor",
+  "avatar": "guides/assets/amelie-portrait.jpg",
+  "coverArt": "wc/explorer-sun-shade.jpg",
+  "howToUse": "Pick two or three ideas before you head out the door, or let your kids choose. The point is not to do all 50 in one walk. You lead by noticing out loud, asking questions, and slowing down enough to follow what catches their attention. Tuck the printed checklist in your bag and check things off together as you go.",
+  "sections": [
+    {
+      "name": "Observe",
+      "items": [
+        "Find five different leaf shapes",
+        "Spot a bird and watch it for one full minute",
+        "Look for something red then orange then yellow",
+        "Find the oldest tree you can and guess its age",
+        "Watch a cloud change shape",
+        "Find an insect and count its legs",
+        "Look under a rock, gently put it back",
+        "Notice three different bird songs",
+        "Find a spider web and look for its maker",
+        "Spot the moon in the daytime sky"
+      ],
+      "art": "wc/micro-magnifier.jpg"
+    },
+    {
+      "name": "Collect",
+      "items": [
+        "Gather five leaves of different colors",
+        "Find a perfectly round stone",
+        "Collect three kinds of seeds or pods",
+        "Find a feather (look don't always take)",
+        "Pick up one piece of litter to throw away",
+        "Find a stick taller than you",
+        "Gather petals for pressing at home",
+        "Collect acorns or pinecones for counting"
+      ],
+      "art": "wc/signs-feather.jpg"
+    },
+    {
+      "name": "Create",
+      "items": [
+        "Build a tiny fairy house from twigs",
+        "Make a face on the ground with leaves and stones",
+        "Stack the tallest rock tower you can",
+        "Draw the view with a stick in the dirt",
+        "Weave grass or long leaves into a braid",
+        "Make a nature crown from flexible stems",
+        "Arrange found objects from smallest to biggest",
+        "Press a leaf rubbing using paper and a crayon",
+        "Build a dam or a boat in a stream",
+        "Create a color gradient line from light to dark leaves",
+        "Sketch one thing in a nature journal"
+      ],
+      "art": "wc/plants-jagged-leaf.jpg"
+    },
+    {
+      "name": "Listen & Feel",
+      "items": [
+        "Close your eyes and name every sound you hear",
+        "Find the softest and the roughest thing you can touch",
+        "Feel tree bark and describe it in three words",
+        "Stand still and feel which way the wind blows",
+        "Walk barefoot on three different surfaces",
+        "Sit quietly for two minutes and just watch",
+        "Listen for water: a stream, a drip, a puddle"
+      ],
+      "art": "wc/sound-bird.jpg"
+    },
+    {
+      "name": "Challenge",
+      "items": [
+        "Walk in complete silence for one full minute",
+        "Find something camouflaged",
+        "Identify a track or footprint",
+        "Guess what an animal ate by looking at chew marks",
+        "Find evidence of a bird building a nest",
+        "Spot three different types of clouds",
+        "Estimate a tree's height using your shadow",
+        "Race two leaves down a creek",
+        "Time how long a puddle takes to shrink",
+        "Balance on a log for ten seconds",
+        "Navigate to a spot using only landmarks",
+        "Leave the trail nicer than you found it",
+        "Pick one thing to look up when you get home",
+        "Plan where you'll walk next time"
+      ],
+      "art": "wc/signs-tracks.jpg"
+    }
+  ]
+}

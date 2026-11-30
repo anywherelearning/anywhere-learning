@@ -1226,3 +1226,119 @@ a.cta{display:block;text-decoration:none;color:#fff}
 <style>${css(layout, base.accent, base.soft, bw, base.paper)}${extra}</style></head>
 <body class="${layout}${bw ? ' bw' : ''}">${cover}${why}${method}${rules}${stages}${finish}</body></html>`;
 }
+
+// ─── Free idea-list checklists: same design system, data from lib/ideas.ts ───
+// Built by scripts/idea-list-json.ts so the printable always matches the web page.
+export function buildListHtml(g, mode, { tpt = false, heights = null } = {}) {
+  const bw = mode === 'print-bw';
+  LINE_ART = bw;
+  const layout = mode === 'phone' ? 'phone' : 'print';
+  const base = ACCENTS[g.category] ?? ACCENTS.default;
+  const foot = (label) => `<footer class="foot"><span>${esc(g.title)}</span><span>${esc(label)}</span></footer>`;
+
+  // Pack into Letter pages, item by item, into two explicit columns. A long
+  // section continues in the next column or page with a "continued" header.
+  // render.mjs renders once, measures every header and item, then calls back
+  // with the heights; the first pass just puts everything in one column.
+  let pages = [[[...g.sections], []]]; let closingOwnPage = false;
+  if (heights && layout === 'print') {
+    const stream = g.sections.flatMap((s, si) => s.items.map((it, ii) => ({ si, ii })));
+    const H = heights.sections;
+    // Fill column after column; returns the columns and how many items were placed.
+    const pack = (items, rooms) => {
+      const cols = rooms.map(() => []); let c = 0, used = 0, frag = null, placed = 0;
+      for (const { si, ii } of items) {
+        const headFor = (ii) => (ii > 0 ? H[si].head - 30 : H[si].head); // a continued header has no art
+        const need = (frag && frag.si === si ? 0 : headFor(ii)) + H[si].items[ii];
+        if (used + need > rooms[c] && used > 0) { c += 1; used = 0; frag = null; if (c >= rooms.length) break; }
+        if (!frag || frag.si !== si) { frag = { ...g.sections[si], si, items: [], cont: ii > 0 }; cols[c].push(frag); used += headFor(ii); }
+        frag.items.push(g.sections[si].items[ii]); used += H[si].items[ii]; placed += 1;
+      }
+      return { cols, placed };
+    };
+    pages = []; let rest = stream;
+    while (rest.length) {
+      const room = (pages.length === 0 ? heights.page - heights.header : heights.page) - 4;
+      const lastTry = pack(rest, [room - heights.closing, room - heights.closing]);
+      if (lastTry.placed === rest.length) { pages.push(lastTry.cols); rest = []; break; }
+      const { cols, placed } = pack(rest, [room, room]);
+      pages.push(cols); rest = rest.slice(placed);
+      if (!rest.length) closingOwnPage = true;
+    }
+  }
+  if (layout === 'phone') pages = [[g.sections, []]];
+
+  const num = (s) => g.sections.findIndex((x) => x.name === s.name) + 1;
+  const section = (s) => `
+    <div class="lsec${s.cont ? ' lcont' : ''}">
+      <div class="lsechead">${blaze(num(s), 'sm')}<h3>${esc(s.name)}${s.cont ? ' <span class="lcontl">continued</span>' : ''}</h3>${s.cont ? '' : art(s.art)}</div>
+      <ul class="lchecks">${s.items.map((it) => `<li><span class="lbox"></span><span>${esc(it)}</span></li>`).join('')}</ul>
+    </div>`;
+
+  const header = `
+  <header class="lhead">
+    <div class="lhtext">
+      <div class="eyebrow">Free printable checklist${g.ages ? ` &middot; ${esc(g.ages)}` : ''}</div>
+      <h1>${esc(g.title)}</h1>
+      <p class="tagline">${esc(g.tagline)}</p>
+    </div>
+    <div class="lcover">${art(g.coverArt)}</div>
+  </header>`;
+
+  const how = g.howToUse ? `<div class="box lhow"><div class="label">How to use this list</div><p>${esc(g.howToUse)}</p></div>` : '';
+  const closing = tpt
+    ? `<div class="lclose"><div class="lcta"><b>Want more?</b><p>Find the full real-world activity guides and more free checklists in my TPT store, Anywhere Learning Studio.</p></div>
+       <div class="byline"><img src="${img(g.avatar)}" alt="Amelie"><p>Made by <b>Amelie Drouin</b>,<br>former teacher and homeschooling mom</p></div></div>`
+    : `<div class="lclose"><a class="lcta" href="https://anywherelearning.co/free-guide"><b>Want a whole week of ideas?</b><p>Get the free 7-day guide to real-world learning: one simple activity a day, from a former teacher.</p><span class="ctaurl">anywherelearning.co/free-guide &rarr;</span></a>
+       <div class="byline"><img src="${img(g.avatar)}" alt="Amelie"><p>Made by <b>Amelie Drouin</b>,<br>former teacher and homeschooling mom</p></div></div>`;
+  const brand = `<div class="brand lbrand"><img src="${WORDMARK}" alt="Anywhere Learning"></div>`;
+
+  const body = pages.map((secs, i) => {
+    const last = i === pages.length - 1;
+    return `
+<section class="pg lpg${i === 0 ? ' lfirst' : ''}">
+  ${contours()}
+  ${i === 0 ? header : ''}
+  <div class="lgrid">${secs.map((col) => `<div class="lcol">${col.map(section).join('')}</div>`).join('')}</div>
+  ${last && !closingOwnPage ? `<div class="lend">${how}${closing}</div>` : ''}
+  ${foot(tpt ? 'Anywhere Learning Studio' : 'anywherelearning.co')}
+</section>`;
+  }).join('') + (closingOwnPage ? `
+<section class="pg lpg lclosepg">
+  ${contours()}
+  <div class="lend">${how}${closing}</div>${brand}
+  ${foot(tpt ? 'Anywhere Learning Studio' : 'anywherelearning.co')}
+</section>` : '');
+
+  const extra = `
+.lpg{display:flex;flex-direction:column}
+.lhead{display:flex;align-items:center;gap:18px;position:relative}
+.lhtext{flex:1}.lhead h1{font-weight:800;line-height:1;margin:8px 0 10px;font-size:44px}
+.lhead .tagline{font-size:17px;line-height:1.45}
+.lcover{flex:none;width:1.6in}.lcover .bart{width:100%;display:block}
+.lgrid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-top:calc(var(--sp,1) * 16px)}
+.lsec{background:var(--card);border:1px solid rgba(93,125,83,.16);border-top:4px solid var(--accent);border-radius:14px;padding:12px 16px 10px;margin-bottom:calc(var(--sp,1) * 12px);box-shadow:0 2px 10px -6px rgba(70,55,30,.25)}
+.lsechead{display:flex;align-items:center;gap:10px;margin-bottom:6px;break-after:avoid}.lchecks li{break-inside:avoid}.lcontl{font:700 10px 'JetBrains Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-left:6px}.lsechead h3{flex:1;font-size:22px}
+.lsechead .bart{width:56px;height:56px;object-fit:contain;flex:none}
+.lsechead .blaze.sm{width:28px;height:28px;border-radius:8px}.lsechead .blaze.sm span{font-size:15px}
+.lchecks li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;padding:calc(var(--sp,1) * 3px) 0;border-top:1px dashed rgba(93,125,83,.22)}.lchecks li:first-child{border-top:0}
+.lbox{flex:none;width:17px;height:17px;border:2px solid var(--accent);border-radius:4px;background:#fff;margin-top:2px}
+.lend{position:relative;display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:stretch;margin-top:calc(var(--sp,1) * 14px)}.lend .lhow{margin:0}.lhow p{font-size:14.5px;line-height:1.5}
+.lclose{position:relative;display:flex;flex-direction:column;gap:10px}
+.lcta{flex:1;display:block;text-decoration:none;color:#fff;background:var(--accent);border-radius:16px;padding:14px 18px}
+.lcta b{font:800 18px 'Bricolage Grotesque'}.lcta p{font-size:13.5px;line-height:1.45;margin-top:3px;color:#fff}.lcta .ctaurl{display:block;margin-top:6px;font:700 12px 'JetBrains Mono';letter-spacing:.06em;color:#fff}
+.byline{display:flex;align-items:center;gap:10px;flex:none}.byline img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 35%;border:3px solid #fff;box-shadow:0 4px 12px -6px rgba(50,40,20,.5)}.byline p{font-size:12.5px;line-height:1.4;color:var(--muted)}.byline b{color:var(--forest)}
+.lbrand{margin-top:calc(var(--sp,1) * 14px)}
+.print .lpg{justify-content:flex-start!important;padding-top:.55in!important}
+.lclosepg{justify-content:center!important}
+.phone .lgrid{grid-template-columns:1fr}.phone .lhead{flex-direction:column-reverse;text-align:center}.phone .lcover{width:1.4in}.phone .lend{grid-template-columns:1fr}.phone .lhead h1{font-size:36px}
+.bw .lsec{border:1.5px solid #000;border-top-width:4px;box-shadow:none;background:#fff}.bw .lbox{border-color:#000}.bw .lcta{background:#fff;color:#000;border:2px solid #000}.bw .lcta p,.bw .lcta .ctaurl{color:#000}.bw .lchecks li{border-top-color:#999}.bw .byline img{filter:grayscale(1)}`;
+
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(g.title)}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>${css(layout, base.accent, base.soft, bw, base.paper)}${extra}</style></head>
+<body class="${layout}${bw ? ' bw' : ''}">${body}</body></html>`;
+}
