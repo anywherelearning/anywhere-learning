@@ -11,6 +11,7 @@ const SLUG_TO_FILENAME: Record<string, string> = {
   'nature-walk-ideas': 'List - 50 nature walk ideas for kids',
   'backyard-science-ideas': 'List - 15 backyard Science Experiment Ideas',
   'forest-school-ideas': 'List - 13 Forest School Activities',
+  'outdoor-survival-ideas': 'List - 15 Outdoor Survival Skills by Age',
   'seasonal-scavenger-ideas': 'List - 17 Seasonal Scavenger Hunt Ideas',
   'land-art-ideas': 'List - 14 Land Art & Nature Sculpture Ideas',
   'kitchen-ideas': 'List - 30 Kitchen Ideas for Kids',

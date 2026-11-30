@@ -87,11 +87,9 @@ export const IDEA_LIST_SEO: Record<string, IdeaListSeo> = {
     // Nov 30 2026: new list for the outdoor survival post (its readers were
     // offered the forest school checklist). Format-led title so it does not
     // compete with the post for "outdoor survival skills for kids".
-    // TODO when the PDF is registered in lib/idea-list-pdfs: add "PDF by email"
-    // to the meta and a "Is this checklist free?" FAQ like the other lists.
     seoTitle: 'Survival Skills Checklist for Kids by Age',
     metaDescription:
-      '15 outdoor survival skills for kids ages 6 to 14, sorted by age: stay put, signal with three, find north with a stick, stay warm and dry.',
+      '15 outdoor survival skills for kids ages 6 to 14, sorted by age: stay put, signal with three, find north with a stick. Free to read, PDF by email.',
     howToUse:
       'Pick one skill per walk and practise it like a game, calmly and often, the same way you practise crossing the street. Start your kid on their own age band and let them tick skills off as they get confident. You stay close and play the searcher, the lost hiker or the one asking what if.',
     faqs: [
@@ -114,6 +112,11 @@ export const IDEA_LIST_SEO: Record<string, IdeaListSeo> = {
         question: 'How do you teach survival skills without scaring kids?',
         answer:
           'Teach survival skills as games on normal walks, not as warnings. Hide and find at a tree, measure how far a whistle carries, find north with a shadow stick. Kids remember what they practised and measured far better than a rule they were told.',
+      },
+      {
+        question: 'Is the survival skills checklist free?',
+        answer:
+          'The survival skills checklist is free to read in full and keep. Enter your email and we send the color or ink-saving PDF to tuck in a pack before your next walk.',
       },
     ],
   },
