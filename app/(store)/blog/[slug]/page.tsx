@@ -291,7 +291,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     mainEntity: faqItems.map((item) => ({
       '@type': 'Question',
       name: item.question,
-      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      // Markdown links read as raw [text](url) in schema; keep the words only.
+      acceptedAnswer: { '@type': 'Answer', text: item.answer.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') },
     })),
   } : null;
 

@@ -1439,7 +1439,7 @@ const posts: BlogPost[] = [
         'Pick one day this week and leave the curriculum at home. Just go somewhere, a market, a park, a workshop, and let your kids lead.',
         'Ask questions instead of giving answers. "What do you notice?" and "Why do you think that is?" are your two best tools.',
         'Let the messy, unplanned moments happen. The best learning rarely looks like learning.',
-        'Keep a family journal. Write down the questions your kids ask, the things they discover, the conversations you didn\u2019t expect. You\u2019ll be amazed what adds up.',
+        'Keep a family journal. Write down the questions your kids ask, the things they discover, the conversations you didn\u2019t expect. You\u2019ll be amazed what adds up. (For the kids, here are [travel journal ideas that go past the notebook](/blog/travel-journal-ideas-for-kids).)',
       ]},
       { type: 'paragraph', text: 'My daughter just came back from the tienda. She ordered in Spanish, paid in Bitcoin, and is now sharing mango with her brother on the beach. Nobody assigned that. Nobody graded it. But it\u2019s real, and it\u2019s hers, and I\u2019ll take it. (If you\u2019re weighing the move to learning on the road, see our practical notes on [how to homeschool while traveling](/blog/homeschool-while-traveling).)' },
       { type: 'faq', items: [
@@ -9681,7 +9681,7 @@ const posts: BlogPost[] = [
       { type: 'heading', level: 2, text: 'Culture, math and writing come with it' },
       { type: 'paragraph', text: 'A language makes more sense when you know the place it comes from. Alongside the lessons, we look for activities where the kids learn how people live: cooking classes (pupusas in El Salvador, tamales in Guatemala), making bracelets in Guatemala, a coffee tour and a chocolate tour in Panama. Each one comes with new words and a real reason to ask questions. A cooking class is a vocabulary lesson you get to eat at the end.' },
       { type: 'image', src: '/images/language-travel-tamales.jpeg', alt: 'A girl in a soccer jersey stirring a bowl of masa and a boy folding banana leaves at a tamale cooking class in Guatemala', caption: 'Tamales class in Guatemala.' },
-      { type: 'paragraph', text: 'It is not only a language lesson either. A new currency means [real-world math](/blog/real-world-math-activities) at every stall: what does this cost, is that a good price, how much change should come back? Older kids can convert prices back to the money they know and compare two stores before they buy. Writing fits in too. A small notebook of the words they needed that day becomes their own dictionary. At the end of every trip, my kids write a review of the country, scored out of 100 (the same idea as [My Review Column](/shop/my-review-column)). Writing part of it in the language of that country is a great stretch for an older kid.' },
+      { type: 'paragraph', text: 'It is not only a language lesson either. A new currency means [real-world math](/blog/real-world-math-activities) at every stall: what does this cost, is that a good price, how much change should come back? Older kids can convert prices back to the money they know and compare two stores before they buy. Writing fits in too. A small notebook of the words they needed that day becomes their own dictionary. At the end of every trip, my kids write a review of the country, scored out of 100 (the same idea as [My Review Column](/shop/my-review-column)). It is one of the [travel journal projects](/blog/travel-journal-ideas-for-kids) that work best for us. Writing part of it in the language of that country is a great stretch for an older kid.' },
 
       { type: 'heading', level: 2, text: 'What it looks like by age' },
       { type: 'heading', level: 3, text: 'Ages 6 to 8' },
@@ -9736,7 +9736,6 @@ const posts: BlogPost[] = [
     readTimeMinutes: 10,
     author: amelie,
     recommendedProduct: 'my-review-column',
-    draft: true,
     heroImage: '/images/travel-journal-costa-rica-map-hero.jpeg',
     heroImageAlt: 'A boy presenting a hand-drawn illustrated map of Costa Rica with its food, volcano, animals, flag and facts, taped to a railing with green hills behind',
     content: [
