@@ -1,0 +1,49 @@
+{
+  "type": "list",
+  "slug": "engineering-ideas",
+  "title": "Engineering Challenge Checklist: 16 Builds",
+  "tagline": "Ziplines, drawbridges, water filters. Sixteen builds that fail, teach, and finally work.",
+  "count": 16,
+  "ages": "Ages 6 to 12",
+  "category": "Writing & Communication",
+  "categoryName": "STEM & Engineering",
+  "avatar": "guides/assets/amelie-portrait.jpg",
+  "coverArt": "wc/stem-02.jpg",
+  "howToUse": "Give them the materials, give them the challenge, and then give them space. Engineering is learned by trying, failing, and trying again, so the best thing you can do is not rescue them too fast. Build alongside them if they want company. Start with a quick build before working up to the bigger projects.",
+  "sections": [
+    {
+      "name": "Quick Builds",
+      "items": [
+        "Build a paper column that holds the heaviest book (round vs square vs triangle)",
+        "Make a balloon-powered car from a bottle straws and bottle-cap wheels",
+        "Build the longest cantilever off a table edge with craft sticks and coins",
+        "Fold a paper boat hull that holds the most marbles before tipping",
+        "Build a catapult from a spoon rubber band and cup",
+        "Build a zipline for a toy across the room and tune the slope for a soft landing"
+      ],
+      "art": "wc/stem-23.jpg"
+    },
+    {
+      "name": "Bigger Projects",
+      "items": [
+        "Engineer a working drawbridge with string pulleys and cardboard",
+        "Build a working trebuchet from kitchen materials",
+        "Build an insulated cup that keeps ice frozen longest",
+        "Design a rubber-band-powered paddle boat for the bathtub",
+        "Build an automatic pet feeder prototype from cardboard tubes and a cup"
+      ],
+      "art": "wc/stem2-18.jpg"
+    },
+    {
+      "name": "Real Engineering",
+      "items": [
+        "Build a water filter from sand gravel and cotton then test it with muddy water",
+        "Design earthquake-proof towers on a wobbly gelatin base and shake-test them",
+        "Design a load-bearing chair from cardboard you can sit on",
+        "Design a slide for a toy car (steeper equals faster but does steeper equal better)",
+        "Build a fort that holds a kid inside it"
+      ],
+      "art": "wc/stem2-24.jpg"
+    }
+  ]
+}

@@ -1229,7 +1229,7 @@ a.cta{display:block;text-decoration:none;color:#fff}
 
 // ─── Free idea-list checklists: same design system, data from lib/ideas.ts ───
 // Built by scripts/idea-list-json.ts so the printable always matches the web page.
-export function buildListHtml(g, mode, { tpt = false, heights = null } = {}) {
+export function buildListHtml(g, mode, { tpt = false, heights = null, scale = 1 } = {}) {
   const bw = mode === 'print-bw';
   LINE_ART = bw;
   const layout = mode === 'phone' ? 'phone' : 'print';
@@ -1256,27 +1256,45 @@ export function buildListHtml(g, mode, { tpt = false, heights = null } = {}) {
       }
       return { cols, placed };
     };
-    pages = []; let rest = stream;
-    while (rest.length) {
-      const room = (pages.length === 0 ? heights.page - heights.header : heights.page) - 4;
-      const lastTry = pack(rest, [room - heights.closing, room - heights.closing]);
-      if (lastTry.placed === rest.length) {
-        // Last page: shrink the column height until it no longer fits, so the
-        // two columns end level and the page spacing can fill what is left.
-        // Try every split point between the two columns; keep the most level one.
-        const colH = (items) => items.reduce((sum, { si, ii }, k) => sum + H[si].items[ii] + (k === 0 || items[k - 1].si !== si ? (ii > 0 ? H[si].head - 30 : H[si].head) : 0), 0);
-        let best = null;
-        for (let k = 1; k < rest.length; k++) {
-          const a = colH(rest.slice(0, k)), b = colH(rest.slice(k)), worst = Math.max(a, b);
-          if (worst <= room - heights.closing && (!best || worst < best.worst)) best = { k, worst };
+    // Lay out every page; columns on non-last pages are capped at `cap` so
+    // items can be spread evenly over the pages instead of piling on page 1.
+    const colH = (items) => items.reduce((sum, { si, ii }, k) => sum + H[si].items[ii] + (k === 0 || items[k - 1].si !== si ? (ii > 0 ? H[si].head - 30 : H[si].head) : 0), 0);
+    const layoutAll = (cap) => {
+      const out = []; let rest = stream, own = false;
+      while (rest.length) {
+        const room = (out.length === 0 ? heights.page - heights.header : heights.page) - 4;
+        if (pack(rest, [room - heights.closing, room - heights.closing]).placed === rest.length) {
+          // Last page: level the two columns; prefer splitting between sections.
+          let best = null;
+          for (let k = 1; k < rest.length; k++) {
+            const a = colH(rest.slice(0, k)), b = colH(rest.slice(k)), worst = Math.max(a, b);
+            const mid = rest[k].si === rest[k - 1].si ? 150 : 0;
+            if (worst <= room - heights.closing && (!best || worst + mid < best.score)) best = { k, score: worst + mid };
+          }
+          const split = best ? best.k : rest.length;
+          out.push([pack(rest.slice(0, split), [Infinity]).cols[0], split < rest.length ? pack(rest.slice(split), [Infinity]).cols[0] : []]);
+          rest = []; break;
         }
-        const split = best ? best.k : rest.length;
-        pages.push([pack(rest.slice(0, split), [Infinity]).cols[0], split < rest.length ? pack(rest.slice(split), [Infinity]).cols[0] : []]); rest = []; break;
+        const c = Math.min(room, cap);
+        const { cols, placed } = pack(rest, [c, c]);
+        if (!placed) return null;
+        out.push(cols); rest = rest.slice(placed);
+        if (!rest.length) own = true;
       }
-      const { cols, placed } = pack(rest, [room, room]);
-      pages.push(cols); rest = rest.slice(placed);
-      if (!rest.length) closingOwnPage = true;
+      return { out, own };
+    };
+    const first = layoutAll(Infinity);
+    let chosen = first;
+    if (first.out.length > 1 && !first.own) {
+      // Same fullness on every page: what share of the space the items need,
+      // then the smallest column cap at or above that share that keeps the page count.
+      const N = first.out.length;
+      const need = colH(stream) + 30 * (N - 1) * 2;
+      const space = 2 * (heights.page - heights.header) + 2 * heights.page * (N - 1) - 2 * heights.closing;
+      let cap = heights.page * Math.min(1, need / space);
+      for (; cap <= heights.page + 1; cap += 8) { const r = layoutAll(cap); if (r && r.out.length === N && !r.own) { chosen = r; break; } }
     }
+    pages = chosen.out; closingOwnPage = chosen.own;
   }
   if (layout === 'phone') pages = [[g.sections, []]];
 
@@ -1285,7 +1303,7 @@ export function buildListHtml(g, mode, { tpt = false, heights = null } = {}) {
     <div class="lsec${s.cont ? ' lcont' : ''}">
       <div class="lsechead">${blaze(num(s), 'sm')}<h3>${esc(s.name)}${s.cont ? ' <span class="lcontl">continued</span>' : ''}</h3>${s.cont ? '' : art(s.art)}</div>
       <ul class="lchecks">${s.items.map((it) => `<li><span class="lbox"></span><span>${esc(it)}</span></li>`).join('')}</ul>
-      <div class="lfill">${art(g.coverArt)}</div>
+      <div class="lfill">${art(s.cont ? g.coverArt : s.art)}</div>
     </div>`;
 
   const header = `
@@ -1326,17 +1344,17 @@ export function buildListHtml(g, mode, { tpt = false, heights = null } = {}) {
   const extra = `
 .lpg{display:flex;flex-direction:column}
 .lhead{display:flex;align-items:center;gap:18px;position:relative}
-.lhtext{flex:1}.lhead h1{font-weight:800;line-height:1;margin:8px 0 10px;font-size:44px}
-.lhead .tagline{font-size:17px;line-height:1.45}
-.lcover{flex:none;width:1.6in}.lcover .bart{width:100%;display:block}
+.lhtext{flex:1}.lhead h1{font-weight:800;line-height:1;margin:8px 0 10px;font-size:calc(44px * var(--ls,1))}
+.lhead .tagline{font-size:calc(17px * var(--ls,1));line-height:1.45}
+.lcover{flex:none;width:calc(1.6in * var(--ls,1))}.lcover .bart{width:100%;display:block}
 .lgrid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-top:calc(var(--sp,1) * 16px)}
 .lsec{background:var(--card);border:1px solid rgba(93,125,83,.16);border-top:4px solid var(--accent);border-radius:14px;padding:12px 16px 10px;margin-bottom:calc(var(--sp,1) * 12px);box-shadow:0 2px 10px -6px rgba(70,55,30,.25)}
-.lsechead{display:flex;align-items:center;gap:10px;margin-bottom:6px;break-after:avoid}.lchecks li{break-inside:avoid}.lcontl{font:700 10px 'JetBrains Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-left:6px}.lsechead h3{flex:1;font-size:22px}
-.lsechead .bart{width:56px;height:56px;object-fit:contain;flex:none}
+.lsechead{display:flex;align-items:center;gap:10px;margin-bottom:6px;break-after:avoid}.lchecks li{break-inside:avoid}.lcontl{font:700 10px 'JetBrains Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-left:6px}.lsechead h3{flex:1;font-size:calc(22px * var(--ls,1))}
+.lsechead .bart{width:calc(56px * var(--ls,1));height:calc(56px * var(--ls,1));object-fit:contain;flex:none}
 .lsechead .blaze.sm{width:28px;height:28px;border-radius:8px}.lsechead .blaze.sm span{font-size:15px}
-.lchecks li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;padding:calc(var(--sp,1) * 3px) 0;border-top:1px dashed rgba(93,125,83,.22)}.lchecks li:first-child{border-top:0}
+.lchecks li{display:flex;gap:10px;align-items:flex-start;font-size:calc(15px * var(--ls,1));line-height:1.4;padding:calc(var(--sp,1) * 3px) 0;border-top:1px dashed rgba(93,125,83,.22)}.lchecks li:first-child{border-top:0}
 .lbox{flex:none;width:17px;height:17px;border:2px solid var(--accent);border-radius:4px;background:#fff;margin-top:2px}
-.lend{position:relative;display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:stretch;margin-top:calc(var(--sp,1) * 14px)}.lend .lhow{margin:0}.lhow p{font-size:14.5px;line-height:1.5}
+.lend{position:relative;display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:stretch;margin-top:calc(var(--sp,1) * 14px)}.lend .lhow{margin:0}.lhow p{font-size:calc(14.5px * var(--ls,1));line-height:1.5}
 .lclose{position:relative;display:flex;flex-direction:column;gap:10px}
 .lcta{flex:1;display:block;text-decoration:none;color:#fff;background:var(--accent);border-radius:16px;padding:14px 18px}
 .lcta b{font:800 18px 'Bricolage Grotesque'}.lcta p{font-size:13.5px;line-height:1.45;margin-top:3px;color:#fff}.lcta .ctaurl{display:inline-block;margin-top:8px;font:700 12.5px 'JetBrains Mono';letter-spacing:.04em;color:#fff;text-decoration:underline;text-underline-offset:3px}.footlink{color:inherit;text-decoration:underline;text-underline-offset:2px}
@@ -1354,5 +1372,5 @@ export function buildListHtml(g, mode, { tpt = false, heights = null } = {}) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>${css(layout, base.accent, base.soft, bw, base.paper)}${extra}</style></head>
-<body class="${layout}${bw ? ' bw' : ''}">${body}</body></html>`;
+<body class="${layout}${bw ? ' bw' : ''}" style="--ls:${scale}">${body}</body></html>`;
 }

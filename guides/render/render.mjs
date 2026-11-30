@@ -32,7 +32,7 @@ if (backRefs?.length) {
   console.error(`Says "at the back" for a page in the guide. Name the page and say "at the end of the guide":\n  ${backRefs.join('\n  ')}`);
   process.exit(1);
 }
-const build = (m, o) => (g.type === 'map' ? buildMapHtml(g, m, { ...o, review, tpt }) : g.type === 'days' ? buildDaysHtml(g, m, { tpt }) : g.type === 'capable' ? buildCapableHtml(g, m) : g.type === 'list' ? buildListHtml(g, m, { tpt, heights: o?.heights }) : buildHtml(g, m, { ...o, tpt }));
+const build = (m, o) => (g.type === 'map' ? buildMapHtml(g, m, { ...o, review, tpt }) : g.type === 'days' ? buildDaysHtml(g, m, { tpt }) : g.type === 'capable' ? buildCapableHtml(g, m) : g.type === 'list' ? buildListHtml(g, m, { tpt, heights: o?.heights, scale: o?.scale ?? 1 }) : buildHtml(g, m, { ...o, tpt }));
 const tag = (bonus ? '-bonus' : '') + (review ? '-review' : '') + (tpt ? '-tpt' : '') + (preview ? '-preview' : '');
 const outDir = outArg ?? path.join('notes', 'guides');
 fs.mkdirSync(outDir, { recursive: true });
@@ -98,11 +98,23 @@ for (const m of ['print', 'print-bw']) {
   file = await load(build(m, { bonus }), 816);
   if (g.type === 'list') {
     // Measure every checklist section, the header and the closing boxes, then lay out the real pages.
-    const heights = await evaluate(`(() => { const pg = document.querySelector('.pg'); const cs = getComputedStyle(pg); const h = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect().height : 0; };
+    // Short lists should fit one page (like the originals): try slightly smaller type before spilling.
+    const measure = () => evaluate(`(() => { const pg = document.querySelector('.pg'); const cs = getComputedStyle(pg); const h = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect().height : 0; };
       return { page: pg.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 8,
         header: h('.lhead') + 16, closing: h('.lend') + 24,
         sections: [...document.querySelectorAll('.lsec')].map((e) => ({ head: e.querySelector('.lsechead').getBoundingClientRect().height + 6 + 22 + 16, items: [...e.querySelectorAll('.lchecks li')].map((li) => li.getBoundingClientRect().height) })) }; })()`);
-    file = await load(build(m, { bonus, heights }), 816);
+    let chosen = null;
+    for (const scale of [1, 0.94, 0.88, 0.83, 0.78]) {
+      file = await load(build(m, { bonus, scale }), 816);
+      const heights = await measure();
+      const html = build(m, { bonus, heights, scale });
+      const n = (html.match(/<section class="pg /g) || []).length;
+      if (!chosen) chosen = { html, n, scale };
+      if (n === 1) { chosen = { html, n, scale }; break; }
+      if (g.count > 40) break;
+    }
+    if (chosen.scale !== 1) console.log(m, 'scale', chosen.scale, 'pages', chosen.n);
+    file = await load(chosen.html, 816);
   }
   await trimForPreview();
   // Each page spreads its sections apart until it fills the page (text size stays fixed).

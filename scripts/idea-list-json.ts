@@ -21,6 +21,16 @@ const ART: Record<string, { cover: string; sections: string[] }> = {
     cover: 'wc/explorer-sun-shade.jpg',
     sections: ['wc/micro-magnifier.jpg', 'wc/signs-feather.jpg', 'wc/plants-jagged-leaf.jpg', 'wc/sound-bird.jpg', 'wc/signs-tracks.jpg'],
   },
+  'backyard-science-ideas': { cover: 'wc/stem-14.jpg', sections: ['wc/journal-06.jpg', 'wc/journal-29.jpg', 'wc/walk-s3.jpg'] },
+  'forest-school-ideas': { cover: 'wc/walk-15.jpg', sections: ['wc/stem-01.jpg', 'wc/explorer-sit-still.jpg', 'wc/walk-49.jpg'] },
+  'outdoor-survival-ideas': { cover: 'wc/move-16.jpg', sections: ['wc/frust-whistle.jpg', 'wc/stem-24.jpg', 'wc/stem-04.jpg'] },
+  'seasonal-scavenger-ideas': { cover: 'wc/journal-19.jpg', sections: ['wc/journal-35.jpg', 'wc/walk-28.jpg', 'wc/walk-s5.jpg', 'wc/journal-23.jpg'] },
+  'land-art-ideas': { cover: 'wc/landart-01.jpg', sections: ['wc/landart-03.jpg', 'wc/landart-13.jpg', 'wc/landart-22.jpg'] },
+  'stem-ideas': { cover: 'wc/stem2-15.jpg', sections: ['wc/stem2-11.jpg', 'wc/stem-15.jpg', 'wc/stem2-17.jpg'] },
+  'engineering-ideas': { cover: 'wc/stem-02.jpg', sections: ['wc/stem-23.jpg', 'wc/stem2-18.jpg', 'wc/stem2-24.jpg'] },
+  'creative-ideas': { cover: 'wc/crafts-frame.jpg', sections: ['wc/builder-paintbrush.jpg', 'wc/explorer-story.jpg', 'wc/builder-tool.jpg'] },
+  'travel-ideas': { cover: 'wc/on-the-road.jpg', sections: ['wc/walk-01.jpg', 'wc/researcher-photos.jpg', 'wc/explorer-trail-map.jpg'] },
+  'resilience-ideas': { cover: 'wc/frust-puzzle.jpg', sections: ['wc/frust-cardhouse.jpg', 'wc/frust-balloon.jpg', 'wc/frust-hourglass.jpg'] },
 };
 
 // Idea categories to the library's category colours (guides/render/template.mjs ACCENTS).

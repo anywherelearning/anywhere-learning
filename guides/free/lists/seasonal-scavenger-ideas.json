@@ -1,0 +1,56 @@
+{
+  "type": "list",
+  "slug": "seasonal-scavenger-ideas",
+  "title": "Seasonal Scavenger Hunt Checklist: 17 Finds",
+  "tagline": "One nature hunt per season, from spring buds to winter tracks. Ages 3 to 10.",
+  "count": 17,
+  "ages": "Ages 3 to 10",
+  "category": "Outdoor Learning",
+  "categoryName": "Nature & Outdoor",
+  "avatar": "guides/assets/amelie-portrait.jpg",
+  "coverArt": "wc/journal-19.jpg",
+  "howToUse": "There is one hunt for each season, so this checklist works all year. Bring the season you are in, head outside, and let your kids search while you point out the things they walk right past. It turns a regular walk into a treasure hunt and gets everyone noticing how nature changes month to month.",
+  "sections": [
+    {
+      "name": "Spring",
+      "items": [
+        "Find a plant at three stages of growth (seed sprout mature)",
+        "Spot an insect pollinator visiting a flower",
+        "Find evidence of a bird building a nest",
+        "Locate a puddle ecosystem and observe what lives near it"
+      ],
+      "art": "wc/journal-35.jpg"
+    },
+    {
+      "name": "Summer",
+      "items": [
+        "Find five different leaf shapes and sort by type",
+        "Locate an animal home (burrow web hive nest)",
+        "Find something that uses camouflage",
+        "Spot three flying insects and describe how they move differently"
+      ],
+      "art": "wc/walk-28.jpg"
+    },
+    {
+      "name": "Autumn",
+      "items": [
+        "Collect five leaves in different stages of color change",
+        "Find three different seed dispersal strategies (wind animal gravity)",
+        "Spot evidence of an animal preparing for winter",
+        "Find something decomposing and describe what is breaking it down"
+      ],
+      "art": "wc/walk-s5.jpg"
+    },
+    {
+      "name": "Winter",
+      "items": [
+        "Find animal tracks and identify the creature",
+        "Spot three evergreen species and compare their needles",
+        "Find evidence of life under bark rocks or soil",
+        "Observe frost patterns and describe the shapes",
+        "Locate a bird and watch it for five minutes"
+      ],
+      "art": "wc/journal-23.jpg"
+    }
+  ]
+}

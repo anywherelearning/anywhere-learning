@@ -1,0 +1,59 @@
+{
+  "type": "list",
+  "slug": "creative-ideas",
+  "title": "26 Creative & Maker Ideas for Kids",
+  "tagline": "Fort building, story telling, problem inventing. Creativity that outlasts the craft supplies.",
+  "count": 26,
+  "ages": null,
+  "category": "Creativity & Maker",
+  "categoryName": "Creative & Maker",
+  "avatar": "guides/assets/amelie-portrait.jpg",
+  "coverArt": "wc/crafts-frame.jpg",
+  "howToUse": "Offer a starting point, then let your kids steer and resist tidying up their ideas. A cardboard box, a what-if question, or a broken thing to fix is all the prompt most kids need. Pull one idea out the next time you hear the words I am bored, and keep the checklist somewhere the kids can raid it themselves.",
+  "sections": [
+    {
+      "name": "Make Something",
+      "items": [
+        "Build a fort from couch cushions sheets and fairy lights",
+        "Cardboard box challenge: empty box tape markers make something",
+        "Try the one-material challenge: cardboard only make something useful",
+        "Draw a map of an imaginary island with regions rules and inhabitants",
+        "Build a Minecraft world with a parliament farms and trading posts",
+        "Design and playtest a board game with rules and pieces",
+        "Create a family newspaper with sections (weather sports gossip comics)",
+        "Write a choose-your-own-adventure story",
+        "Build a Rube Goldberg machine from household items"
+      ],
+      "art": "wc/builder-paintbrush.jpg"
+    },
+    {
+      "name": "Tell a Story",
+      "items": [
+        "Film script and edit a short video about something they learned",
+        "Write a letter to a relative who will actually write back",
+        "Create a restaurant menu for a meal the kid is cooking",
+        "Script a video they want to film",
+        "Write an instruction manual for a LEGO build",
+        "Make a presentation to grandparents about a topic they studied",
+        "Write a complaint letter to a company about a product that broke",
+        "Start a family travel blog where everyone contributes"
+      ],
+      "art": "wc/explorer-story.jpg"
+    },
+    {
+      "name": "Invent & Solve",
+      "items": [
+        "Give kids a broken thing and a roll of tape: see if they can fix it",
+        "Invent a sport with random objects (balls cones pool noodles)",
+        "Ask \"what if\" questions at dinner (\"What if gravity worked sideways?\")",
+        "Give kids a real problem to solve (reorganize a closet plan a meal with limited ingredients)",
+        "Hand them a broken thing and let them figure out a repair",
+        "Keep a \"Game Inventor's Notebook\" to record rules",
+        "Draw the same imaginary city from different time periods",
+        "Give kids a space and say \"invent a game. You have 10 minutes\"",
+        "Build a kinetic sculpture that moves under wind or gravity"
+      ],
+      "art": "wc/builder-tool.jpg"
+    }
+  ]
+}

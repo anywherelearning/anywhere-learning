@@ -1,0 +1,57 @@
+{
+  "type": "list",
+  "slug": "stem-ideas",
+  "title": "STEM Challenges for Kids: 24 No-Kit Builds",
+  "tagline": "Cardboard, tape, and a challenge: 24 builds and experiments straight from the recycling bin.",
+  "count": 24,
+  "ages": "Ages 5 to 12",
+  "category": "Writing & Communication",
+  "categoryName": "STEM & Engineering",
+  "avatar": "guides/assets/amelie-portrait.jpg",
+  "coverArt": "wc/stem2-15.jpg",
+  "howToUse": "STEM does not need a kit or a screen. Hand your kids cardboard, tape, and a clear challenge, then step back and let them think it through. When something fails, ask what they would change instead of fixing it for them. Pick a build that uses whatever is in your recycling bin today and let the engineering happen.",
+  "sections": [
+    {
+      "name": "Build & Engineer",
+      "items": [
+        "Build the tallest tower from spaghetti and marshmallows",
+        "Design a paper airplane that goes the farthest (try three designs)",
+        "Build a craft-stick bridge that holds a book",
+        "Engineer a foil boat that carries the most pennies before sinking",
+        "Build a marble run on a wall using cardboard tubes and tape",
+        "Design a container that protects an egg from a one-story drop",
+        "Build a wind-powered cart that rolls across a table",
+        "Construct a catapult from a Y-shaped stick and rubber band"
+      ],
+      "art": "wc/stem2-11.jpg"
+    },
+    {
+      "name": "Science & Experiment",
+      "items": [
+        "Make invisible ink from lemon juice and reveal it with a warm lamp",
+        "Mix cornstarch and water and test when it acts solid vs liquid",
+        "Test which paper towel brand absorbs the most water per sheet",
+        "Drop objects from the same height and see which lands first",
+        "Track shadows hourly by marking a stick's shadow tip with rocks",
+        "Bury five items and check weekly to track decomposition",
+        "Grow salt or sugar crystals on a string over a week and compare",
+        "Test which surfaces hold heat: sun-warmed rock vs shaded rock"
+      ],
+      "art": "wc/stem-15.jpg"
+    },
+    {
+      "name": "Backyard STEM",
+      "items": [
+        "Build a bridge across a gap using only sticks stones and bark",
+        "Dig water channels in sand or dirt to move water from A to B",
+        "Design a shelter for a toy using found materials",
+        "Make a compass from a needle a magnet and a bowl of water",
+        "Roll different objects down a slope and compare speed",
+        "Build a balloon rocket on a string across the yard and test angles",
+        "Engineer a solar oven that melts chocolate",
+        "Build a working weather station with three homemade instruments"
+      ],
+      "art": "wc/stem2-17.jpg"
+    }
+  ]
+}

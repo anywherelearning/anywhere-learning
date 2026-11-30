@@ -1,0 +1,48 @@
+{
+  "type": "list",
+  "slug": "backyard-science-ideas",
+  "title": "Backyard Science Checklist: 15 Experiments",
+  "tagline": "Real experiments with water, dirt, jars, and sunlight. The mess is the lesson. Ages 5 to 11.",
+  "count": 15,
+  "ages": "Ages 5 to 11",
+  "category": "Outdoor Learning",
+  "categoryName": "Nature & Outdoor",
+  "avatar": "guides/assets/amelie-portrait.jpg",
+  "coverArt": "wc/stem-14.jpg",
+  "howToUse": "These are hands-on science experiments you do alongside your kids, not demos they watch. Set up the materials together, ask what they think will happen before you start, and let them get it wrong. The mess and the surprise are where the learning lives. Work through one experiment at a time and let the questions pile up.",
+  "sections": [
+    {
+      "name": "Water & Weather",
+      "items": [
+        "Run an evaporation race: water in sun shade and cover check hourly",
+        "Make a DIY rain gauge and track rainfall over a week",
+        "Build a liquid density tower with honey dish soap water oil",
+        "Test what floats in a puddle (leaf stick pebble feather)",
+        "Time how long a puddle takes to evaporate on a hot vs cool day"
+      ],
+      "art": "wc/journal-06.jpg"
+    },
+    {
+      "name": "Plants & Soil",
+      "items": [
+        "Plant the same seed in full sun partial shade and a dark closet",
+        "Plant three different seed types and race to see which sprouts first",
+        "Drop soil into a jar of water shake and observe the layers",
+        "Bury five items (leaf banana peel paper plastic fabric) and check weekly",
+        "Create a worm habitat in a clear jar with alternating soil and sand layers"
+      ],
+      "art": "wc/journal-29.jpg"
+    },
+    {
+      "name": "Animals & Bugs",
+      "items": [
+        "Place different foods near an ant trail and watch which they find first",
+        "Build a bug hotel from pinecones bamboo tubes bark and straw",
+        "Set up a bird feeder and log which species visit and when",
+        "Mark a one-meter square and count every living creature",
+        "Sit with eyes closed and draw a sound map of everything you hear"
+      ],
+      "art": "wc/walk-s3.jpg"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "type": "list",
+  "slug": "forest-school-ideas",
+  "title": "Forest School Checklist: 13 Activities",
+  "tagline": "Dens, mud paint, sit spots, and safe little risks. Any patch of trees will do.",
+  "count": 13,
+  "ages": "Ages 3 to 12",
+  "category": "Outdoor Learning",
+  "categoryName": "Nature & Outdoor",
+  "avatar": "guides/assets/amelie-portrait.jpg",
+  "coverArt": "wc/walk-15.jpg",
+  "howToUse": "Your job here is to give your kids time, a loose challenge, and the freedom to take small risks while you stay close. Pick one activity per visit and let them lead. The repetition is the point: the same patch of woods teaches something new every season.",
+  "sections": [
+    {
+      "name": "Build & Create",
+      "items": [
+        "Build a den from fallen branches leaned against a low tree fork",
+        "Build a miniature village on the forest floor from sticks bark and pebbles",
+        "Find a ditch or stream and build a bridge strong enough to hold a rock",
+        "Create land art by arranging natural materials in patterns on the ground",
+        "Weave grasses and wildflowers through a forked-stick frame"
+      ],
+      "art": "wc/stem-01.jpg"
+    },
+    {
+      "name": "Sense & Observe",
+      "items": [
+        "Mix different soils with water to make mud paint and paint on bark",
+        "Set up a blindfold rope trail and follow it using only touch sound and smell",
+        "Pick a sit spot and sit quietly for five to fifteen minutes observing",
+        "Sit in a circle and take turns building a collaborative story set in the woods"
+      ],
+      "art": "wc/explorer-sit-still.jpg"
+    },
+    {
+      "name": "Risk & Challenge",
+      "items": [
+        "Let kids climb a tree with low sturdy branches",
+        "Teach basic whittling with a real knife and soft wood (age 7+)",
+        "Build a small campfire together and learn fire safety",
+        "Design a natural obstacle course using logs rocks and branches"
+      ],
+      "art": "wc/walk-49.jpg"
+    }
+  ]
+}

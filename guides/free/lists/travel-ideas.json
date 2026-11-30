@@ -1,0 +1,55 @@
+{
+  "type": "list",
+  "slug": "travel-ideas",
+  "title": "22 Travel & Worldschool Activities for Kids",
+  "tagline": "Hand them the map, the budget, the questions. Learning that packs into any trip.",
+  "count": 22,
+  "ages": "Ages 5 to 14",
+  "category": "Worldschooling",
+  "categoryName": "Travel & Worldschool",
+  "avatar": "guides/assets/amelie-portrait.jpg",
+  "coverArt": "wc/on-the-road.jpg",
+  "howToUse": "These ideas work on a road trip, a day in your own city, or a trip across the globe. Let your kids explore, document what they notice, and dig into one thing that grabs them. Bring the checklist along wherever you are headed next, and let the place itself set the lesson plan.",
+  "sections": [
+    {
+      "name": "Explore & Discover",
+      "items": [
+        "Let kids be the navigator: hand them the map",
+        "Give each kid a small daily budget in local currency",
+        "Order food in the local language at a shop or restaurant",
+        "Visit a local museum nature center or workshop",
+        "Hold a family meeting each evening: what surprised you",
+        "Take a cooking class with a local family",
+        "Join a local sports group in a new country",
+        "Walk your downtown asking \"what is the oldest thing here?\""
+      ],
+      "art": "wc/walk-01.jpg"
+    },
+    {
+      "name": "Document & Create",
+      "items": [
+        "Start a daily travel journal (notebook photo journal or app)",
+        "Write and record an original song about a travel experience",
+        "Create a blog post with research writing and photos",
+        "Make a poster about a country: wildlife geography and culture",
+        "Film a day-in-the-life video at each new place",
+        "Photograph five things that are different from home",
+        "Draw a map of your route from memory"
+      ],
+      "art": "wc/researcher-photos.jpg"
+    },
+    {
+      "name": "Go Deep",
+      "items": [
+        "Spend a full week researching something that sparked curiosity",
+        "Pick one \"go deep\" day per week: spend all day at one site",
+        "Return to favorite spots and compare visits over time",
+        "Trace your family's immigration story on a world map",
+        "Keep a \"question jar\" notebook of every question asked during the day",
+        "Cook a meal from your family's heritage country",
+        "Interview a local person about their daily life"
+      ],
+      "art": "wc/explorer-trail-map.jpg"
+    }
+  ]
+}

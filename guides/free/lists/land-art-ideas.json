@@ -1,0 +1,47 @@
+{
+  "type": "list",
+  "slug": "land-art-ideas",
+  "title": "14 Land Art & Nature Sculpture Ideas",
+  "tagline": "Stack stones, weave leaves, leave it for the birds. Outdoor art with nothing to buy.",
+  "count": 14,
+  "ages": null,
+  "category": "Outdoor Learning",
+  "categoryName": "Nature & Outdoor",
+  "avatar": "guides/assets/amelie-portrait.jpg",
+  "coverArt": "wc/landart-01.jpg",
+  "howToUse": "Land art uses what is already on the ground: leaves, stones, sticks, petals. Head outside together and start arranging, and your kids will take it from there. You can join in by building your own piece beside theirs. Keep the checklist handy for when they need a fresh starting point, then let their ideas run.",
+  "sections": [
+    {
+      "name": "Arrange & Pattern",
+      "items": [
+        "Arrange petal mandalas from fallen blossoms in concentric circles",
+        "Create twig frames around wildflowers as natural picture frames",
+        "Arrange leaves in a color gradient from green to yellow to red",
+        "Create seed mosaics using acorns chestnuts and pine cones",
+        "Make a face on the ground with leaves and stones"
+      ],
+      "art": "wc/landart-03.jpg"
+    },
+    {
+      "name": "Build & Sculpt",
+      "items": [
+        "Make mud sculptures decorated with seeds petals and grass",
+        "Stack beach stones into balance sculptures",
+        "Build a gravity marble run using bark channels and acorns",
+        "Freeze natural materials into ice sculptures overnight",
+        "Build snow spirals walls labyrinths and furniture"
+      ],
+      "art": "wc/landart-13.jpg"
+    },
+    {
+      "name": "Weave & Hang",
+      "items": [
+        "Build a wind chime from sticks and dried seed pods",
+        "Hang leaf mobiles from tree branches",
+        "Weave stick and leaf crowns with autumn foliage",
+        "Create sand labyrinths decorated with shells and sea glass"
+      ],
+      "art": "wc/landart-22.jpg"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "type": "list",
+  "slug": "resilience-ideas",
+  "title": "Resilience Checklist: 12 Challenges for Kids",
+  "tagline": "Twelve safe ways to wobble, fail, and get back up. The bounce-back muscle, trained gently.",
+  "count": 12,
+  "ages": "Ages 4 to 12",
+  "category": "Emotional & Social Skills",
+  "categoryName": "Mindset & Emotional Skills",
+  "avatar": "guides/assets/amelie-portrait.jpg",
+  "coverArt": "wc/frust-puzzle.jpg",
+  "howToUse": "Your job here is sometimes to let them struggle. Give a challenge slightly above their level, then hold back from rescuing. Talk through what they would try next instead of what went wrong. Weave these moments into everyday life one at a time, and the bouncing back starts to come built in.",
+  "sections": [
+    {
+      "name": "Safe Failure",
+      "items": [
+        "Give them a task slightly above their skill level and resist helping",
+        "Let them try something they might fail at (a recipe a build a new skill)",
+        "After a failure ask \"what would you do differently\" not \"what went wrong\"",
+        "Tell stories about your own failures and what you learned"
+      ],
+      "art": "wc/frust-cardhouse.jpg"
+    },
+    {
+      "name": "Bounce Back",
+      "items": [
+        "Set a challenge they cannot complete in one try (juggling solving a puzzle learning a knot)",
+        "When they say \"I can't\" add \"yet\" and mean it",
+        "Give them a broken thing and no instructions",
+        "Create a family \"failure trophy\" to celebrate the best attempt of the week"
+      ],
+      "art": "wc/frust-balloon.jpg"
+    },
+    {
+      "name": "Perspective",
+      "items": [
+        "Ask \"will this matter in a week? a month? a year?\"",
+        "Read a biography together and count the setbacks before the success",
+        "Play \"what is the worst that could happen\" and follow it to the logical (undramatic) end",
+        "Compare a photo of them one year ago to now and list everything they learned"
+      ],
+      "art": "wc/frust-hourglass.jpg"
+    }
+  ]
+}
