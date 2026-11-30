@@ -1085,7 +1085,6 @@ const posts: BlogPost[] = [
   {
     slug: 'outdoor-stem-challenges',
     title: '15 Outdoor STEM Challenges That Don\u2019t Feel Like School',
-    seoTitle: 'Outdoor STEM Activities for Kids: 15 Challenges, No Kit',
     metaDescription: '15 outdoor STEM activities for kids, built from sticks, mud, water and whatever is outside. Build it, test it, measure it, try again. Nothing to buy.',
     excerpt: 'No lab coat required. These outdoor STEM activities use sticks, mud, water, and curiosity to teach engineering, physics, biology, and problem-solving.',
     hook: 'A creek, a pile of sticks, and a challenge. That\u2019s three hours of engineering no worksheet can match.',

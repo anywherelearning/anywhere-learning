@@ -57,6 +57,11 @@ const NOISE_QUERIES = new Set([
   'anyones learning',
   'learn anywhere',
   'educational guide llblogkids',
+  // Added Nov 30 2026: fixed-position, single-source patterns with 0 clicks.
+  // Childcare query: 100% Australia desktop at ~21 every day. History query:
+  // ~3,500 impressions at position 5, never a click, switched on and off.
+  'what is age appropriate decision making in childcare',
+  'how to make history interesting for kids',
 ]);
 const BRAND_RE = /anywhere\s*learning|anywherelearning/i;
 const KEY_EVENTS = ['generate_lead', 'start_trial', 'purchase'];

@@ -593,6 +593,11 @@ export const productDescriptions: Record<string, ProductDescription> = {
       'A field guide checklist, like a real scientist',
     ],
     skillTags: ['Biology', 'Art', 'Engineering', 'Scientific Thinking', 'Design'],
+    seo: {
+      title: "Create a Creature and Build Its Habitat: Kids' Project",
+      description:
+        'Kids invent an animal, give every feature a survival job, then build the habitat it needs in a shoebox. A hands-on biology project for ages 6 to 14.',
+    },
     insideTheLearning: {
       lead:
         'Your child invents a creature and then builds the habitat that would actually keep it alive. Every design choice has to be justified biologically: this diet needs these teeth, this climate needs this adaptation. Then they build a physical model of it, which is where the spatial reasoning kicks in.',
