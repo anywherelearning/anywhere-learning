@@ -300,7 +300,7 @@ const DECEMBER_2026 = {
       read: { slug: 'raise-creative-kids', title: 'How to Raise Creative Kids (Without Buying More Craft Supplies)' },
       books: [
         { ages: 'Ages 4–8', title: 'The Most Magnificent Thing', author: 'Ashley Spires', cover: '/books/the-most-magnificent-thing.jpg', link: 'https://bookshop.org/book/9781554537044' },
-        { ages: 'Ages 9–12', title: 'The Invention of Hugo Cabret', author: 'Brian Selznick', cover: '/books/the-invention-of-hugo-cabret.jpg', link: 'https://bookshop.org/book/9780439813785' },
+        { ages: 'Ages 10–14', title: 'The Boy Who Harnessed the Wind', author: 'William Kamkwamba and Bryan Mealer', cover: '/books/the-boy-who-harnessed-the-wind.jpg', link: 'https://bookshop.org/book/9780147510426' },
       ],
       extra: {
         title: 'Set up a making corner',
@@ -336,8 +336,8 @@ const DECEMBER_2026 = {
     extras: {
       read: { slug: 'holiday-budget-challenge-kids', title: 'Holiday Budget Challenge for Kids: Let Them Plan the Gifts With Real Money' },
       books: [
-        { ages: 'Ages 3–7', title: 'The Snowy Day', author: 'Ezra Jack Keats', cover: '/books/the-snowy-day.jpg', link: 'https://bookshop.org/book/9780670654000' },
-        { ages: 'Ages 11–14', title: "Brian's Winter", author: 'Gary Paulsen', cover: '/books/brians-winter.jpg', link: 'https://bookshop.org/book/9780307929587' },
+        { ages: 'Ages 4–8', title: 'Celebrations Around the World', author: 'Katy Halford', cover: '/books/celebrations-around-the-world.jpg', link: 'https://bookshop.org/book/9781465483904' },
+        { ages: 'Ages 8–12', title: 'The Phantom Tollbooth', author: 'Norton Juster', cover: '/books/the-phantom-tollbooth.jpg', link: 'https://bookshop.org/book/9780394820378' },
       ],
       extra: {
         title: 'Slow holiday days',
