@@ -9761,8 +9761,8 @@ const posts: BlogPost[] = [
       { type: 'product-callout', slug: 'mini-magazine-creator', pinned: true, context: 'Prefer paper? Mini Magazine Creator walks your kid through planning, writing and laying out a real magazine for real readers.' },
 
       { type: 'heading', level: 2, text: '4. Write a story set where you are' },
-      { type: 'paragraph', text: 'In Florida, each kid wrote a story set in the places we were visiting. One was about a mysterious house in the Keys, the other about baby sea turtles hatching. Then they recorded them as narrated audiobooks, with a picture for every scene.' },
-      { type: 'paragraph', text: 'A real setting gives a story something to hold on to. They use the street names, the weather, the animals and the details they noticed that week, and recording it adds reading out loud with expression, which is harder than it looks.' },
+      { type: 'paragraph', text: 'In Florida, each kid wrote a story set in the places we were visiting. My son wrote about a mysterious house in the Keys, after researching the pirate history of the Keys. My daughter wrote about baby sea turtles hatching, after a tour at a nature centre where she learned all about the turtles. Then they recorded them as narrated audiobooks, with a picture for every scene.' },
+      { type: 'paragraph', text: 'A real setting gives a story something to hold on to, and a little research first gives it real details: a bit of local history, a visit to a museum or a nature centre. Recording it adds reading out loud with expression, which is harder than it looks.' },
       { type: 'product-callout', slug: 'adventure-story-map', pinned: true, context: 'Adventure Story Map helps your kid build a story around a real map, place by place, before writing a word.' },
 
       { type: 'heading', level: 2, text: '5. One story, two points of view' },
@@ -9774,9 +9774,10 @@ const posts: BlogPost[] = [
       { type: 'paragraph', text: 'Fitting facts into a melody is surprisingly hard. Every line has to be short, true and the right number of syllables, so they cut, choose and rewrite far more than they would for a paragraph. And the facts stick, for them and for whoever has to listen to it twenty times.' },
 
       { type: 'heading', level: 2, text: '7. Host a talk show about the trip' },
-      { type: 'paragraph', text: 'Our travel website ends with a family talk show about the trip, with my son as the host and my daughter as his guest.' },
+      { type: 'paragraph', text: 'Our travel website ends with a family talk show about the trip. My son was in charge of the interviews: he interviewed his dad, me and his sister, and he had to ask each guest different questions. We worked on it together, talking about what makes a deeper question.' },
+      { type: 'paragraph', text: 'My daughter was a guest, and she was also in charge of the ads. She made three: one for El Salvador mangoes, one for an invented towel that dries you instantly and one for an invented air conditioning company. In the end, they put it all together into one movie in iMovie.' },
       { type: 'image', src: '/images/travel-journal-talk-show.jpeg', alt: 'A boy and a girl sitting in wicker chairs facing each other, filming a talk-show style interview about their trip, palm trees outside the window behind them', caption: 'The end-of-trip talk show, with my son as the host.' },
-      { type: 'paragraph', text: 'An interview is speaking, listening and thinking on your feet at the same time. Writing good questions is the real skill: "Did you like it?" gets one word, while "What surprised you the most?" gets a story.' },
+      { type: 'paragraph', text: 'An interview is speaking, listening and thinking on your feet at the same time. Writing good questions is the real skill: "Did you like it?" gets one word, while "What surprised you the most?" gets a story. The ads are persuasive writing in disguise: a product, an audience and a short time to convince them. And editing it all into one movie means planning the order, cutting what doesn’t work and making it flow.' },
 
       { type: 'heading', level: 2, text: 'And this year: a camera' },
       { type: 'paragraph', text: 'This winter, the kids started photography lessons, and we bought them a digital camera. They are learning to use it properly and to make a great photo, not just take one. A photo journal with one picture a day and a line about why they took it might be the next project on this list.' },
