@@ -236,7 +236,7 @@ The brand's core philosophy: meaningful learning happens everywhere · kitchens,
 - About: ${SITE_URL}/about
 - FAQ: ${SITE_URL}/faq
 - Free 7-day guide: ${SITE_URL}/free-guide
-- Activity Ideas: ${SITE_URL}/ideas (15 free printable checklists, no signup)
+- Activity Ideas: ${SITE_URL}/ideas (17 free printable checklists, no signup)
 - Contact: info@anywherelearning.co
 - Pinterest: https://ca.pinterest.com/anywherelearning/
 - Instagram: https://www.instagram.com/anywherelearning

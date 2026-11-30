@@ -83,6 +83,40 @@ export const IDEA_LIST_SEO: Record<string, IdeaListSeo> = {
     ],
   },
 
+  'outdoor-survival-ideas': {
+    // Nov 30 2026: new list for the outdoor survival post (its readers were
+    // offered the forest school checklist). Format-led title so it does not
+    // compete with the post for "outdoor survival skills for kids".
+    // TODO when the PDF is registered in lib/idea-list-pdfs: add "PDF by email"
+    // to the meta and a "Is this checklist free?" FAQ like the other lists.
+    seoTitle: 'Survival Skills Checklist for Kids by Age',
+    metaDescription:
+      '15 outdoor survival skills for kids ages 6 to 14, sorted by age: stay put, signal with three, find north with a stick, stay warm and dry.',
+    howToUse:
+      'Pick one skill per walk and practise it like a game, calmly and often, the same way you practise crossing the street. Start your kid on their own age band and let them tick skills off as they get confident. You stay close and play the searcher, the lost hiker or the one asking what if.',
+    faqs: [
+      {
+        question: 'What survival skills should kids learn first?',
+        answer:
+          'Kids should learn how to get found first: say the plan out loud before leaving, stay put and hug a tree if they are lost, answer when someone calls their name, and blow three whistle blasts. Shelter, navigation and fire all come after those.',
+      },
+      {
+        question: 'What age can kids start learning survival skills?',
+        answer:
+          'Kids as young as 5 or 6 can learn the core rules, and programs like Hug-a-Tree are taught to children aged 5 to 11. From about 9, kids can add measuring, navigation and shelter tests, and from 12 they can take on decisions like STOP and spotting cold in someone else.',
+      },
+      {
+        question: 'Do kids need special gear to practise these?',
+        answer:
+          'No special gear is needed for any of these skills. A whistle on a string, a bright layer, a water bottle, two jars and a straight stick cover the whole checklist.',
+      },
+      {
+        question: 'How do you teach survival skills without scaring kids?',
+        answer:
+          'Teach survival skills as games on normal walks, not as warnings. Hide and find at a tree, measure how far a whistle carries, find north with a shadow stick. Kids remember what they practised and measured far better than a rule they were told.',
+      },
+    ],
+  },
   'forest-school-ideas': {
     // Oct 26 2026: lead with the searched phrase "forest school activities"
     // (the list converts; "checklist" is not what people type).

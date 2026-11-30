@@ -222,6 +222,49 @@ export const IDEAS_DATA: IdeaCategory[] = [
         ],
       },
       {
+        slug: 'outdoor-survival-ideas',
+        blogSlug: 'outdoor-survival-skills-for-kids',
+        title: 'Outdoor Survival Skills Checklist: 15 by Age',
+        cardExcerpt:
+          'Stay put, signal with three, find north with a stick. Fifteen survival skills sorted by age, practised as games.',
+        published: '2026-11-30',
+        updated: '2026-11-30',
+        intro:
+          'This free printable checklist has 15 outdoor survival skills for kids ages 6 to 14, sorted into three age bands. They come down to three things: how to get found, how to stay warm and dry, and how to make one good decision when something goes wrong. Practise them as games on normal family walks, then let your kid tick them off.',
+        sections: [
+          {
+            name: 'Ages 6 to 8: the core rules',
+            items: [
+              'Say the plan out loud before you leave: who you are with, where you are going, when you will be back',
+              'If you are lost, stay where you are and hug a tree',
+              'Answer when someone calls your name, even if you are scared you are in trouble',
+              'Blow three whistle blasts, pause to listen, and repeat',
+              'Wear the brightest layer on top so you are easy to spot',
+            ],
+          },
+          {
+            name: 'Ages 9 to 11: measure and lead',
+            items: [
+              'Count how many steps away a voice stops carrying, then a whistle, and compare',
+              'Find north with a shadow stick and two stones placed 15 minutes apart',
+              'Test which jar of warm water stays warmer: buried in dry leaves or on bare ground',
+              'Lead at every trail junction and pick a landmark to recognize on the way back',
+              'Write a trip plan someone else could follow, and pack your own kit from a list',
+            ],
+          },
+          {
+            name: 'Ages 12 to 14: decide and take charge',
+            items: [
+              'Use STOP when something goes wrong: Stop, Think, Observe, Plan',
+              'Spot the early signs of cold in someone else: stumbles, mumbles, fumbles, grumbles',
+              'Plan the water for a family hike, and know stream water must be boiled before drinking',
+              'Follow a handrail, like a creek, a road or a power line, back to where you started',
+              'With an adult, clear a 10-foot circle for a fire, then drown, stir and drown it until it is cold',
+            ],
+          },
+        ],
+      },
+      {
         slug: 'seasonal-scavenger-ideas',
         blogSlug: 'seasonal-scavenger-hunts',
         title: 'Seasonal Scavenger Hunt Checklist: 17 Finds',

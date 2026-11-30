@@ -7,12 +7,12 @@ export const metadata: Metadata = {
   // Absolute so the keyword-led tag isn't pushed past the SERP cutoff
   title: { absolute: 'Activity Ideas for Kids: 15 Free Printable Checklists' },
   description:
-    '340+ activity ideas for kids in 16 free printable checklists: nature, STEM, life skills, cooking, travel, and more. Free to read in full, PDFs sent by email.',
+    '350+ activity ideas for kids in 17 free printable checklists: nature, STEM, life skills, cooking, travel, and more. Free to read in full, PDFs sent by email.',
   alternates: { canonical: 'https://anywherelearning.co/ideas' },
   openGraph: {
     title: 'Activity Ideas for Kids: 15 Free Printable Checklists',
     description:
-      '340+ activity ideas for kids in 16 free printable checklists. Browse by category: nature, kitchen, life skills, STEM, creative, travel, AI, and mindset.',
+      '350+ activity ideas for kids in 17 free printable checklists. Browse by category: nature, kitchen, life skills, STEM, creative, travel, AI, and mindset.',
     url: 'https://anywherelearning.co/ideas',
     type: 'website',
     images: [
@@ -105,7 +105,7 @@ export default function IdeasPage() {
               Activity <span className="italic text-forest">ideas for kids.</span>
             </h1>
             <p className="mx-auto mt-5 max-w-[640px] text-[17.5px] leading-[1.55] text-[#5c5a54] md:text-[18.5px]">
-              {totalLists} free printable checklists with 320+ activity ideas for kids,
+              {totalLists} free printable checklists with 350+ activity ideas for kids,
               across nature, kitchen, life skills, STEM, creative, travel, AI, and mindset. Grab a
               list, pin it to the fridge, and check things off together. Every list is free to read
               in full, and we email you the printable.
