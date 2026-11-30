@@ -1234,7 +1234,7 @@ export function buildListHtml(g, mode, { tpt = false, heights = null } = {}) {
   LINE_ART = bw;
   const layout = mode === 'phone' ? 'phone' : 'print';
   const base = ACCENTS[g.category] ?? ACCENTS.default;
-  const foot = (label) => `<footer class="foot"><span>${esc(g.title)}</span><span>${esc(label)}</span></footer>`;
+  const foot = (label) => `<footer class="foot"><span>${esc(g.title)}</span>${tpt ? `<span>${esc(label)}</span>` : `<a class="footlink" href="https://anywherelearning.co">${esc(label)}</a>`}</footer>`;
 
   // Pack into Letter pages, item by item, into two explicit columns. A long
   // section continues in the next column or page with a "continued" header.
@@ -1260,7 +1260,19 @@ export function buildListHtml(g, mode, { tpt = false, heights = null } = {}) {
     while (rest.length) {
       const room = (pages.length === 0 ? heights.page - heights.header : heights.page) - 4;
       const lastTry = pack(rest, [room - heights.closing, room - heights.closing]);
-      if (lastTry.placed === rest.length) { pages.push(lastTry.cols); rest = []; break; }
+      if (lastTry.placed === rest.length) {
+        // Last page: shrink the column height until it no longer fits, so the
+        // two columns end level and the page spacing can fill what is left.
+        // Try every split point between the two columns; keep the most level one.
+        const colH = (items) => items.reduce((sum, { si, ii }, k) => sum + H[si].items[ii] + (k === 0 || items[k - 1].si !== si ? (ii > 0 ? H[si].head - 30 : H[si].head) : 0), 0);
+        let best = null;
+        for (let k = 1; k < rest.length; k++) {
+          const a = colH(rest.slice(0, k)), b = colH(rest.slice(k)), worst = Math.max(a, b);
+          if (worst <= room - heights.closing && (!best || worst < best.worst)) best = { k, worst };
+        }
+        const split = best ? best.k : rest.length;
+        pages.push([pack(rest.slice(0, split), [Infinity]).cols[0], split < rest.length ? pack(rest.slice(split), [Infinity]).cols[0] : []]); rest = []; break;
+      }
       const { cols, placed } = pack(rest, [room, room]);
       pages.push(cols); rest = rest.slice(placed);
       if (!rest.length) closingOwnPage = true;
@@ -1273,6 +1285,7 @@ export function buildListHtml(g, mode, { tpt = false, heights = null } = {}) {
     <div class="lsec${s.cont ? ' lcont' : ''}">
       <div class="lsechead">${blaze(num(s), 'sm')}<h3>${esc(s.name)}${s.cont ? ' <span class="lcontl">continued</span>' : ''}</h3>${s.cont ? '' : art(s.art)}</div>
       <ul class="lchecks">${s.items.map((it) => `<li><span class="lbox"></span><span>${esc(it)}</span></li>`).join('')}</ul>
+      <div class="lfill">${art(g.coverArt)}</div>
     </div>`;
 
   const header = `
@@ -1326,10 +1339,11 @@ export function buildListHtml(g, mode, { tpt = false, heights = null } = {}) {
 .lend{position:relative;display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:stretch;margin-top:calc(var(--sp,1) * 14px)}.lend .lhow{margin:0}.lhow p{font-size:14.5px;line-height:1.5}
 .lclose{position:relative;display:flex;flex-direction:column;gap:10px}
 .lcta{flex:1;display:block;text-decoration:none;color:#fff;background:var(--accent);border-radius:16px;padding:14px 18px}
-.lcta b{font:800 18px 'Bricolage Grotesque'}.lcta p{font-size:13.5px;line-height:1.45;margin-top:3px;color:#fff}.lcta .ctaurl{display:block;margin-top:6px;font:700 12px 'JetBrains Mono';letter-spacing:.06em;color:#fff}
+.lcta b{font:800 18px 'Bricolage Grotesque'}.lcta p{font-size:13.5px;line-height:1.45;margin-top:3px;color:#fff}.lcta .ctaurl{display:inline-block;margin-top:8px;font:700 12.5px 'JetBrains Mono';letter-spacing:.04em;color:#fff;text-decoration:underline;text-underline-offset:3px}.footlink{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .byline{display:flex;align-items:center;gap:10px;flex:none}.byline img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 35%;border:3px solid #fff;box-shadow:0 4px 12px -6px rgba(50,40,20,.5)}.byline p{font-size:12.5px;line-height:1.4;color:var(--muted)}.byline b{color:var(--forest)}
 .lbrand{margin-top:calc(var(--sp,1) * 14px)}
 .print .lpg{justify-content:flex-start!important;padding-top:.55in!important}
+.print .lpg .lgrid{flex:1 1 auto!important;align-items:stretch}.print .lcol{display:flex;flex-direction:column}.print .lcol .lsec:last-child{flex:1;display:flex;flex-direction:column;margin-bottom:0}.lfill{display:none}.print .lcol .lsec:last-child .lfill{display:flex;flex:1;min-height:0;container-type:size;align-items:center;justify-content:center}.print .lfill .bart{max-height:100%;max-width:80%;height:auto;width:auto;object-fit:contain}@container (max-height: 95px){.lfill .bart{display:none}}
 .lclosepg{justify-content:center!important}
 .phone .lgrid{grid-template-columns:1fr}.phone .lhead{flex-direction:column-reverse;text-align:center}.phone .lcover{width:1.4in}.phone .lend{grid-template-columns:1fr}.phone .lhead h1{font-size:36px}
 .bw .lsec{border:1.5px solid #000;border-top-width:4px;box-shadow:none;background:#fff}.bw .lbox{border-color:#000}.bw .lcta{background:#fff;color:#000;border:2px solid #000}.bw .lcta p,.bw .lcta .ctaurl{color:#000}.bw .lchecks li{border-top-color:#999}.bw .byline img{filter:grayscale(1)}`;
