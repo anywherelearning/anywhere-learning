@@ -35,33 +35,33 @@
     }
   ],
   "howTo": {
-    "intro": "The hardest part is playing dumb. You'll know exactly what they mean, and you follow only what they said anyway. Each wrong turn points straight at the words that need fixing, and it's usually where the laughing starts too.",
+    "intro": "The hardest part is playing dumb: you follow only what they said, not what they meant. Each wrong turn points at the words to fix, and it's where the laughing starts.",
     "tips": [
       {
         "title": "Follow word for word",
-        "text": "If your kid says 'go forward,' keep walking until they say stop. If they say 'turn,' pick a direction yourself. Don't fill in what they meant. The gap between what they said and what they meant is the lesson."
+        "text": "'Go forward' means keep going until they say stop. 'Turn' means you pick a way. Never fill in what they meant."
       },
       {
         "title": "Let them find the mistake",
-        "text": "When you end up in the wrong place, don't explain what went wrong. Just stop and wait. Give your kid the chance to look at their words and work it out."
+        "text": "In the wrong place? Don't explain. Stop and wait, and let them find the words that broke."
       }
     ],
     "troubleshoot": [
       {
         "q": "Your kid doesn't like writing yet",
-        "a": "They say each step out loud and you write it down for them."
+        "a": "They say each step and you write it down."
       },
       {
         "q": "They get frustrated when it goes wrong",
-        "a": "Swap roles for one round, so you're the one giving confusing directions."
+        "a": "Swap roles: you give the confusing directions."
       },
       {
         "q": "It's too easy",
-        "a": "Add the blindfold for table tasks like drawing or blocks. On a route, walk right beside the follower, never near stairs."
+        "a": "Add a blindfold for drawing or blocks, never on a walking route."
       },
       {
         "q": "They say you're going wrong on purpose",
-        "a": "Agree up front: when a step could mean two things, you say both and pick one. 'Turn could be left or right. I'm picking right.'"
+        "a": "Agree up front: if a step could mean two things, you say both and pick one."
       }
     ],
     "plan": [
@@ -270,5 +270,9 @@
       }
     ],
     "timing": "Two sessions of 40 to 45 minutes: writing, the first run and finding breakdowns in the first, then fixing and rerunning in the second. Step 5's visitor directions run over the next week, and kids can write a set at home for a family guest."
+  },
+  "fromHome": {
+    "text": "My daughter wrote directions for a donut, my son for a stove, and I drew only what their words said. She forgot to say how big the first circle was, so mine came out too small and she started over. His got me to the end, but the measurements were off. He fixed them, and the second try was pretty accurate.",
+    "quotes": []
   }
 }

@@ -1361,7 +1361,7 @@ export const fallbackProducts: FallbackProduct[] = [
     stripePriceId: "price_1TLo8iAkIBECpwGm7SXopF3E",
     blobUrl: "",
     imageUrl: "/products/directions-challenge.jpg",
-    previewFile: "Preview Communication & Writing - Directions Challenge v10.pdf",
+    previewFile: "Preview Communication & Writing - Directions Challenge v11.pdf",
     category: "communication-writing",
     isBundle: false,
     bundleProductIds: null,

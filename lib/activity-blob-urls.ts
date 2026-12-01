@@ -40,7 +40,7 @@ export const ACTIVITY_BLOB_URLS: Record<string, string> = {
   "decision-lab": "https://xkj3tzlgu6ylgllk.public.blob.vercel-storage.com/Planning%20%26%20Problem-Solving%20What%20Would%20You%20Do%20Decision%20Lab%20v11.pdf",
   "decomposition-detective": "https://xkj3tzlgu6ylgllk.public.blob.vercel-storage.com/Outdoor%20%26%20Nature%20-%20Decomposition%20Detective%20v12.pdf",
   "deepfake-spotter": "https://xkj3tzlgu6ylgllk.public.blob.vercel-storage.com/AI%20%26%20Digital%20Literacy%20-%20DEEPFAKE%20%26%20MANIPULATION%20SPOTTER%20v2.pdf",
-  "directions-challenge": "https://xkj3tzlgu6ylgllk.public.blob.vercel-storage.com/Communication%20%26%20Writing%20-%20Directions%20Challenge%20v10.pdf",
+  "directions-challenge": "https://xkj3tzlgu6ylgllk.public.blob.vercel-storage.com/Communication%20%26%20Writing%20-%20Directions%20Challenge%20v11.pdf",
   "disappointment-lab": "https://xkj3tzlgu6ylgllk.public.blob.vercel-storage.com/Emotional%20%26%20Social%20Skills%20-%20The%20Disappointment%20Lab%20v2.pdf",
   "emergency-ready": "https://xkj3tzlgu6ylgllk.public.blob.vercel-storage.com/Planning%20%26%20Problem-Solving%20Emergency%20Ready%20Challenge%20v11.pdf",
   "everyday-life-comparison": "https://xkj3tzlgu6ylgllk.public.blob.vercel-storage.com/Worldschooling%20-%20Everyday%20Life%20Comparison%20v2.pdf",
