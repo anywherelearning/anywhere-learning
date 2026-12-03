@@ -246,6 +246,15 @@ export default function AboutPage() {
                   className="border-b border-gray-300 pb-px transition-colors hover:border-forest hover:text-forest-dark"
                 >
                   Where Parents Talk podcast
+                </a>{' '}
+                and featured in{' '}
+                <a
+                  href="https://www.kootenaybiz.com/stories/anywhere-learning"
+                  target="_blank"
+                  rel="noopener"
+                  className="border-b border-gray-300 pb-px transition-colors hover:border-forest hover:text-forest-dark"
+                >
+                  KootenayBiz
                 </a>
               </p>
             </div>
