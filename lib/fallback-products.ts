@@ -3043,7 +3043,7 @@ export const fallbackProducts: FallbackProduct[] = [
     stripePriceId: "",
     blobUrl: "",
     imageUrl: "/products/house-detective.jpg",
-    previewFile: "Preview Worldschooling - House Detective v5.pdf",
+    previewFile: "Preview Worldschooling - House Detective v6.pdf",
     category: "worldschooling",
     isBundle: false,
     bundleProductIds: null,
