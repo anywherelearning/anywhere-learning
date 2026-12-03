@@ -64,26 +64,26 @@
   },
   "lesson": {
     "text": "A traditional house is an answer to the weather. The roof, the walls, the windows and even the colour were chosen, over many years, to deal with the heat, the cold, the rain or the wind of that place, using what was close at hand.",
-    "before": "'Houses here are just old and small.'",
+    "before": "'The houses here are just grey boxes.'",
     "model": [
       {
         "part": "Spotted",
-        "line": "Thick walls, tiny windows, a wide roof that sticks out past the walls."
+        "line": "Concrete walls, flat roofs, metal rods sticking up from the top."
       },
       {
-        "part": "Weather",
-        "line": "Hot afternoons, then heavy rain almost every day in the rainy season."
+        "part": "Place",
+        "line": "Mild all year, a long rainy season, and earthquakes."
       },
       {
         "part": "Theory",
-        "line": "Thick walls keep the heat out; the wide roof keeps rain off the walls."
+        "line": "Concrete with steel inside holds up in an earthquake; a flat roof becomes an extra room."
       },
       {
-        "part": "Test",
-        "line": "Under the sun, the ice in the thick-walled model melted last."
+        "part": "Compare",
+        "line": "Back in Canada: steep roofs so the snow slides off, and chimneys for the cold."
       }
     ],
-    "modelNote": "'Old and small' was a judgment. 'Thick walls against the heat, a wide roof against the rain' is an explanation, and the ice cube that lasted longest proved it."
+    "modelNote": "'Grey boxes' was a judgment. 'Built for earthquakes, with a roof you can use' is an explanation, and putting it next to a house from home showed that every difference has a reason."
   },
   "steps": [
     {
@@ -347,7 +347,11 @@
   },
   "photo": {
     "src": "guides/assets/house-detective.jpg",
-    "alt": "Watercolour illustration of two small cardboard model houses on a table in the sun, one with a wide roof and thick walls, the other a plain box, with ice cubes and a sketchbook of houses nearby",
-    "caption": "Two houses, two ice cubes, one sunny windowsill."
+    "alt": "A boy and a girl at a table drawing houses with markers, with a Guatemala and Canada house drawing in front of them",
+    "caption": "A house from here next to a house from home, every difference with a reason."
+  },
+  "fromHome": {
+    "text": "On a walk around San Pedro La Laguna, Guatemala, my kids noticed right away that almost every house is concrete, and that metal rods stick up from many of the roofs. Their guesses about why were pretty close. The rods stumped them (maybe for a clothesline?); they're usually left so a family can add another floor later. Then they drew a house from here next to a house from Canada and listed the differences: the materials, glass in the windows, heating and AC, a steep roof in Canada for the snow and a flat roof here that becomes an extra room. We had nothing to build models with, so the drawings were our models.",
+    "quotes": []
   }
 }
