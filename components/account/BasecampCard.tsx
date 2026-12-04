@@ -49,8 +49,8 @@ export default function BasecampCard({ data }: { data: BasecampCardData }) {
   }
 
   const pill: React.CSSProperties = {
-    display: 'inline-flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: 14,
-    padding: '11px 18px', borderRadius: 999, textDecoration: 'none',
+    display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: 13,
+    padding: '8px 14px', borderRadius: 999, textDecoration: 'none', whiteSpace: 'nowrap',
   };
 
   return (
@@ -60,7 +60,7 @@ export default function BasecampCard({ data }: { data: BasecampCardData }) {
         style={{
           position: 'relative', overflow: 'hidden', borderRadius: 18,
           background: `linear-gradient(160deg, ${PINE}, ${PINE_DEEP})`, color: '#F6F1E4',
-          padding: 'clamp(22px,3.5vw,34px)', boxShadow: '0 30px 60px -34px rgba(28,59,46,0.8)',
+          padding: 'clamp(18px,2.6vw,26px)', boxShadow: '0 30px 60px -34px rgba(28,59,46,0.8)',
         }}
       >
         {/* a little campfire glow in the corner */}
@@ -69,29 +69,29 @@ export default function BasecampCard({ data }: { data: BasecampCardData }) {
         <div className="bc-grid" style={{ position: 'relative' }}>
           <div>
             <div style={{ ...mono, fontSize: 11.5, fontWeight: 700, color: '#E8C99A' }}>Live with Amelie · Members only</div>
-            <h2 style={{ ...plate, fontSize: 'clamp(30px,4.6vw,44px)', letterSpacing: '-0.02em', margin: '8px 0 0', lineHeight: 1 }}>Basecamp</h2>
-            <p style={{ fontSize: 16, lineHeight: 1.55, margin: '12px 0 0', maxWidth: '46ch', color: 'rgba(246,241,228,0.88)' }}>
+            <h2 style={{ ...plate, fontSize: 'clamp(26px,3.4vw,34px)', letterSpacing: '-0.02em', margin: '8px 0 0', lineHeight: 1 }}>Basecamp</h2>
+            <p style={{ fontSize: 15, lineHeight: 1.5, margin: '8px 0 0', maxWidth: '46ch', color: 'rgba(246,241,228,0.88)' }}>
               Once a month, explorers come back to Basecamp. Get ready for this month&apos;s trail with me, ask me anything, and
-              stay for an optional show-and-tell at the end. 40 minutes on Zoom.
+              stay at the end to share ideas with other parents. 40 minutes on Zoom.
             </p>
 
-            <div style={{ marginTop: 18, display: 'grid', gap: 6 }}>
-              <div style={{ ...plate, fontSize: 21 }}>{data.dayLabel} · {data.timeLabel}</div>
+            <div style={{ marginTop: 14, display: 'grid', gap: 4 }}>
+              <div style={{ ...plate, fontSize: 19 }}>{data.dayLabel} · {data.timeLabel}</div>
               {data.subject ? (
-                <div style={{ fontSize: 15.5, lineHeight: 1.5, maxWidth: '46ch', color: '#E8C99A' }}>{data.subject}</div>
+                <div style={{ fontSize: 14.5, lineHeight: 1.45, maxWidth: '46ch', color: '#E8C99A' }}>{data.subject}</div>
               ) : data.topic ? (
                 <div style={{ fontSize: 14, color: 'rgba(246,241,228,0.8)' }}>This month&apos;s trail: {data.topic}</div>
               ) : null}
             </div>
 
             {data.zoomUrl ? (
-              <div style={{ marginTop: 20, display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+              <div style={{ marginTop: 16, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                 <a href={data.zoomUrl} target="_blank" rel="noopener noreferrer" style={{ ...pill, background: '#E8C99A', color: PINE_DEEP }}>
                   Join on Zoom <span aria-hidden="true">&rarr;</span>
                 </a>
                 {data.googleUrl && (
                   <a href={data.googleUrl} target="_blank" rel="noopener noreferrer" style={{ ...pill, background: 'rgba(246,241,228,0.12)', color: '#F6F1E4', border: '1px solid rgba(246,241,228,0.3)' }}>
-                    Add to Google Calendar
+                    Google Calendar
                   </a>
                 )}
                 <a href="/api/basecamp/calendar" style={{ ...pill, background: 'rgba(246,241,228,0.12)', color: '#F6F1E4', border: '1px solid rgba(246,241,228,0.3)' }}>
@@ -113,7 +113,7 @@ export default function BasecampCard({ data }: { data: BasecampCardData }) {
                 value={question}
                 onChange={(e) => { setQuestion(e.target.value); if (state !== 'sending') setState('idle'); }}
                 maxLength={1000}
-                rows={4}
+                rows={3}
                 placeholder="How do I get my 11-year-old to want to do this? What if my kids are 6 and 12?"
                 disabled={!data.zoomUrl}
                 style={{ width: '100%', resize: 'vertical', borderRadius: 10, border: 'none', padding: '10px 12px', fontSize: 14.5, lineHeight: 1.5, color: '#2F3A2E', background: '#FFFDF8', font: 'inherit' }}
