@@ -34,6 +34,10 @@ const CREAM = '#f6e7c8';
 const PAPER = '#fffaf0';
 const PLATE = { fontFamily: 'var(--font-plate)' } as const;
 const MONO = { fontFamily: 'var(--font-catalog)' } as const;
+const POSTCARDS: Record<string, { src: string; alt: string }> = {
+  'costa-rica': { src: '/images/country-review/postcard-costa-rica.jpg', alt: 'Brother and sister walking a wooden boardwalk through the Costa Rican jungle' },
+  'el-salvador': { src: '/images/country-review/postcard-el-salvador.jpg', alt: 'Brother and sister in helmets and harnesses before a zipline in El Salvador' },
+};
 const STAMP_INK = ['#c4836a', '#3d5c3b', '#8b5e9b', '#b5803e'];
 const STAMP_TILT = [-10, 7, -3, 4];
 // Two stamps up top, the third tucked lower and to the side, like the mockup.
@@ -445,21 +449,17 @@ export default function KidsCountryReviewPage() {
 
           {/* Postcards: the other two countries, so the page isn't all text */}
           <section aria-label="Postcards from the trip" className="grid gap-8 py-2 sm:grid-cols-2">
-            {COUNTRIES.slice(1).map((c, i) => (
+            {COUNTRIES.slice(1).map((c, i) => {
+              // Different photos from the review cards (Amelie, Dec 2026)
+              const pc = POSTCARDS[c.key];
+              return (
               <figure
                 key={c.key}
                 className="relative m-0 bg-white p-3 pb-12 shadow-[0_24px_44px_-26px_rgba(0,0,0,0.55)]"
                 style={{ rotate: `${i % 2 ? 2 : -2}deg` }}
               >
                 <div className="relative aspect-[4/3] overflow-hidden">
-                  <Image
-                    src={c.photo}
-                    alt={c.photoAlt}
-                    fill
-                    sizes="(min-width: 640px) 520px, 100vw"
-                    className="object-cover"
-                    style={{ objectPosition: c.photoPosition }}
-                  />
+                  <Image src={pc.src} alt={pc.alt} fill sizes="(min-width: 640px) 520px, 100vw" className="object-cover" />
                 </div>
                 <figcaption className="absolute bottom-3 left-4 text-[16px] italic text-[#5d574c]">
                   Greetings from {c.country}
@@ -477,7 +477,8 @@ export default function KidsCountryReviewPage() {
                   </span>
                 </OpenDetailsLink>
               </figure>
-            ))}
+              );
+            })}
           </section>
 
           <section aria-labelledby="cats">
