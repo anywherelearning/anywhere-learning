@@ -16,6 +16,7 @@ import Link from 'next/link';
 import TrialCapModal from '@/components/account/TrialCapModal';
 import AddToWeekButton from '@/components/account/AddToWeekButton';
 import WeDidIt from '@/components/account/ReaderActions';
+import GuideVideoButton from '@/components/account/GuideVideoButton';
 import { effortFor } from '@/lib/activity-effort';
 import type { GuideContent } from '@/lib/guide-content';
 import { getActivityBwBlobUrl } from '@/lib/activity-bw-blob-urls';
@@ -376,6 +377,7 @@ export default function StepReader({ guide: g, title, tier, imageUrl, trialEndsA
                 {g.photo?.caption && <figcaption>{g.photo.caption}</figcaption>}
               </figure>
             )}
+            <GuideVideoButton slug={g.slug} style={{ margin: '4px 0 14px' }} />
             {g.goal && <p className="sr-lead">{g.goal}</p>}
             {g.academics?.length ? (
               <div className="sr-card">

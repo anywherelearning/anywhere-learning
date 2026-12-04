@@ -19,6 +19,7 @@ import Link from 'next/link';
 import TrialCapModal from '@/components/account/TrialCapModal';
 import AddToWeekButton from '@/components/account/AddToWeekButton';
 import WeDidIt from '@/components/account/ReaderActions';
+import GuideVideoButton from '@/components/account/GuideVideoButton';
 import { effortFor } from '@/lib/activity-effort';
 import { minsLabel } from '@/lib/activity-visuals';
 import { areaMetaForSlug } from '@/lib/roadmap';
@@ -216,6 +217,7 @@ export default function PdfViewer({
             <div className="rd-meta">
               {[ageRange, effort ? minsLabel(effort) : null, pageCount ? `${pageCount} pages` : null].filter(Boolean).join(' · ')}
             </div>
+            <GuideVideoButton slug={slug} style={{ marginBottom: 8 }} />
             <div className="rd-actions">
               {effort && <div className="rd-trail"><AddToWeekButton slug={slug} title={title} variant="text" /></div>}
               {effort && <WeDidIt slug={slug} />}

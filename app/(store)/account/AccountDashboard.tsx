@@ -12,6 +12,7 @@ import { addToWeek, FAMILY_TARGET } from '@/lib/week';
 import { effortFor } from '@/lib/activity-effort';
 import { notifyLocalChanged } from '@/lib/account-sync';
 import { DOWNLOAD_CAP_PER_WINDOW, DOWNLOAD_CAP_WINDOW_DAYS, IS_FOUNDER_PHASE, MEMBERSHIP_PRICE_YEAR } from '@/lib/membership';
+import { guideVideo } from '@/lib/guide-videos';
 
 export interface DashboardActivity {
   slug: string;
@@ -615,6 +616,12 @@ export default function AccountDashboard({
                         ))}
                         {areas.length > 3 && <span>+{areas.length - 3}</span>}
                         <span>{a.ageRange}</span>
+                        {guideVideo(a.slug) && (
+                          <span className="inline-flex items-center gap-1 font-semibold text-forest">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+                            Video walkthrough
+                          </span>
+                        )}
                       </div>
                     </div>
 
