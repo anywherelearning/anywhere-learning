@@ -36,6 +36,13 @@ const PLATE = { fontFamily: 'var(--font-plate)' } as const;
 const MONO = { fontFamily: 'var(--font-catalog)' } as const;
 const STAMP_INK = ['#c4836a', '#3d5c3b', '#8b5e9b', '#b5803e'];
 const STAMP_TILT = [-10, 7, -3, 4];
+// Two stamps up top, the third tucked lower and to the side, like the mockup.
+const STAMP_OFFSET = [
+  { top: 0, left: 0 },
+  { top: 28, left: 0 },
+  { top: -18, left: 70 },
+  { top: 10, left: 0 },
+];
 
 export const metadata: Metadata = {
   title: { absolute: CR.seoTitle },
@@ -221,17 +228,18 @@ export default function KidsCountryReviewPage() {
               <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-[#8a8170] m-0" style={MONO}>
                 Our stamps so far &middot; the kids&rsquo; average out of 100
               </p>
-              <div className="mt-4 flex flex-wrap justify-center md:justify-start gap-x-3 gap-y-3">
+              {/* Scattered like stamps on a passport page (Amelie preferred it to a neat row). */}
+              <div className="mt-4 flex flex-wrap justify-center md:justify-start gap-x-5 max-w-[420px]">
                 {COUNTRIES.map((c, i) => (
                   <OpenDetailsLink
                     key={c.key}
                     targetId="reviews"
-                    className={`grid h-[104px] w-[104px] sm:h-[142px] sm:w-[142px] place-items-center rounded-full border-[4px] border-double text-center no-underline transition-transform hover:scale-105`}
-                    style={{ ...MONO, color: STAMP_INK[i % STAMP_INK.length], borderColor: STAMP_INK[i % STAMP_INK.length], rotate: `${STAMP_TILT[i % STAMP_TILT.length]}deg` }}
+                    className={`grid h-[128px] w-[128px] sm:h-[156px] sm:w-[156px] place-items-center rounded-full border-[4px] border-double text-center no-underline transition-transform hover:scale-105`}
+                    style={{ ...MONO, color: STAMP_INK[i % STAMP_INK.length], borderColor: STAMP_INK[i % STAMP_INK.length], rotate: `${STAMP_TILT[i % STAMP_TILT.length]}deg`, marginTop: STAMP_OFFSET[i % STAMP_OFFSET.length].top, marginLeft: STAMP_OFFSET[i % STAMP_OFFSET.length].left }}
                   >
                     <span>
-                      <span className="block text-[9.5px] sm:text-[11px] font-bold tracking-[0.14em]">{c.country.toUpperCase()}</span>
-                      <span className="block my-0.5 text-[26px] sm:text-[36px] font-extrabold leading-none" style={PLATE}>
+                      <span className="block text-[10.5px] sm:text-[12px] font-bold tracking-[0.14em]">{c.country.toUpperCase()}</span>
+                      <span className="block my-0.5 text-[30px] sm:text-[38px] font-extrabold leading-none" style={PLATE}>
                         {kidsAvg(c)}
                       </span>
                       <span className="block text-[8.5px] sm:text-[9.5px] tracking-[0.14em]">/ 100</span>
