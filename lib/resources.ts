@@ -1120,7 +1120,7 @@ const resources: ResourcePage[] = [
       },
       {
         type: 'paragraph',
-        text: 'We also started photography lessons. We bought a digital camera, and the kids are learning how to use it and how to make a great photo, not just take one. Last winter, each country also got one bigger project to show family and friends, like the ones in our [travel journal ideas for kids](/blog/travel-journal-ideas-for-kids).',
+        text: 'We also started photography lessons. We bought a digital camera, and the kids are learning how to use it and how to make a great photo, not just take one. Last winter, each country also got one bigger project to show family and friends, like the ones in our [travel journal ideas for kids](/blog/travel-journal-ideas-for-kids). And at the end of each country, everyone writes a review scored out of 100: you can read [the kids\' real reviews and print the scorecard](/ideas/kids-country-review).',
       },
       {
         type: 'heading',

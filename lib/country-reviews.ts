@@ -18,10 +18,10 @@ export const CR_PDF_BW_PATH = '/printables/kids-country-review-scorecard-bw.pdf'
 export const CR_PUBLISHED = '2026-12-03';
 
 export const CR = {
-  title: 'Kids Rate the Countries: A Travel Journal Scorecard Out of 100',
-  seoTitle: 'Travel Journal for Kids: Free Country Review Printable',
+  title: 'Kids Rate the Countries: Our Country Review Scorecard',
+  seoTitle: 'Country Review Printable for Kids: Rate a Trip Out of 100',
   metaDescription:
-    'A free travel journal printable for kids: rate a country out of 100 and justify every score. Plus my kids’ real reviews from Central America.',
+    'A free country review printable for kids: rate a trip out of 100 and justify every score. Plus my kids’ real reviews from Central America.',
   intro:
     'At the end of every country we travel through, each of us writes a review: ten categories, ten points each, and every score needs a reason, the good first. Then we compare and talk. Here are my kids’ real reviews from Central America, and a free scorecard your family can use on any trip, even a weekend away.',
   summary:

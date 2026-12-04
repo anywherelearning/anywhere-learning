@@ -165,6 +165,26 @@ export default function IdeasPage() {
                 );
               })}
 
+              {/* Not an idea list: the open country review scorecard (Dec 2026) */}
+              <li style={{ transform: 'rotate(-1deg)' }}>
+                <Link
+                  href="/ideas/kids-country-review"
+                  className="relative block h-full bg-white p-5 pt-7 text-inherit no-underline shadow-[0_18px_30px_-20px_rgba(45,58,46,0.55)] transition-transform duration-200 hover:-translate-y-1"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-1/2 top-[-10px] h-6 w-6 -translate-x-1/2 rounded-full bg-[#c4836a] shadow-[0_4px_8px_rgba(0,0,0,0.25),inset_0_-3px_0_rgba(0,0,0,0.15)]"
+                  />
+                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#c4836a]">Travel</p>
+                  <h3 className="mt-1 font-display text-[19px] leading-tight text-[#2b2a26]">Kids Rate the Countries</h3>
+                  <p className="mt-3 border-t border-dashed border-[#E2DCC8] pt-3 text-[13px] leading-snug text-gray-600">
+                    A free scorecard to rate any trip out of 100, plus my kids&rsquo; real reviews of Panama, Costa Rica
+                    and El Salvador.
+                  </p>
+                  <p className="mt-3 text-[12.5px] font-semibold text-forest-dark">See the scorecard &rarr;</p>
+                </Link>
+              </li>
+
               {/* A blank note at the end: ask for the next list */}
               <li style={{ transform: 'rotate(1.5deg)' }}>
                 <div className="relative flex h-full flex-col border-2 border-dashed border-[#d4a373] bg-[#FBF7EE] p-5 pt-7">
