@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import CourseSignup from '@/components/course/CourseSignup';
 import {
   CR,
   CR_URL,
@@ -236,15 +237,29 @@ export default function KidsCountryReviewPage() {
             </div>
           </section>
 
-          <section id="reviews" aria-labelledby="reviews-h" className="space-y-8">
-            <div>
-              <h2 id="reviews-h" className="font-display text-[clamp(1.75rem,3.5vw,2.4rem)] tracking-tight mb-2">
-                In their own words
-              </h2>
-              <p className="text-[16px] leading-[1.6] text-gray-600 m-0">
-                A few of the reasons behind the scores, translated from French. The reasons are the best part.
-              </p>
-            </div>
+          <section id="reviews" aria-labelledby="reviews-h">
+            {/* Collapsed by default (Amelie, Dec 2026): the reviews are optional
+                reading, the scorecard is the point. Still in the HTML for Google. */}
+            <details className="group rounded-2xl bg-white border border-[#e8e5de]">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 md:p-6 [&::-webkit-details-marker]:hidden">
+                <span>
+                  <span id="reviews-h" className="block font-display text-[clamp(1.5rem,3vw,2rem)] tracking-tight text-[#2f2d29]">
+                    Read their reviews
+                  </span>
+                  <span className="mt-1 block text-[15px] leading-[1.55] text-gray-600">
+                    Panama, Costa Rica and El Salvador, in their own words (translated from French).
+                  </span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#e8e5de] text-[#3d5c3b] transition-transform group-open:rotate-180"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </span>
+              </summary>
+              <div className="space-y-8 border-t border-[#f0ede6] p-4 md:p-6">
             {COUNTRIES.map((c) => (
               <article key={c.key} className="rounded-2xl bg-white border border-[#e8e5de] overflow-hidden">
                 <div>
@@ -287,6 +302,8 @@ export default function KidsCountryReviewPage() {
             <p className="text-[14.5px] text-gray-500 text-center m-0">
               We&rsquo;re on the road again this winter. New countries get added here after we&rsquo;ve left them.
             </p>
+              </div>
+            </details>
           </section>
 
           <section aria-labelledby="how">
@@ -364,6 +381,23 @@ export default function KidsCountryReviewPage() {
               </Link>
               .
             </p>
+          </section>
+
+          {/* Optional, never a gate: the scorecard stays one click, no email. */}
+          <section aria-labelledby="course" className="rounded-2xl bg-[#FBF3DC] p-6 md:p-8 text-center">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.16em] mb-2" style={{ color: ACCENT }}>
+              Want more projects like this?
+            </p>
+            <h2 id="course" className="font-display text-[clamp(1.5rem,3vw,2rem)] tracking-tight text-[#2f2d29] mb-2">
+              Real-World Learning in 5 Days
+            </h2>
+            <p className="mx-auto max-w-[52ch] text-[15.5px] leading-[1.6] text-gray-700 mb-5">
+              A free email course from a former teacher of fifteen years: five short emails that show you the learning
+              already hiding in your ordinary week, at home or on the road.
+            </p>
+            <div className="mx-auto max-w-[480px] text-left">
+              <CourseSignup id="country-review" />
+            </div>
           </section>
 
           <section aria-labelledby="faq">
