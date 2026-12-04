@@ -191,7 +191,7 @@ export const WHAT_IT_BUILDS = [
 export const FAQ: { q: string; a: string }[] = [
   {
     q: 'What categories should kids use to review a country?',
-    a: 'We use ten, each out of 10: nature and animals, beaches and ocean, food and drinks, people and welcome, safety and comfort, transport, weather, activities and fun, culture and traditions, and cleanliness. Swap any that don’t fit, like beaches for a mountain trip.',
+    a: 'We use ten, each out of 10: nature and animals, beaches and ocean, food and drinks, people and welcome, safety and comfort, transport, weather, activities and fun, culture and traditions, and cleanliness. They are a starting point: add, remove or change any category to fit your trip and your kids, like swapping beaches for ski hills or adding museums or wildlife spotting.',
   },
   {
     q: 'Does a travel scorecard work for a short trip?',

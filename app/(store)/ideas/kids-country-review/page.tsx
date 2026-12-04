@@ -304,7 +304,13 @@ export default function KidsCountryReviewPage() {
                 </div>
               ))}
             </div>
-            <h3 className="mt-8 mb-3 text-[19px] font-semibold text-[#2f2d29]">The ten categories, with prompts</h3>
+            <h3 className="mt-8 mb-2 text-[19px] font-semibold text-[#2f2d29]">The ten categories, with prompts</h3>
+            <p className="text-[15px] leading-[1.6] text-gray-600 mb-4">
+              These are the ones our family uses. Add, remove or change any of them to fit your trip and your kids:
+              swap beaches for ski hills or lakes, add a category like playgrounds, museums or wildlife spotting, or drop
+              one that doesn&rsquo;t apply. Keep ten and the total stays out of 100; with fewer or more, just score out of
+              ten times the number of categories.
+            </p>
             <ol className="grid gap-3 sm:grid-cols-2 m-0 p-0 list-none">
               {CATEGORIES.map((c, i) => (
                 <li key={c} className="rounded-2xl bg-white border border-[#e8e5de] p-4">

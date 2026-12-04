@@ -97,7 +97,7 @@ footer a{color:#8a8170;text-decoration:none}
   </div>
   <div class="flag">Draw the flag</div>
 </div>
-<p class="inst">Give each category a score out of 10 by coloring the circles (half a circle for a half point), and write the number. Then <b>explain your score</b>: start with <b>what was good</b>, then explain any points you took off. The questions can help you find examples.</p>
+<p class="inst">Give each category a score out of 10 by coloring the circles (half a circle for a half point), and write the number. Then <b>explain your score</b>: start with <b>what was good</b>, then explain any points you took off. The questions can help you find examples. You can change, add or skip any category to fit your trip.</p>
 <div class="blocks">${CATEGORIES.slice(0, 5).map((c, k) => block(c, k)).join('')}</div>
 ${foot('Page 1 of 2')}
 </div>
