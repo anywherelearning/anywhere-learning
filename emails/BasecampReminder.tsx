@@ -57,7 +57,7 @@ export default function BasecampReminder({ firstName, dayLabel, timeLabel, topic
                         ['Welcome', 'A quick hello and a little about me.'],
                         ["This month's trail", `${topic}: how to start this month's activities in ten minutes.`],
                         ['Ask the teacher', 'Your questions, about anything from motivation to mixed ages.'],
-                        ['Campfire show-and-tell', 'Optional, at the end. Kids are welcome to join just for this part.'],
+                        ['Campfire', 'Optional, at the end: share a real-world learning moment or an idea with other parents.'],
                       ].map(([t, d], i) => (
                         <tr key={t}>
                           <td style={num}>{i + 1}</td>

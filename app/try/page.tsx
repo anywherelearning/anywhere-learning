@@ -519,8 +519,8 @@ export default async function TryPage() {
                   <CheckIcon />
                   <span>
                     <strong className="font-semibold text-ink">Basecamp, live with me every month.</strong> 40 minutes
-                    on Zoom, the first Thursday of the month. Bring your questions, and kids are welcome for
-                    show-and-tell at the end. Replays are in your account.
+                    on Zoom, the first Thursday of the month. Bring your questions, and stay at the end
+                    to share ideas with other parents. Replays are in your account.
                   </span>
                 </li>
                 <li className="flex gap-3">
