@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import CourseSignup from '@/components/course/CourseSignup';
+import OpenDetailsLink from '@/components/ideas/OpenDetailsLink';
 import {
   CR,
   CR_URL,
@@ -56,6 +57,11 @@ export const metadata: Metadata = {
 };
 
 const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
+/** The two kids' totals averaged, for the stamps (one number reads better than two). */
+const kidsAvg = (c: (typeof COUNTRIES)[number]) => {
+  const a = (total(c.son.scores) + total(c.daughter.scores)) / 2;
+  return Number.isInteger(a) ? String(a) : (Math.round(a * 10) / 10).toFixed(1);
+};
 
 export default function KidsCountryReviewPage() {
   const jsonLd = {
@@ -213,29 +219,29 @@ export default function KidsCountryReviewPage() {
             </div>
             <div className="p-5 md:p-9 flex flex-col">
               <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-[#8a8170] m-0" style={MONO}>
-                Our stamps so far &middot; son &middot; daughter
+                Our stamps so far &middot; the kids&rsquo; average out of 100
               </p>
-              <div className="mt-4 flex flex-wrap justify-center md:justify-start gap-x-4 gap-y-3">
+              <div className="mt-4 flex flex-wrap justify-center md:justify-start gap-x-3 gap-y-3">
                 {COUNTRIES.map((c, i) => (
-                  <a
+                  <OpenDetailsLink
                     key={c.key}
-                    href="#reviews"
-                    className={`grid h-[132px] w-[132px] md:h-[150px] md:w-[150px] place-items-center rounded-full border-[4px] border-double text-center no-underline transition-transform hover:scale-105`}
+                    targetId="reviews"
+                    className={`grid h-[104px] w-[104px] sm:h-[142px] sm:w-[142px] place-items-center rounded-full border-[4px] border-double text-center no-underline transition-transform hover:scale-105`}
                     style={{ ...MONO, color: STAMP_INK[i % STAMP_INK.length], borderColor: STAMP_INK[i % STAMP_INK.length], rotate: `${STAMP_TILT[i % STAMP_TILT.length]}deg` }}
                   >
                     <span>
-                      <span className="block text-[12px] font-bold tracking-[0.16em]">{c.country.toUpperCase()}</span>
-                      <span className="block my-1 text-[25px] md:text-[28px] font-extrabold" style={PLATE}>
-                        {fmt(total(c.son.scores))} &middot; {fmt(total(c.daughter.scores))}
+                      <span className="block text-[9.5px] sm:text-[11px] font-bold tracking-[0.14em]">{c.country.toUpperCase()}</span>
+                      <span className="block my-0.5 text-[26px] sm:text-[36px] font-extrabold leading-none" style={PLATE}>
+                        {kidsAvg(c)}
                       </span>
-                      <span className="block text-[9.5px] tracking-[0.14em]">OUT OF 100</span>
+                      <span className="block text-[8.5px] sm:text-[9.5px] tracking-[0.14em]">/ 100</span>
                     </span>
-                  </a>
+                  </OpenDetailsLink>
                 ))}
               </div>
-              <a href="#reviews" className="mt-auto pt-5 text-[14.5px] font-semibold no-underline hover:underline" style={{ color: FOREST }}>
-                Read their reviews &darr;
-              </a>
+              <OpenDetailsLink targetId="reviews" className="mt-auto pt-5 text-[14.5px] font-semibold no-underline hover:underline" style={{ color: FOREST }}>
+                Read their reviews and every score &darr;
+              </OpenDetailsLink>
             </div>
           </div>
         </section>
@@ -248,7 +254,7 @@ export default function KidsCountryReviewPage() {
             <p className="text-[17px] leading-[1.65] text-[#3a3833] m-0">{CR.summary}</p>
           </section>
 
-          <section id="reviews" aria-labelledby="reviews-h">
+          <section id="reviews" aria-labelledby="reviews-h" className="scroll-mt-28">
             {/* Collapsed by default (Amelie, Dec 2026): the reviews and the
                 scoreboard are optional reading. Still in the HTML for Google. */}
             <details className={`group ${card}`} style={{ background: PAPER }}>
@@ -345,7 +351,7 @@ export default function KidsCountryReviewPage() {
                         <span className="text-[10px] font-bold tracking-[0.12em] leading-tight">
                           {c.country.toUpperCase()}
                           <span className="block text-[17px] font-extrabold" style={PLATE}>
-                            {fmt(total(c.son.scores))} &middot; {fmt(total(c.daughter.scores))}
+                            {kidsAvg(c)}
                           </span>
                         </span>
                       </span>
