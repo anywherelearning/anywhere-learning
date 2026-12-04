@@ -180,10 +180,33 @@ export default function KidsCountryReviewPage() {
             <p className="text-[17px] leading-[1.65] text-[#3a3833] m-0">{CR.summary}</p>
           </section>
 
-          <section aria-labelledby="scoreboard">
-            <h2 id="scoreboard" className="font-display text-[clamp(1.75rem,3.5vw,2.4rem)] tracking-tight mb-2">
+          <section id="reviews" aria-labelledby="reviews-h">
+            {/* Collapsed by default (Amelie, Dec 2026): the reviews are optional
+                reading, the scorecard is the point. Still in the HTML for Google. */}
+            <details className="group rounded-2xl bg-white border border-[#e8e5de]">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 md:p-6 [&::-webkit-details-marker]:hidden">
+                <span>
+                  <span id="reviews-h" className="block font-display text-[clamp(1.5rem,3vw,2rem)] tracking-tight text-[#2f2d29]">
+                    Read their reviews
+                  </span>
+                  <span className="mt-1 block text-[15px] leading-[1.55] text-gray-600">
+                    Their scores for Panama, Costa Rica and El Salvador, and the reasons behind them (translated from French).
+                  </span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#e8e5de] text-[#3d5c3b] transition-transform group-open:rotate-180"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </span>
+              </summary>
+              <div className="space-y-8 border-t border-[#f0ede6] p-4 md:p-6">
+          <div aria-labelledby="scoreboard">
+            <h3 id="scoreboard" className="font-display text-[clamp(1.4rem,3vw,1.9rem)] tracking-tight mb-2">
               The scoreboard
-            </h2>
+            </h3>
             <p className="text-[16px] leading-[1.6] text-gray-600 mb-5">
               Three countries, two kids, same ten categories. Out of 10 each.
             </p>
@@ -235,31 +258,7 @@ export default function KidsCountryReviewPage() {
                 </tbody>
               </table>
             </div>
-          </section>
-
-          <section id="reviews" aria-labelledby="reviews-h">
-            {/* Collapsed by default (Amelie, Dec 2026): the reviews are optional
-                reading, the scorecard is the point. Still in the HTML for Google. */}
-            <details className="group rounded-2xl bg-white border border-[#e8e5de]">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 md:p-6 [&::-webkit-details-marker]:hidden">
-                <span>
-                  <span id="reviews-h" className="block font-display text-[clamp(1.5rem,3vw,2rem)] tracking-tight text-[#2f2d29]">
-                    Read their reviews
-                  </span>
-                  <span className="mt-1 block text-[15px] leading-[1.55] text-gray-600">
-                    Panama, Costa Rica and El Salvador, in their own words (translated from French).
-                  </span>
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#e8e5de] text-[#3d5c3b] transition-transform group-open:rotate-180"
-                >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M6 9l6 6 6-6" />
-                  </svg>
-                </span>
-              </summary>
-              <div className="space-y-8 border-t border-[#f0ede6] p-4 md:p-6">
+          </div>
             {COUNTRIES.map((c) => (
               <article key={c.key} className="rounded-2xl bg-white border border-[#e8e5de] overflow-hidden">
                 <div>
