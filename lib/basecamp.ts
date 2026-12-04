@@ -51,9 +51,7 @@ export const BASECAMP_SUBJECTS: Record<string, string> = {
 };
 
 /** Replays, newest first. Add one after each session (unlisted video link). */
-export const BASECAMP_REPLAYS: { date: string; title: string; url: string }[] = [
-  { date: '2026-12-03', title: "December: Board Game Studio, a gift they can't buy (15 min)", url: 'https://youtu.be/yLMpJI3_x48' },
-];
+export const BASECAMP_REPLAYS: { date: string; title: string; url: string }[] = [];
 
 export interface BasecampSession {
   /** 'YYYY-MM-DD' in Eastern time. */
