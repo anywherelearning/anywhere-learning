@@ -144,7 +144,7 @@ export default function KidsCountryReviewPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
-      <main className="min-h-screen bg-[#f3eee4]">
+      <main className="min-h-screen bg-[#f3eee4]" style={{ backgroundImage: 'radial-gradient(rgba(139,115,85,.13) 1px, transparent 1.2px)', backgroundSize: '18px 18px' }}>
         {/* ── Passport cover ── */}
         <header className="relative overflow-hidden pb-28 md:pb-32" style={{ background: FOREST, color: CREAM }}>
           <div aria-hidden="true" className="pointer-events-none absolute inset-3 md:inset-5 rounded-[18px] border-2" style={{ borderColor: 'rgba(214,170,94,.45)' }} />
@@ -255,11 +255,27 @@ export default function KidsCountryReviewPage() {
         </section>
 
         <div className="mx-auto max-w-[1100px] px-4 md:px-6 pt-12 pb-16 space-y-14">
-          <section id="summary" className={`${card} p-6 md:p-8`} style={{ background: PAPER }}>
-            <p className="text-[12px] font-bold uppercase tracking-[0.18em] mb-2 m-0" style={{ ...MONO, color: ACCENT }}>
-              In short
+          {/* Passport ID page: the definition, with a machine-readable line under it */}
+          <section id="summary" className="overflow-hidden rounded-2xl border border-[#e6dcc7] shadow-[0_18px_40px_-28px_rgba(0,0,0,0.4)]" style={{ background: PAPER }}>
+            <div className="grid gap-5 p-6 md:grid-cols-[150px_1fr] md:p-8 items-center">
+              <div
+                aria-hidden="true"
+                className="mx-auto grid h-[120px] w-[120px] place-items-center rounded-full border-[3px] border-double text-center text-[15px] font-bold leading-[1.4] tracking-[0.18em]"
+                style={{ ...MONO, color: FOREST, borderColor: GOLD, rotate: '-6deg' }}
+              >
+                IN
+                <br />
+                SHORT
+              </div>
+              <p className="text-[17.5px] leading-[1.7] text-[#3a3833] m-0">{CR.summary}</p>
+            </div>
+            <p
+              aria-hidden="true"
+              className="m-0 overflow-hidden whitespace-nowrap px-6 py-3 text-[13px] tracking-[0.25em] md:px-8"
+              style={{ ...MONO, background: '#efe6d2', color: '#8a7e66' }}
+            >
+              P&lt;KIDS&lt;RATE&lt;THE&lt;COUNTRIES&lt;&lt;SCORE&lt;OUT&lt;OF&lt;100&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;
             </p>
-            <p className="text-[17px] leading-[1.65] text-[#3a3833] m-0">{CR.summary}</p>
           </section>
 
           <section id="reviews" aria-labelledby="reviews-h" className="scroll-mt-28">
@@ -402,17 +418,66 @@ export default function KidsCountryReviewPage() {
             <h2 id="how" className={`${h2} mb-6`} style={PLATE}>
               How to do it with your kids
             </h2>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {HOW_TO.map((h, i) => (
-                <div key={h.label} className={`${card} p-5`} style={{ background: PAPER }}>
-                  <p className="text-[42px] font-extrabold leading-none m-0" style={{ ...PLATE, color: GOLD }}>
-                    {String(i + 1).padStart(2, '0')}
-                  </p>
-                  <h3 className="mt-2 text-[17.5px] font-bold text-[#2b2a27] mb-1">{h.label}</h3>
-                  <p className="text-[14.5px] leading-[1.55] text-[#5d574c] m-0">{h.text}</p>
-                </div>
-              ))}
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {HOW_TO.map((h, i) => {
+                const ink = STAMP_INK[i % STAMP_INK.length];
+                return (
+                  <div
+                    key={h.label}
+                    className="rounded-xl border border-[#e6dcc7] p-5 shadow-[0_14px_30px_-22px_rgba(0,0,0,0.45)] transition-transform hover:rotate-0"
+                    style={{ background: PAPER, rotate: `${[-1.5, 1.2, -0.8, 1.5][i % 4]}deg` }}
+                  >
+                    <span
+                      className="inline-block rounded-md border-[3px] border-double px-3 py-1 text-[12px] font-bold tracking-[0.16em]"
+                      style={{ ...MONO, color: ink, borderColor: ink, rotate: `${[-4, 3, -2, 5][i % 4]}deg` }}
+                    >
+                      STEP {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <h3 className="mt-4 text-[18px] font-extrabold tracking-tight text-[#2b2a27] mb-1" style={PLATE}>
+                      {h.label}
+                    </h3>
+                    <p className="text-[14.5px] leading-[1.55] text-[#5d574c] m-0">{h.text}</p>
+                  </div>
+                );
+              })}
             </div>
+          </section>
+
+          {/* Postcards: the other two countries, so the page isn't all text */}
+          <section aria-label="Postcards from the trip" className="grid gap-8 py-2 sm:grid-cols-2">
+            {COUNTRIES.slice(1).map((c, i) => (
+              <figure
+                key={c.key}
+                className="relative m-0 bg-white p-3 pb-12 shadow-[0_24px_44px_-26px_rgba(0,0,0,0.55)]"
+                style={{ rotate: `${i % 2 ? 2 : -2}deg` }}
+              >
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <Image
+                    src={c.photo}
+                    alt={c.photoAlt}
+                    fill
+                    sizes="(min-width: 640px) 520px, 100vw"
+                    className="object-cover"
+                    style={{ objectPosition: c.photoPosition }}
+                  />
+                </div>
+                <figcaption className="absolute bottom-3 left-4 text-[16px] italic text-[#5d574c]">
+                  Greetings from {c.country}
+                </figcaption>
+                <OpenDetailsLink
+                  targetId="reviews"
+                  className="absolute -top-4 -right-3 grid h-[86px] w-[86px] place-items-center rounded-full border-[3px] border-double text-center no-underline"
+                  style={{ ...MONO, background: PAPER, color: STAMP_INK[(i + 1) % STAMP_INK.length], borderColor: STAMP_INK[(i + 1) % STAMP_INK.length], rotate: `${i % 2 ? 9 : -8}deg` }}
+                >
+                  <span className="text-[9px] font-bold tracking-[0.12em] leading-tight">
+                    {c.country.toUpperCase()}
+                    <span className="block text-[20px] font-extrabold" style={PLATE}>
+                      {kidsAvg(c)}
+                    </span>
+                  </span>
+                </OpenDetailsLink>
+              </figure>
+            ))}
           </section>
 
           <section aria-labelledby="cats">
@@ -427,15 +492,16 @@ export default function KidsCountryReviewPage() {
             </p>
             <ol className="grid gap-3 sm:grid-cols-2 m-0 p-0 list-none">
               {CATEGORIES.map((c, i) => (
-                <li key={c} className="flex gap-4 rounded-2xl bg-white p-4 border border-[#e6dcc7]">
+                <li key={c} className="flex overflow-hidden rounded-xl bg-white border border-[#e6dcc7] shadow-[0_10px_24px_-20px_rgba(0,0,0,0.5)]">
                   <span
                     aria-hidden="true"
-                    className="grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 border-double text-[14px] font-bold"
-                    style={{ ...MONO, color: STAMP_INK[i % STAMP_INK.length], borderColor: STAMP_INK[i % STAMP_INK.length] }}
+                    className="relative flex w-[62px] shrink-0 flex-col items-center justify-center gap-2"
+                    style={{ ...MONO, background: STAMP_INK[i % STAMP_INK.length], color: '#fffaf0' }}
                   >
-                    {i + 1}
+                    <span className="h-3 w-3 rounded-full border-2 border-white/80" style={{ background: '#f3eee4' }} />
+                    <span className="text-[18px] font-bold">{String(i + 1).padStart(2, '0')}</span>
                   </span>
-                  <span>
+                  <span className="p-4">
                     <span className="block text-[16px] font-semibold text-[#2b2a27]">{c}</span>
                     <span className="block text-[14.5px] leading-[1.55] text-[#5d574c] mt-0.5">{CATEGORY_PROMPTS[c]}</span>
                   </span>
@@ -444,27 +510,31 @@ export default function KidsCountryReviewPage() {
             </ol>
           </section>
 
-          <section aria-labelledby="ages" className="rounded-2xl p-6 md:p-9" style={{ background: FOREST, color: CREAM }}>
-            <h2 id="ages" className="text-[clamp(1.5rem,3vw,2.1rem)] font-extrabold tracking-tight mb-5" style={{ ...PLATE, color: CREAM }}>
+          <section aria-labelledby="ages" className="rounded-2xl p-6 md:p-9 border border-[#d5dfcc]" style={{ background: '#e6eddf' }}>
+            <h2 id="ages" className="text-[clamp(1.5rem,3vw,2.1rem)] font-extrabold tracking-tight mb-5 text-[#2b2a27]" style={PLATE}>
               At every age
             </h2>
             <div className="grid gap-4 md:grid-cols-3">
-              {AGES.map((a) => (
-                <div key={a.ages} className="rounded-xl p-5" style={{ background: 'rgba(246,231,200,.08)', border: '1px solid rgba(214,170,94,.35)' }}>
-                  <p className="text-[12px] font-bold uppercase tracking-[0.16em] mb-2 m-0" style={{ ...MONO, color: GOLD }}>
+              {AGES.map((a, i) => (
+                <div
+                  key={a.ages}
+                  className="rounded-xl bg-white p-5 shadow-[0_12px_26px_-22px_rgba(0,0,0,0.5)]"
+                  style={{ borderTop: `5px solid ${STAMP_INK[i % STAMP_INK.length]}` }}
+                >
+                  <p className="text-[12px] font-bold uppercase tracking-[0.16em] mb-2 m-0" style={{ ...MONO, color: STAMP_INK[i % STAMP_INK.length] }}>
                     {a.ages}
                   </p>
-                  <p className="text-[15px] leading-[1.6] m-0" style={{ color: '#e8dcc2' }}>{a.text}</p>
+                  <p className="text-[15px] leading-[1.6] m-0 text-[#3a3833]">{a.text}</p>
                 </div>
               ))}
             </div>
-            <p className="mt-6 text-[15px] m-0" style={{ color: '#e8dcc2' }}>
+            <p className="mt-6 text-[15px] m-0 text-[#3a3833]">
               No big trip planned? It works just as well for a weekend away, a new town, a campground or a museum.{' '}
-              <a href={CR_PDF_PATH} className="font-bold underline" style={{ color: GOLD }}>
+              <a href={CR_PDF_PATH} className="font-bold underline" style={{ color: FOREST }}>
                 Get the free scorecard
               </a>
               , two sides with prompts, in color or{' '}
-              <a href={CR_PDF_BW_PATH} className="font-bold underline" style={{ color: GOLD }}>
+              <a href={CR_PDF_BW_PATH} className="font-bold underline" style={{ color: FOREST }}>
                 black and white
               </a>
               , no sign-up.
