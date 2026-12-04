@@ -9,6 +9,7 @@ import { useFocusTrap } from '@/hooks/useFocusTrap';
 import useAttributionSource from '@/components/useAttributionSource';
 import { SpamTrap, useSpamGuard } from '@/components/SpamTrap';
 import type { LeadMagnet } from '@/lib/lead-magnets';
+import KitRecommendationsLink from '@/components/KitRecommendationsLink';
 import {
   MEMBERSHIP_PRICE_YEAR,
   IS_FOUNDER_PHASE,
@@ -377,6 +378,7 @@ function MagnetVariant({ magnet, onDismiss }: { magnet: LeadMagnet; onDismiss: (
             Back to the article
           </button>
         )}
+        <KitRecommendationsLink className="mt-4" />
       </div>
     );
   }

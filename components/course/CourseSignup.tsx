@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import KitRecommendationsLink from "@/components/KitRecommendationsLink";
 import Image from "next/image";
 import useAttributionSource from "@/components/useAttributionSource";
 import { SKILLS_MAP } from "@/lib/skills-map";
@@ -74,19 +75,7 @@ export default function CourseSignup({ id = "top" }: { id?: string }) {
           into your main inbox.
         </p>
         <SkillsMapNote refId={ref} source={source} />
-        {/* Kit Creator Network: site signups go through the API, so Kit never
-            shows its recommendation popup. This link is the only place our
-            picks get views, which is what earns recommendations back. */}
-        <p className="mt-5 text-[13.5px] text-gray-500">
-          <a
-            href="https://anywherelearning.kit.com/recommendations"
-            target="_blank"
-            rel="noopener"
-            className="underline decoration-gray-300 underline-offset-2 hover:text-forest-dark"
-          >
-            A few other newsletters I read and recommend to parents
-          </a>
-        </p>
+        <KitRecommendationsLink />
       </div>
     );
   }

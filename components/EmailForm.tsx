@@ -4,6 +4,7 @@ import { useState, FormEvent } from "react";
 import Link from "next/link";
 import useAttributionSource from "@/components/useAttributionSource";
 import { SpamTrap, useSpamGuard } from "@/components/SpamTrap";
+import KitRecommendationsLink from "@/components/KitRecommendationsLink";
 
 interface EmailFormProps {
   variant?: "light" | "dark";
@@ -125,6 +126,7 @@ export default function EmailForm({ variant = "light", buttonText = "Send me the
         >
           Browse Activity Guides
         </Link>
+        <KitRecommendationsLink dark={!isLight} />
       </div>
     );
   }

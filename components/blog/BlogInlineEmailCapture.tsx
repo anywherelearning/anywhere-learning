@@ -15,6 +15,7 @@ import Link from 'next/link';
 import useAttributionSource from '@/components/useAttributionSource';
 import { SpamTrap, useSpamGuard } from '@/components/SpamTrap';
 import type { LeadMagnet } from '@/lib/lead-magnets';
+import KitRecommendationsLink from '@/components/KitRecommendationsLink';
 
 const GUIDE_SUBMITTED_KEY = 'free-guide-submitted';
 const IDEAS_CLAIMED_KEY = 'al-ideas-offer-claimed';
@@ -128,6 +129,7 @@ export default function BlogInlineEmailCapture({ magnet, pageSlug }: Props) {
               Open the printable now
             </Link>
           )}
+          <KitRecommendationsLink className="mt-4" />
         </div>
       ) : (
         <>
