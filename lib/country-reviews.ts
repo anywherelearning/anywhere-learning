@@ -18,12 +18,12 @@ export const CR_PDF_BW_PATH = '/printables/kids-country-review-scorecard-bw.pdf'
 export const CR_PUBLISHED = '2026-12-03';
 
 export const CR = {
-  title: 'Kids Rate the Countries: Our Out-of-100 Travel Scorecard',
-  seoTitle: 'Travel Scorecard for Kids: How My Kids Rate a Country',
+  title: 'Kids Rate the Countries: A Travel Journal Scorecard Out of 100',
+  seoTitle: 'Travel Journal for Kids: Free Country Review Printable',
   metaDescription:
-    'At the end of every country, my kids score it out of 100 and justify every score. Their real reviews, plus a free two-sided scorecard with prompts.',
+    'A free travel journal printable for kids: rate a country out of 100 and justify every score. Plus my kids’ real reviews from Central America.',
   intro:
-    'At the end of every country we travel through, my son and my daughter each write a review, and so do we, the parents. Ten categories, ten points each, and every score needs a justification: what was good first, then why points came off. Then we compare our scores and talk about them, and sometimes we go back to an old review after seeing another country to ask whether we would still give the same score. Here are the kids’ real reviews from our trip through Central America, and a free scorecard with prompts your kids can use on any trip, even a weekend away.',
+    'At the end of every country we travel through, each of us writes a review: ten categories, ten points each, and every score needs a reason, the good first. Then we compare and talk. Here are my kids’ real reviews from Central America, and a free scorecard your family can use on any trip, even a weekend away.',
   summary:
     'A kids’ travel scorecard is a review where children rate a place in ten categories, out of ten points each, and justify every score: first what was good, then why points came off. It turns a trip into real math (adding and comparing scores, decimals included) and real opinion writing (defending a judgment with evidence), with no worksheet in sight.',
 };
@@ -87,9 +87,7 @@ export const COUNTRIES: CountryReview[] = [
       who: 'My son',
       scores: [9, 9, 8, 7, 9, 10, 7, 7, 8, 7],
       quotes: [
-        { category: 'Nature and animals', score: 9, text: 'The nature and the animals are extraordinary, but I take off 1 point because there are too many mosquitoes.' },
         { category: 'Transport and getting around', score: 10, text: 'Transport was always easy to find and the prices were super low. For example, a 15 km taxi ride costs $4.' },
-        { category: 'Food and drinks', score: 8, text: 'At restaurants the food is delicious, but it loses points because when you want to cook at home, there isn’t enough variety at the grocery store.' },
         { category: 'Cleanliness and environment', score: 7, text: 'Panama is super beautiful, but THE GARBAGE! There is too much garbage.' },
       ],
     },
@@ -98,9 +96,7 @@ export const COUNTRIES: CountryReview[] = [
       scores: [7, 8, 10, 8.5, 9, 10, 8, 8, 9, 7],
       quotes: [
         { category: 'Beaches and ocean', score: 8, text: 'I took points off because there was no shade and because I got stung by a jellyfish.' },
-        { category: 'People and welcome', score: 8.5, text: 'I made a few friends. I took off some points because sometimes locals didn’t answer us, or made us pay more because we’re tourists.' },
         { category: 'Culture and traditions', score: 9, text: 'I take off 1 point because it’s sometimes hard to communicate: they answer as fast as lightning when we try to speak Spanish.' },
-        { category: 'Weather and climate', score: 8, text: 'Two points off because the heat sometimes gave me a headache, and the rain stopped some of our activities.' },
       ],
     },
   },
@@ -115,10 +111,8 @@ export const COUNTRIES: CountryReview[] = [
       who: 'My son',
       scores: [10, 9, 10, 10, 8, 8, 10, 10, 10, 9],
       quotes: [
-        { category: 'Food and drinks', score: 10, text: 'Unlike Panama, there were lots of choices at the grocery store, so we didn’t just eat wraps and salads.' },
         { category: 'People and welcome', score: 10, text: 'People smiled and said “Pura Vida” when we walked past. They also made the effort to speak Spanish more slowly when they saw we didn’t understand.' },
         { category: 'Safety and comfort', score: 8, text: 'I always felt safe, but I take off points because every time we went to the beach or a waterfall, someone had to stay with our things.' },
-        { category: 'Transport and getting around', score: 8, text: 'We had our own car, so we could go where we wanted. Two points off because some roads to the waterfalls were extreme and badly built.' },
       ],
     },
     daughter: {
@@ -127,8 +121,6 @@ export const COUNTRIES: CountryReview[] = [
       quotes: [
         { category: 'Food and drinks', score: 10, text: 'Every time we went to a restaurant I had a casado. Seriously, I’m not even exaggerating, the best meal I have eaten in my life.' },
         { category: 'Transport and getting around', score: 8, text: 'The roads were sometimes dangerous. Once, we crossed a bridge so narrow we had to fold in the mirrors and get out of the car.' },
-        { category: 'Safety and comfort', score: 9, text: 'I take off a point because the neighbours’ dogs were always barking at us and there were lizards in our house.' },
-        { category: 'Culture and traditions', score: 9, text: 'Apart from the food, I didn’t learn much about their culture. But everything seems to go slower, and I really liked that vibe.' },
       ],
     },
   },
@@ -145,8 +137,6 @@ export const COUNTRIES: CountryReview[] = [
       quotes: [
         { category: 'Nature and animals', score: 8, text: 'Volcanoes, waterfalls and national parks are very beautiful. I take off two points because there aren’t as many animals as in Costa Rica and Panama.' },
         { category: 'Safety and comfort', score: 9, text: 'There wasn’t a moment I didn’t feel safe. The only reason I take off a point is that the water wasn’t drinkable.' },
-        { category: 'Transport and getting around', score: 8, text: 'Most roads were really nice, but I also take off points because most of our activities were really far from the house.' },
-        { category: 'Culture and traditions', score: 9, text: 'What I liked most about the culture is pupusas, and learning how to make them.' },
       ],
     },
     daughter: {
@@ -155,8 +145,6 @@ export const COUNTRIES: CountryReview[] = [
       quotes: [
         { category: 'Nature and animals', score: 7.5, text: 'Points off because we didn’t see many animals, but we were lucky to see the country’s national bird, the turquoise-browed motmot.' },
         { category: 'Safety and comfort', score: 7, text: 'I always felt safe, but there were scary masks on the walls, photos of people watching me while I slept, and a springy bed. Last thing before I stop complaining: the outdoor kitchen was too hot and full of mosquitoes when I did the dishes.' },
-        { category: 'People and welcome', score: 10, text: 'Everyone I met was really kind. I always felt welcome.' },
-        { category: 'Weather and climate', score: 8.5, text: 'Sunshine wall to wall, except the last week, when it was a bit too hot to do anything but swim.' },
       ],
     },
   },
@@ -165,12 +153,10 @@ export const COUNTRIES: CountryReview[] = [
 export const total = (scores: number[]) => scores.reduce((a, b) => a + b, 0);
 
 export const HOW_TO = [
-  { label: 'Score each category out of 10', text: 'Start at 10 and only take points off. Half points are allowed (our daughter gave 8.5 more than once).' },
-  { label: 'Justify the score: the good first', text: 'Start with what earned the points (warm water, the best casado ever), then explain what took points off (mosquitoes, a jellyfish, a bridge too narrow for the mirrors). If they can’t say why, the point stays.' },
-  { label: 'Add it up out of 100', text: 'Ten scores, half points included. Then compare with the last country, and with what they expected before the trip.' },
-  { label: 'Everyone reviews, then talk', text: 'We parents fill one in too. Then we compare our scores around the table and talk about where we disagree. Why did one person give the food a 10 and another an 8?' },
-  { label: 'Go back to old reviews', text: 'After the next country, reread an old review. Now that you have seen somewhere else, would you still give the same score? Changing your mind for a reason is part of the point.' },
-  { label: 'Give them readers', text: 'We post ours on a small family website so grandparents and friends can follow along. Writing for real readers changes how carefully kids write.' },
+  { label: 'Score each category out of 10', text: 'Half points are allowed. Add the ten scores for a total out of 100.' },
+  { label: 'Justify the score: the good first', text: 'Start with what earned the points (warm water, the best casado ever), then explain what took points off (mosquitoes, a jellyfish, a bridge too narrow for the mirrors).' },
+  { label: 'Everyone reviews, then talk', text: 'We parents fill one in too, then we compare scores and talk about where we disagree. We also post them on a small family website for the grandparents.' },
+  { label: 'Go back to old reviews', text: 'After the next country, reread an old review. Now that you have seen somewhere else, would you still give the same score?' },
 ];
 
 export const AGES = [
@@ -180,12 +166,10 @@ export const AGES = [
 ];
 
 export const WHAT_IT_BUILDS = [
-  'Math: adding ten scores with half points, comparing totals, spotting which category pulled a score down.',
-  'Writing: an opinion backed by evidence, which is the backbone of every persuasive essay.',
-  'Noticing: grocery store variety, road quality, the price of a taxi. Kids start paying attention to how a place actually works.',
-  'Comparing: by the third country, the reviews start sounding like “unlike Panama…”, which is real analysis.',
-  'Changing your mind with evidence: rereading an old review after seeing a new place, and deciding whether the score still holds.',
-  'Listening: hearing a parent or sibling defend a different score, and defending yours back.',
+  'Math: adding ten scores with half points, and spotting which category pulled a total down.',
+  'Writing: an opinion backed by evidence, the backbone of every persuasive essay.',
+  'Comparing: by the third country the reviews sound like “unlike Panama…”, which is real analysis.',
+  'Changing your mind with evidence: rereading an old review and deciding whether the score still holds.',
 ];
 
 export const FAQ: { q: string; a: string }[] = [
