@@ -200,6 +200,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.75,
       })),
     ),
+    // Kids' country reviews + free scorecard (linkable asset, not an idea list)
+    {
+      url: 'https://anywherelearning.co/ideas/kids-country-review',
+      lastModified: new Date('2026-12-03'),
+      changeFrequency: 'monthly' as const,
+      priority: 0.75,
+    },
   ];
 
   const baseRoutes = [...staticRoutes, ...categoryRoutes, ...blogUrls, ...resourceUrls, ...ideasRoutes];
