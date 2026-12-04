@@ -23,7 +23,7 @@ export const CR = {
   metaDescription:
     'At the end of every country, my kids score it out of 100 and justify every score. Their real reviews, plus a free two-sided scorecard with prompts.',
   intro:
-    'At the end of every country we travel through, my son and my daughter each write a review. Ten categories, ten points each, and every score needs a justification: what was good first, then why points came off. Here are their real reviews from our trip through Central America, and a free scorecard with prompts your kids can use on any trip, even a weekend away.',
+    'At the end of every country we travel through, my son and my daughter each write a review, and so do we, the parents. Ten categories, ten points each, and every score needs a justification: what was good first, then why points came off. Then we compare our scores and talk about them, and sometimes we go back to an old review after seeing another country to ask whether we would still give the same score. Here are the kids’ real reviews from our trip through Central America, and a free scorecard with prompts your kids can use on any trip, even a weekend away.',
   summary:
     'A kids’ travel scorecard is a review where children rate a place in ten categories, out of ten points each, and justify every score: first what was good, then why points came off. It turns a trip into real math (adding and comparing scores, decimals included) and real opinion writing (defending a judgment with evidence), with no worksheet in sight.',
 };
@@ -167,7 +167,9 @@ export const total = (scores: number[]) => scores.reduce((a, b) => a + b, 0);
 export const HOW_TO = [
   { label: 'Score each category out of 10', text: 'Start at 10 and only take points off. Half points are allowed (our daughter gave 8.5 more than once).' },
   { label: 'Justify the score: the good first', text: 'Start with what earned the points (warm water, the best casado ever), then explain what took points off (mosquitoes, a jellyfish, a bridge too narrow for the mirrors). If they can’t say why, the point stays.' },
-  { label: 'Add it up out of 100', text: 'Then compare: with the last country, with a sibling’s score, with what they expected before the trip.' },
+  { label: 'Add it up out of 100', text: 'Ten scores, half points included. Then compare with the last country, and with what they expected before the trip.' },
+  { label: 'Everyone reviews, then talk', text: 'We parents fill one in too. Then we compare our scores around the table and talk about where we disagree. Why did one person give the food a 10 and another an 8?' },
+  { label: 'Go back to old reviews', text: 'After the next country, reread an old review. Now that you have seen somewhere else, would you still give the same score? Changing your mind for a reason is part of the point.' },
   { label: 'Give them readers', text: 'We post ours on a small family website so grandparents and friends can follow along. Writing for real readers changes how carefully kids write.' },
 ];
 
@@ -182,6 +184,8 @@ export const WHAT_IT_BUILDS = [
   'Writing: an opinion backed by evidence, which is the backbone of every persuasive essay.',
   'Noticing: grocery store variety, road quality, the price of a taxi. Kids start paying attention to how a place actually works.',
   'Comparing: by the third country, the reviews start sounding like “unlike Panama…”, which is real analysis.',
+  'Changing your mind with evidence: rereading an old review after seeing a new place, and deciding whether the score still holds.',
+  'Listening: hearing a parent or sibling defend a different score, and defending yours back.',
 ];
 
 export const FAQ: { q: string; a: string }[] = [
