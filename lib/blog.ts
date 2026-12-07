@@ -6548,7 +6548,7 @@ const posts: BlogPost[] = [
         'Ages 5 to 7: $2 to $5 per week base, plus small paid jobs in the $0.50 to $2 range. Money is concrete here. Cash, coins, a clear jar. They need to see and touch it.',
         'Ages 8 to 10: $5 to $10 per week base, paid jobs $1 to $5. This is the sweet spot for the three-jar system (more on that below) because kids can do the math.',
         'Ages 11 to 13: $10 to $20 per week base, paid jobs $5 to $20. This is where bigger jobs make sense. Detail the car for $20. Paint a fence for $40.',
-        'Ages 14 and up: a small base if any, real outside work becomes the main source. Babysitting, lawn care, dog walking, small online side projects. Your job shifts to teaching them about taxes, banking, and decision-making on bigger sums.',
+        'Ages 14 and up: a small base if any, real outside work becomes the main source. Babysitting, lawn care, dog walking, small online side projects (here are more [business ideas for kids by age](/blog/business-ideas-for-kids)). Your job shifts to teaching them about taxes, banking, and decision-making on bigger sums.',
       ] },
       { type: 'paragraph', text: 'A rough heuristic that holds up: a base allowance of about $0.50 to $1 per year of age, per week, plus a paid-jobs board for anything above that. Adjust to your budget. Less is fine. More is fine. Consistency matters more than the amount. Once the money starts flowing, real-world practice with it matters more than the dollar amount, which is why we pair this with hands-on activities from our [real-world math activities post](/blog/real-world-math-activities) (unit pricing, budgeting at the store, percentage discounts). Past the jobs board, a kid who wants more can start something of their own: the [kid business ideas checklist](/ideas/kid-business-ideas) sorts twenty by age.' },
 
@@ -7770,7 +7770,7 @@ const posts: BlogPost[] = [
       { type: 'heading', level: 2, text: 'What financial literacy actually means for a kid' },
       { type: 'paragraph', text: 'Strip away the jargon and money comes down to four things a person can do with it. A financially literate kid understands all four, at a level appropriate to their age:' },
       { type: 'list', ordered: false, items: [
-        'Earn. Money comes from work and value, not from a magic parental wallet. Kids need to feel the connection between effort and income.',
+        'Earn. Money comes from work and value, not from a magic parental wallet. Kids need to feel the connection between effort and income, and a small [kid business](/blog/business-ideas-for-kids) is the most direct way to feel it.',
         'Save. Some money gets set aside for later, on purpose, even when spending it now would feel better. This is the hardest one and the most important.',
         'Spend. Money buys things, those things have trade-offs, and once it is gone it is gone. Learning to spend well means learning to choose.',
         'Give. Some money goes to others, because generosity is a skill and a value, not an afterthought.',
@@ -9061,7 +9061,7 @@ const posts: BlogPost[] = [
       { type: 'paragraph', text: 'At home, it scales down beautifully to one kid and a couple of parent-sharks at the kitchen table. You lose the class audience but you gain focus and one-on-one coaching, and you can stretch it across a lazy week or knock out a lighter version in an afternoon. Either way, the core learning is identical.' },
 
       { type: 'heading', level: 2, text: 'Take it further: a real micro-business' },
-      { type: 'paragraph', text: 'For the kid who catches fire, do not stop at the pretend pitch. Let them actually build the thing. A real lemonade stand, a small craft business, a service for neighbors. Turning a Shark Tank pitch into an actual [micro-business](/blog/micro-business) is where the biggest learning lives, because now the numbers are real and the customers are real. Some of the most capable teenagers you will meet started exactly here. If they need a starting point, the [kid business ideas checklist](/ideas/kid-business-ideas) has twenty real ones sorted by age, each with the number to work out first.' },
+      { type: 'paragraph', text: 'For the kid who catches fire, do not stop at the pretend pitch. Let them actually build the thing. A real lemonade stand, a small craft business, a service for neighbors. Turning a Shark Tank pitch into an actual [micro-business](/blog/micro-business) is where the biggest learning lives, because now the numbers are real and the customers are real. Some of the most capable teenagers you will meet started exactly here. If they need a starting point, here are [business ideas for kids by age](/blog/business-ideas-for-kids), twenty real ones, each with the number to work out first.' },
       { type: 'paragraph', text: 'Each stage of a real business has its own project in the library. [Complaint to Product](/shop/complaint-to-product) turns complaints from real people into a prototype they can try, [Pricing Experiment](/shop/pricing-experiment) tests what customers will actually pay, [Marketing Campaign Creator](/shop/marketing-campaign) gets real people to notice it and counts what worked, [Supply Chain Detective](/shop/supply-chain-detective) traces a real product from the cupboard back to where it started, and [Trade It Up](/shop/trade-it-up) starts the whole thing from one small object and a few good trades.' },
 
       { type: 'cta', text: 'Want more real-world projects that teach the skills school skips, with almost no prep? Our free guide is full of hands-on activities you can run this week, at home or in a classroom.', href: '/free-guide', label: 'Get the Free Guide' },
@@ -9314,7 +9314,7 @@ const posts: BlogPost[] = [
       { type: 'pull-quote', text: 'Small is fine. Real is required.' },
 
       { type: 'heading', level: 2, text: 'Take it further' },
-      { type: 'paragraph', text: 'If the fix turns out to be a service people would pay for, the snow crew or the tech hour, you are one step from a [kid-run business, Shark Tank style](/blog/shark-tank-for-kids), and the [kid business ideas checklist](/ideas/kid-business-ideas) has twenty more services and products sorted by age. If the hardest part was the phone call, the [communication skills post](/blog/communication-skills-for-kids) has the practice for that. And if the project stalled at step 4 because they could not choose, [decision-making by age](/blog/decision-making-skills-kids) is the underlying skill. For the why behind all of it, see [teaching empathy to kids](/blog/teaching-empathy-to-kids): this is empathy with a to-do list.' },
+      { type: 'paragraph', text: 'If the fix turns out to be a service people would pay for, the snow crew or the tech hour, you are one step from a [kid-run business, Shark Tank style](/blog/shark-tank-for-kids), and these [business ideas for kids](/blog/business-ideas-for-kids) add twenty more services and products, sorted by age. If the hardest part was the phone call, the [communication skills post](/blog/communication-skills-for-kids) has the practice for that. And if the project stalled at step 4 because they could not choose, [decision-making by age](/blog/decision-making-skills-kids) is the underlying skill. For the why behind all of it, see [teaching empathy to kids](/blog/teaching-empathy-to-kids): this is empathy with a to-do list.' },
       { type: 'cta', text: 'Want more real-world projects that carry the academics inside them, with almost no prep? Our free guide is a week of them.', href: '/free-guide', label: 'Get the Free Guide' },
 
       { type: 'faq', items: [
@@ -9829,7 +9829,6 @@ const posts: BlogPost[] = [
     heroImage: '/images/business-ideas-bottles-hero.jpeg',
     heroImageAlt: 'A smiling girl with one arm raised next to a pickup truck bed full of bags of bottles and cans for the return depot',
     heroImagePosition: '20% center',
-    draft: true,
     content: [
       { type: 'summary', text: 'The best business ideas for kids are small, local and repeatable: a stand, a service for neighbours, or something they make and sell. What turns one into real learning is the number a kid works out before day one, like the cost of one cup, the price per walk, or how many sales it takes to break even. Ages 6 to 8 do best with one-day stands and a parent close by, 9 to 11 can run a neighbourhood service, and 12 to 14 can sell a skill like tech help, tutoring or babysitting.' },
 
