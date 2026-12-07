@@ -62,6 +62,9 @@ const NOISE_QUERIES = new Set([
   // ~3,500 impressions at position 5, never a click, switched on and off.
   'what is age appropriate decision making in childcare',
   'how to make history interesting for kids',
+  // Added Dec 7 2026: sibling of the history query above, same post, ~5.9,
+  // 0 clicks ever, mostly Germany desktop plus France/Korea desktop.
+  'how to teach kids history in a fun way',
 ]);
 const BRAND_RE = /anywhere\s*learning|anywherelearning/i;
 const KEY_EVENTS = ['generate_lead', 'start_trial', 'purchase'];

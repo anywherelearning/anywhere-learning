@@ -4949,7 +4949,6 @@ const posts: BlogPost[] = [
   {
     slug: 'real-world-math-activities',
     title: 'Real-World Math Activities That Replace Worksheets',
-    seoTitle: 'Real-World Math for Kids: 25 Everyday Activities',
     metaDescription: 'Real-world math for kids from the grocery store, road trips, building and sports: 25+ activities with a real reason to do the math, ages 6 to 14.',
     excerpt: 'Grocery stores, road trips, building projects, nature walks, and sports. Here are 25+ real-world math activities that teach more than any textbook.',
     hook: 'Your kid already does math every day. They just do not know it yet.',
