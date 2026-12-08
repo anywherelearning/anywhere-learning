@@ -3166,12 +3166,6 @@ export const productDescriptions: Record<string, ProductDescription> = {
       'Question ideas for their own experiment',
     ],
     skillTags: ['STEM', 'Science', 'Scientific Method', 'Prediction', 'Chemistry'],
-    // Dec 8 2026: "kitchen science lab" at pos 9 with 0 clicks; the category suffix didn't match the search.
-    seo: {
-      title: 'Kitchen Science Lab for Kids: Mystery Powder Test, 6-14',
-      description:
-        'The guide your family follows to identify a mystery white powder with cabbage juice, fair tests and a results table. Kitchen science for ages 6 to 14.',
-    },
     insideTheLearning: {
       lead:
         'Your child identifies a mystery powder with evidence, not guesses: an indicator they made themselves, a fair-test results table, and tests chosen for what they rule out. That is the actual scientific method, not a demonstration of it.',
