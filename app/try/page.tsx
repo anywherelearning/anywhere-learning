@@ -52,6 +52,29 @@ const MOMENTS: { src: string; guide: string; skill: string; alt: string; rot: nu
   { src: '/images/fall/kitchen-math-v2.jpg', guide: 'Kitchen Math & Meal Planning', skill: 'servings + package prices', alt: 'A girl in a store aisle reading her own shopping list', rot: 1.5 },
 ];
 
+// Three easy first guides for the "your first week" block. Names and what
+// the kid does come from the guides themselves (guides/content/[slug].json).
+const FIRST_WEEK: { slug: string; name: string; does: string; skill: string }[] = [
+  {
+    slug: 'my-review-column',
+    name: 'My Review Column',
+    does: 'They run a blind taste test, make a rating system, then write and publish their own reviews.',
+    skill: 'opinion writing + fair comparing',
+  },
+  {
+    slug: 'board-game-studio',
+    name: 'Board Game Studio',
+    does: 'They design a board game, build a rough prototype, write the rules and playtest it on the family.',
+    skill: 'design + clear rule writing',
+  },
+  {
+    slug: 'budget-challenge',
+    name: 'Real-Life Budget Challenge',
+    does: 'They plan a real day out on a set budget, find the real prices, then do the day and track it.',
+    skill: 'real prices + adding and comparing',
+  },
+];
+
 // Invent a New Sport, word for word from the guide.
 const SPORT_STEPS = [
   'Pick the type and the win',
@@ -148,6 +171,13 @@ export default async function TryPage() {
 
   return (
     <div className="min-h-screen overflow-x-clip bg-cream pb-24 text-ink md:pb-0">
+      {/* The one real deadline, first thing on the page while it is open. */}
+      {founder && (
+        <p className="m-0 bg-forest-dark px-4 py-2.5 text-center text-[14px] leading-snug text-cream md:text-[15px]">
+          <strong className="font-semibold">Founder rate closes {FOUNDER_RATE_CLOSES_LABEL}.</strong>{' '}
+          {m.priceYear} for as long as you&apos;re a member. After that, new members pay ${POST_FOUNDER_PRICE_USD}.
+        </p>
+      )}
       {/* Logo only: no nav, nothing that leads away from the trial. */}
       <header className="mx-auto flex max-w-[1240px] justify-center px-6 pt-6 md:justify-start md:px-16">
         <span className="inline-flex items-center gap-2.5" aria-label="Anywhere Learning">
@@ -224,23 +254,6 @@ export default async function TryPage() {
               ))}
             </ul>
           </div>
-
-          <ScrollReveal delay={100}>
-            <div className="mx-auto mt-14 grid max-w-[900px] grid-cols-3 border-t border-forest-dark/[0.16] pt-9">
-              {[
-                { n: '120+', l: 'Activities' },
-                { n: '9', l: 'Topics' },
-                { n: '12', l: 'Skill areas' },
-              ].map((s, i) => (
-                <div key={s.l} className={`text-center ${i < 2 ? 'border-r border-forest-dark/[0.16]' : ''}`}>
-                  <div className="font-display text-[clamp(2rem,4vw,3rem)] leading-none text-forest">{s.n}</div>
-                  <div className="mt-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-gray-500 md:text-[13px]">
-                    {s.l}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </ScrollReveal>
         </section>
 
         {/* ════════ 01b THE PROBLEM, in parents' own words (notes/VOICE-OF-PARENT.md) ════════ */}
@@ -276,42 +289,7 @@ export default async function TryPage() {
           </ScrollReveal>
         </section>
 
-        {/* ════════ 02 WHAT YOU GET ════════ */}
-        <section className="px-6 py-20 md:px-16 md:py-24" style={{ background: '#F2EFE4' }}>
-          <div className="mx-auto max-w-[1240px]">
-            <ScrollReveal>
-              <div className="mb-10 max-w-[720px]">
-                <Eyebrow>What you get the day you join</Eyebrow>
-                <h2 className="mt-4 font-display text-[clamp(1.8rem,3.4vw,2.75rem)] leading-[1.06] tracking-tight text-balance">
-                  A map, a month, a record.
-                </h2>
-                <ul className="m-0 mt-4 list-none space-y-2.5 p-0 text-[17px] leading-[1.6] text-gray-600">
-                  {[
-                    ['The map', "picks the next activity for each kid, matched to their age and the time you have, so you're never stuck deciding what to do."],
-                    ['This Month', "gives the month one focus and a short list to choose from, so there's always something ready without you planning it."],
-                    ['The record', "fills itself in as you go, one per kid, so you can see what they've learned and show anyone who asks."],
-                  ].map(([b, t]) => (
-                    <li key={b} className="flex gap-3">
-                      <CheckIcon />
-                      <span>
-                        <strong className="font-semibold text-ink">{b}</strong> {t}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </ScrollReveal>
-            <ScrollReveal delay={100}>
-              <InsideMembership
-                trialDays={TRIAL_DAYS}
-                ctaHref={TRIAL_HREF}
-                ctaNote={`${TRIAL_DAYS} days free, then ${m.priceYear}.`}
-              />
-            </ScrollReveal>
-          </div>
-        </section>
-
-        {/* ════════ 03 PEEK INSIDE A GUIDE ════════ */}
+        {/* ════════ 02 PEEK INSIDE A GUIDE (before the features: show the product first) ════════ */}
         <section className="bg-cream px-6 py-20 md:px-16 md:py-24">
           <div className="mx-auto max-w-[1100px]">
             <ScrollReveal>
@@ -410,6 +388,87 @@ export default async function TryPage() {
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* ════════ 03 YOUR FIRST WEEK ════════
+            Members who stay are the ones who do one guide and come back a
+            second day (Nov 2026 churn dig), so the trial is framed as one
+            guide this week, not a library to browse. */}
+        <section className="px-6 py-20 md:px-16 md:py-24" style={{ background: '#F2EFE4' }}>
+          <div className="mx-auto max-w-[1100px]">
+            <ScrollReveal>
+              <div className="max-w-[760px]">
+                <Eyebrow>Your first week</Eyebrow>
+                <h2 className="mt-4 font-display text-[clamp(1.8rem,3.4vw,2.75rem)] leading-[1.06] tracking-tight text-balance">
+                  Pick one and <span className="italic text-forest">start this weekend.</span>
+                </h2>
+                <p className="mt-3 text-lg leading-[1.65] text-gray-600">
+                  You don&apos;t need to explore all 120+. Open one guide on your phone, follow the five steps together,
+                  and see how your kid takes to it. These three are easy first ones, with things you already have at
+                  home.
+                </p>
+              </div>
+            </ScrollReveal>
+            <ul className="m-0 mt-10 grid list-none gap-6 p-0 md:grid-cols-3">
+              {FIRST_WEEK.map((g) => (
+                <li key={g.slug} className={`flex gap-4 bg-white p-4 md:block md:p-5 ${PAPER_SHADOW}`}>
+                  <div className="relative aspect-[8.5/11] w-[96px] flex-none self-start overflow-hidden md:w-full">
+                    <Image
+                      src={coverSrc(`/products/${g.slug}.jpg`)!}
+                      alt={`${g.name} guide cover`}
+                      fill
+                      sizes="(max-width: 768px) 96px, 320px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <div className="md:mt-4">
+                    <p className="m-0 font-display text-[19px] font-semibold leading-tight text-forest-dark">{g.name}</p>
+                    <p className="mb-0 mt-1.5 text-[15.5px] leading-[1.5] text-gray-700">{g.does}</p>
+                    <p className="mb-0 mt-2 text-[13.5px] italic text-gray-500">{g.skill}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-10 text-center">
+              <TrialButton>Try it free for {TRIAL_DAYS} days</TrialButton>
+              <p className="mt-3 text-[13.5px] text-gray-500">$0 today &middot; cancel anytime</p>
+            </div>
+          </div>
+        </section>
+
+        {/* ════════ 04 WHAT YOU GET ════════ */}
+        <section className="bg-cream px-6 py-20 md:px-16 md:py-24">
+          <div className="mx-auto max-w-[1240px]">
+            <ScrollReveal>
+              <div className="mb-10 max-w-[720px]">
+                <Eyebrow>What you get the day you join</Eyebrow>
+                <h2 className="mt-4 font-display text-[clamp(1.8rem,3.4vw,2.75rem)] leading-[1.06] tracking-tight text-balance">
+                  A map, a month, a record.
+                </h2>
+                <ul className="m-0 mt-4 list-none space-y-2.5 p-0 text-[17px] leading-[1.6] text-gray-600">
+                  {[
+                    ['The map', "picks the next activity for each kid, matched to their age and the time you have, so you're never stuck deciding what to do."],
+                    ['This Month', "gives the month one focus and a short list to choose from, so there's always something ready without you planning it."],
+                    ['The record', "fills itself in as you go, one per kid, so you can see what they've learned and show anyone who asks."],
+                  ].map(([b, t]) => (
+                    <li key={b} className="flex gap-3">
+                      <CheckIcon />
+                      <span>
+                        <strong className="font-semibold text-ink">{b}</strong> {t}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </ScrollReveal>
+            <ScrollReveal delay={100}>
+              <InsideMembership
+                trialDays={TRIAL_DAYS}
+                ctaHref={TRIAL_HREF}
+                ctaNote={`${TRIAL_DAYS} days free, then ${m.priceYear}.`}
+              />
+            </ScrollReveal>
           </div>
         </section>
 
