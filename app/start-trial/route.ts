@@ -6,7 +6,7 @@
  *   - no ?plan yet          → /choose-plan (Stripe can't switch plans
  *     mid-session, so the yearly/monthly choice must happen before the
  *     checkout session is created)
- *   - signed out            → /sign-up (trial-framed) → back here → Stripe
+ *   - signed out            → /get-started (email only) → POST here → Stripe
  *   - signed in, eligible   → straight to Stripe Checkout
  *   - already member/trial  → their library
  *
@@ -16,7 +16,8 @@
 
 import { NextRequest, NextResponse, after } from 'next/server';
 import { auth, currentUser } from '@clerk/nextjs/server';
-import { standardLimiter, checkRateLimit } from '@/lib/rate-limit';
+import { standardLimiter, strictLimiter, checkRateLimit } from '@/lib/rate-limit';
+import { getClerk } from '@/lib/member-provision';
 import { createMembershipCheckout } from '@/lib/membership-checkout';
 import { OFFER_COOKIE } from '@/lib/fall-offer';
 import { BLACK_FRIDAY_OFFER, BLACK_FRIDAY_PRICE_USD, isBlackFridayActive } from '@/lib/black-friday';
@@ -126,16 +127,44 @@ export async function GET(req: NextRequest) {
     /* Clerk not configured */
   }
 
-  // No account yet → create one first (sign-up returns here when done).
+  // No account yet → the email step (/get-started): one field, no password
+  // or verification code. The account is created from that email and Stripe
+  // opens straight after (POST below). Replaced the full Clerk sign-up in
+  // Dec 2026: strangers from Facebook/Instagram ads had to leave the app to
+  // find a verification code before they ever saw the card page.
   if (clerkConfigured && !clerkId) {
-    // Always carry the plan: a bare /start-trial bounces to /choose-plan, which
-    // sent every new yearly sign-up back to the plan picker instead of Stripe.
-    const back = `/start-trial?plan=${plan}${offer ? `&offer=${offer}` : ''}${coopCode ? `&code=${coopCode}` : ''}`;
-    return withOffer(
-      NextResponse.redirect(`${origin}/sign-up?redirect_url=${encodeURIComponent(back)}`, 303),
-    );
+    return withOffer(NextResponse.redirect(`${origin}/get-started?${trialQuery(plan, offer, coopCode)}`, 303));
   }
 
+  return withOffer(
+    await redirectToCheckout(req, origin, { clerkId, email: clerkEmail, plan, offer, coopCode }),
+  );
+}
+
+/** Query string that carries the plan, offer and co-op code between steps. */
+function trialQuery(plan: string, offer?: string | null, coopCode?: string | null): string {
+  return `plan=${plan}${offer ? `&offer=${offer}` : ''}${coopCode ? `&code=${coopCode}` : ''}`;
+}
+
+/**
+ * Create the Stripe Checkout session and redirect to it, with Kit attribution
+ * and the Meta InitiateCheckout event. Shared by the signed-in GET and the
+ * email-step POST.
+ */
+async function redirectToCheckout(
+  req: NextRequest,
+  origin: string,
+  opts: {
+    clerkId: string | null;
+    email: string | undefined;
+    plan: 'annual' | 'monthly';
+    offer: 'bf' | 'map' | undefined;
+    coopCode: string | null;
+    emailStep?: boolean;
+  },
+): Promise<NextResponse> {
+  const { clerkId, plan, offer, coopCode } = opts;
+  const clerkEmail = opts.email;
   try {
     const result = await createMembershipCheckout({
       clerkId,
@@ -144,6 +173,7 @@ export async function GET(req: NextRequest) {
       plan,
       offer,
       coopCode,
+      emailStep: opts.emailStep,
       meta: userDataFromRequest(req),
     });
     if (result.ok) {
@@ -183,7 +213,7 @@ export async function GET(req: NextRequest) {
           },
         }),
       );
-      return withOffer(NextResponse.redirect(result.url, 303));
+      return NextResponse.redirect(result.url, 303);
     }
     if (result.reason === 'already_member') {
       // Active member or trial member: nothing to buy, open the library.
@@ -196,4 +226,102 @@ export async function GET(req: NextRequest) {
   // Anything unexpected: fall back to the membership page, whose
   // CheckoutButton flow shows inline errors.
   return NextResponse.redirect(`${origin}/#membership`, 303);
+}
+
+/** Marker on Clerk accounts created by the email step (privateMetadata). */
+const EMAIL_STEP_MARKER = 'email-step';
+
+/**
+ * POST /start-trial: the email step's form (/get-started). One field, no
+ * password, no verification code:
+ *   - new email          → create the Clerk account from it, open Stripe with
+ *                          the email filled in (Stripe won't let it change)
+ *   - came back after    → reuse the account this step made last time
+ *     leaving Stripe       (marked, never signed in), open Stripe again
+ *   - anyone else on file → /sign-in, then back here as a signed-in GET
+ * One trial per person still holds: createMembershipCheckout checks the
+ * account's subscription history before adding the free days, same as before.
+ * The account is signed in on /checkout/success (one-time link) and by the
+ * welcome email's sign-in link.
+ */
+export async function POST(req: NextRequest) {
+  const limited = await checkRateLimit(req, strictLimiter());
+  if (limited) return limited;
+
+  const origin = getSiteOrigin(req);
+  let form: FormData;
+  try {
+    form = await req.formData();
+  } catch {
+    return NextResponse.redirect(`${origin}/get-started?plan=annual`, 303);
+  }
+
+  const plan: 'annual' | 'monthly' = form.get('plan') === 'monthly' ? 'monthly' : 'annual';
+  // Same offer rules as the GET above (the GET already set the cookies).
+  const offerParam = String(form.get('offer') || '') || req.cookies.get(OFFER_COOKIE)?.value;
+  const offer: 'bf' | 'map' | undefined =
+    plan === 'annual' && isBlackFridayActive()
+      ? 'bf'
+      : offerParam === OWNER_OFFER.slug
+        ? 'map'
+        : undefined;
+  const coopCode =
+    plan === 'annual' && !offer
+      ? sanitizeCoopCode(String(form.get('code') || '') || req.cookies.get(COOP_CODE_COOKIE)?.value)
+      : null;
+  const query = trialQuery(plan, offer, coopCode);
+  const backWithError = (error: string) =>
+    NextResponse.redirect(`${origin}/get-started?${query}&error=${error}`, 303);
+
+  // Honeypot: real people never see or fill this field.
+  if (String(form.get('website') || '').trim()) {
+    return NextResponse.redirect(`${origin}/`, 303);
+  }
+
+  const email = String(form.get('email') || '').trim().toLowerCase();
+  if (!email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return backWithError('email');
+  }
+
+  const clerk = getClerk();
+  if (!clerk) return backWithError('unavailable');
+
+  let clerkId: string;
+  try {
+    const existing = await clerk.users.getUserList({ emailAddress: [email], limit: 1 });
+    const u = existing.data[0];
+    if (u) {
+      const madeHere = (u.privateMetadata as { createdBy?: string } | undefined)?.createdBy === EMAIL_STEP_MARKER;
+      if (!madeHere || u.lastSignInAt) {
+        // A real account: they sign in like any member, then land back here.
+        const back = `/start-trial?${query}`;
+        return NextResponse.redirect(
+          `${origin}/sign-in?redirect_url=${encodeURIComponent(back)}`,
+          303,
+        );
+      }
+      clerkId = u.id;
+    } else {
+      const created = await clerk.users.createUser({
+        emailAddress: [email],
+        skipPasswordChecks: true,
+        skipPasswordRequirement: true,
+        privateMetadata: { createdBy: EMAIL_STEP_MARKER },
+      });
+      clerkId = created.id;
+    }
+  } catch (err) {
+    // Clerk rejects some addresses (disposable domains, typos it can detect).
+    console.error('[start-trial] email step account failed:', err);
+    return backWithError('email');
+  }
+
+  return redirectToCheckout(req, origin, {
+    clerkId,
+    email,
+    plan,
+    offer,
+    coopCode,
+    emailStep: true,
+  });
 }

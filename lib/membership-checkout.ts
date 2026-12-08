@@ -65,6 +65,10 @@ export async function createMembershipCheckout(opts: {
   /** Co-op code from a flyer link (already sanitized). Applied only if it's a
    *  live promotion code on the co-op coupon (lib/coop-offer.ts). */
   coopCode?: string | null;
+  /** True when the visitor came through the email step (/get-started): the
+   *  Clerk account was just made from their email and they are not signed
+   *  in. Stamped on the session so /checkout/success may sign them in. */
+  emailStep?: boolean;
   /**
    * The buyer's Meta matching data (from userDataFromRequest). The Stripe
    * webhook that sends the server-side StartTrial runs on Stripe's request,
@@ -249,6 +253,7 @@ export async function createMembershipCheckout(opts: {
     metadata: {
       kind: 'membership',
       tier: 'member',
+      ...(opts.emailStep && { email_step: '1' }),
       // Session-level copy of the plan: the expired-checkout webhook only
       // has the session (no subscription exists), and the abandoned email
       // needs to pitch the plan that was actually in the cart.

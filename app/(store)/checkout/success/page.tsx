@@ -12,6 +12,8 @@ import {
   MONTHLY_PLAN_PRICE_MONTH,
 } from '@/lib/membership';
 import { getMembership } from '@/lib/membership-runtime';
+import { stripe } from '@/lib/stripe';
+import { getClerk } from '@/lib/member-provision';
 
 export const dynamic = 'force-dynamic';
 
@@ -52,6 +54,38 @@ async function resolveContext(searchParams: Awaited<PageProps['searchParams']>) 
     searchParams.order?.trim() ||
     `AW-${new Date().getUTCFullYear()}-${Math.floor(10000 + Math.random() * 89999)}`;
   return { isTrial, isMonthly, firstName, email, order };
+}
+
+/**
+ * One-time sign-in for buyers who came through the email step (/get-started).
+ * Their account was made from their email a minute ago and they have never
+ * signed in, so the "open my library" button carries a short-lived Clerk
+ * sign-in ticket. Only for a completed email-step checkout from the last 3
+ * hours, on an account this flow created and that has never been signed into:
+ * an old or shared success link can't be used to get into an account.
+ * Returns null in every other case (the normal button is used).
+ */
+async function emailStepSignInHref(sessionId: string | undefined, destination: string): Promise<string | null> {
+  if (!sessionId || !sessionId.startsWith('cs_')) return null;
+  try {
+    const { auth } = await import('@clerk/nextjs/server');
+    const { userId } = await auth();
+    if (userId) return null;
+    const session = await stripe.checkout.sessions.retrieve(sessionId);
+    if (session.status !== 'complete' || session.metadata?.email_step !== '1') return null;
+    if (Date.now() / 1000 - session.created > 3 * 60 * 60) return null;
+    const clerkId = session.metadata?.clerk_id;
+    const clerk = getClerk();
+    if (!clerkId || !clerk) return null;
+    const user = await clerk.users.getUser(clerkId);
+    const madeByEmailStep = (user.privateMetadata as { createdBy?: string } | undefined)?.createdBy === 'email-step';
+    if (!madeByEmailStep || user.lastSignInAt) return null;
+    const token = await clerk.signInTokens.createSignInToken({ userId: clerkId, expiresInSeconds: 30 * 60 });
+    return `/sign-in?__clerk_ticket=${token.token}&redirect_url=${encodeURIComponent(destination)}`;
+  } catch (err) {
+    console.error('[checkout/success] email-step sign-in link failed:', err);
+    return null;
+  }
 }
 
 export default async function CheckoutSuccessPage({ searchParams }: PageProps) {
@@ -141,6 +175,10 @@ export default async function CheckoutSuccessPage({ searchParams }: PageProps) {
         ],
       };
 
+  const ticketHref = await emailStepSignInHref(sp.session_id?.trim(), content.ctaCard.ctaHref);
+  const primaryCtaClass =
+    'inline-flex items-center gap-2.5 bg-forest text-cream font-body font-semibold py-4 px-7 rounded-xl text-[16px] shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_-1px_0_rgba(0,0,0,0.10)_inset,0_12px_26px_-14px_rgba(58,90,64,0.55)] hover:bg-forest-dark hover:-translate-y-px transition-all duration-200';
+
   return (
     <>
       <SandboxTierCookie />
@@ -186,15 +224,23 @@ export default async function CheckoutSuccessPage({ searchParams }: PageProps) {
             their Clerk session cookie has expired; it refreshes the session
             before navigating so /account doesn't bounce them to sign-in. */}
         <section className="pt-2 pb-10 text-center">
-          <SessionReadyLink
-            href={content.ctaCard.ctaHref}
-            className="inline-flex items-center gap-2.5 bg-forest text-cream font-body font-semibold py-4 px-7 rounded-xl text-[16px] shadow-[0_1px_0_rgba(255,255,255,0.18)_inset,0_-1px_0_rgba(0,0,0,0.10)_inset,0_12px_26px_-14px_rgba(58,90,64,0.55)] hover:bg-forest-dark hover:-translate-y-px transition-all duration-200"
-          >
-            {content.ctaCard.ctaLabel}
-            <span className="inline-grid place-items-center w-[22px] h-[22px] rounded-full bg-white/[0.18]">
-              &rarr;
-            </span>
-          </SessionReadyLink>
+          {ticketHref ? (
+            // Email-step buyer, not signed in yet: the one-time link signs
+            // them in and opens the same page.
+            <a href={ticketHref} className={primaryCtaClass}>
+              {content.ctaCard.ctaLabel}
+              <span className="inline-grid place-items-center w-[22px] h-[22px] rounded-full bg-white/[0.18]">
+                &rarr;
+              </span>
+            </a>
+          ) : (
+            <SessionReadyLink href={content.ctaCard.ctaHref} className={primaryCtaClass}>
+              {content.ctaCard.ctaLabel}
+              <span className="inline-grid place-items-center w-[22px] h-[22px] rounded-full bg-white/[0.18]">
+                &rarr;
+              </span>
+            </SessionReadyLink>
+          )}
         </section>
 
         {/* RECEIPT */}

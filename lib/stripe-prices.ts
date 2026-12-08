@@ -32,9 +32,9 @@ const LIVE_PRICES: StripePriceIds = {
 };
 
 const TEST_PRICES: StripePriceIds = {
-  MEMBERSHIP_FOUNDER: 'price_1TZMETAMzOBftCnthrU2MJLz',
-  MEMBERSHIP_STANDARD: 'price_1TZMEUAMzOBftCntMuS7OcZg',
-  MEMBERSHIP_MONTHLY: 'price_1TtEABAMzOBftCntDqcq4Of8',
+  MEMBERSHIP_FOUNDER: 'price_1UkPkYAkIBECpwGmlkOUMRQK',
+  MEMBERSHIP_STANDARD: 'price_1UkPkZAkIBECpwGmDyHtiMYm',
+  MEMBERSHIP_MONTHLY: 'price_1UkPkZAkIBECpwGmc1n4EKfx',
 };
 
 const IS_TEST_MODE = (process.env.STRIPE_SECRET_KEY || '').startsWith('sk_test_');

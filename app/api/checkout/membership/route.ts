@@ -61,12 +61,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           error: 'sign_in_required',
-          message: 'Create a free account to start your trial. Takes a few seconds, and your library remembers where you left off.',
-          // Always carry the plan: a bare /start-trial bounces to /choose-plan,
-          // which made yearly buyers pick their plan a second time after sign-up.
-          signInUrl: `/sign-up?redirect_url=${encodeURIComponent(
-            `/start-trial?plan=${plan === 'monthly' ? 'monthly' : 'annual'}`,
-          )}`,
+          message: 'Just your email to start your trial. No password needed.',
+          // The email step (/get-started), same as every /start-trial link:
+          // one field, then Stripe. Always carry the plan.
+          signInUrl: `/get-started?plan=${plan === 'monthly' ? 'monthly' : 'annual'}`,
         },
         { status: 401 },
       );
