@@ -515,9 +515,9 @@ export const productDescriptions: Record<string, ProductDescription> = {
     ],
     skillTags: ['STEM', 'Engineering', 'Physics', 'Problem-Solving', 'Design', 'Cause & Effect'],
     seo: {
-      title: "Rube Goldberg Machine for Kids: Build One at Home, Ages 6-14",
+      title: 'Build a Rube Goldberg Machine: Chain Reaction Guide, 6-14',
       description:
-        'Rube Goldberg machine for kids, no kit needed. Design a chain reaction from dominoes, ramps, balls and levers, then test it, fix it, run it. Ages 6-14.',
+        'The guide your family follows to build a Rube Goldberg machine: plan a chain reaction from dominoes, ramps and levers, test it, fix it, run it. Ages 6-14.',
     },
     insideTheLearning: {
       lead:
@@ -598,6 +598,13 @@ export const productDescriptions: Record<string, ProductDescription> = {
       description:
         'Kids invent an animal, give every feature a survival job, then build the habitat it needs in a shoebox. A hands-on biology project for ages 6 to 14.',
     },
+    faqs: [
+      {
+        question: 'How do kids create an animal habitat?',
+        answer:
+          'They start with what the animal needs to survive: food, water, shelter, a way to stay warm or cool, and a safe place to raise its young. Then they build each of those into a shoebox with paper, clay and things from outside, and explain why every piece is there.',
+      },
+    ],
     insideTheLearning: {
       lead:
         'Your child invents a creature and then builds the habitat that would actually keep it alive. Every design choice has to be justified biologically: this diet needs these teeth, this climate needs this adaptation. Then they build a physical model of it, which is where the spatial reasoning kicks in.',
@@ -687,6 +694,11 @@ export const productDescriptions: Record<string, ProductDescription> = {
         question: 'Do we need any equipment?',
         answer:
           'No. The equipment gets invented too. Balls, sticks, buckets, rope, tape, cardboard, and cushions cover almost every sport kids come up with. If something would need buying, the design gets changed instead.',
+      },
+      {
+        question: 'How do you make up a new sport?',
+        answer:
+          'Start with a goal, like getting a ball into a bucket or across a line, then decide the field, the equipment and how you score. Playtest it with the family, notice what feels unfair or boring, and change one rule at a time until everyone wants to play again.',
       },
     ],
     insideTheLearning: {
@@ -997,7 +1009,7 @@ export const productDescriptions: Record<string, ProductDescription> = {
     seo: {
       title: 'Party Planner Math: A Parent-Led Project Guide for Kids',
       description:
-        'The guide your family follows to plan a real party on $5 per guest: guest list, budget split, food per guest, pack sizes and a timeline, all worked out by your kid.',
+        'The guide your family follows to plan a real party on $5 per guest: guest list, budget split, food per guest and a timeline, all worked out by your kid.',
     },
     insideTheLearning: {
       lead:
@@ -1226,10 +1238,17 @@ export const productDescriptions: Record<string, ProductDescription> = {
     skillTags: ['Citizenship', 'Listening', 'Planning', 'Leadership', 'Follow-Through'],
     // Guide framing (A42, restored Nov 9 2026 after the listing rewrite) so the post can own the how-to search.
     seo: {
-      title: 'Community Impact: A Parent-Led Project Guide for Kids',
+      title: 'Community Impact Project for Kids: Parent-Led Guide, 6-14',
       description:
         'The guide your family follows to do something real for people nearby: ask what would help, do the smallest useful thing, then go back and keep it going.',
     },
+    faqs: [
+      {
+        question: 'What is a community impact project for kids?',
+        answer:
+          'It\'s a project where your kid finds one small problem near home, asks the people it affects what would really help, and does the smallest useful thing about it. Then they go back to check it worked and keep it going.',
+      },
+    ],
     insideTheLearning: {
       lead:
         'Your child finds out that helping starts with asking. They talk to real people, do something small and useful with their own hands, then go back to see if it made a difference and who could keep it going.',
@@ -1493,6 +1512,11 @@ export const productDescriptions: Record<string, ProductDescription> = {
     format: 'Project Guide',
   },
   'prompt-like-a-coach': {
+    seo: {
+      title: 'AI Prompting for Kids: Prompt Like a Coach, Ages 6-14',
+      description:
+        'AI prompting for kids 6 to 14: picture it, describe it clearly, coach one change at a time and finish a real project, like the pictures for their own book.',
+    },
     opening:
       'Your kid learns to get what they actually want from AI by talking to it like a coach: a clear picture first, clear words, then one change at a time. They make something real, like the pictures for a story they wrote, and learn when to start fresh, when to rest and when good enough is good enough.',
     whatsIncluded: [
@@ -3142,6 +3166,12 @@ export const productDescriptions: Record<string, ProductDescription> = {
       'Question ideas for their own experiment',
     ],
     skillTags: ['STEM', 'Science', 'Scientific Method', 'Prediction', 'Chemistry'],
+    // Dec 8 2026: "kitchen science lab" at pos 9 with 0 clicks; the category suffix didn't match the search.
+    seo: {
+      title: 'Kitchen Science Lab for Kids: Mystery Powder Test, 6-14',
+      description:
+        'The guide your family follows to identify a mystery white powder with cabbage juice, fair tests and a results table. Kitchen science for ages 6 to 14.',
+    },
     insideTheLearning: {
       lead:
         'Your child identifies a mystery powder with evidence, not guesses: an indicator they made themselves, a fair-test results table, and tests chosen for what they rule out. That is the actual scientific method, not a demonstration of it.',
@@ -3166,6 +3196,12 @@ export const productDescriptions: Record<string, ProductDescription> = {
       'An odds toolkit, plus where the trick hides: claw machines, prize walls, scratch tickets',
     ],
     skillTags: ['STEM', 'Real-World Math', 'Probability', 'Expected Value', 'Healthy Skepticism'],
+    // Dec 8 2026: template snippet was cut mid-word; "probability lab" sits at pos 8 with 0 clicks.
+    seo: {
+      title: 'The Probability Lab: Carnival Game Math for Kids, Ages 6-14',
+      description:
+        'The guide your family follows to build a carnival game, work out the odds of winning and see why the house always wins. Real-world math for ages 6 to 14.',
+    },
     insideTheLearning: {
       lead:
         'Your child builds carnival-style games and works out the odds behind them. How likely something is when you calculate it, versus how likely it feels, are rarely the same number. Then they find where the profit hides in the gap between price in and prize out.',

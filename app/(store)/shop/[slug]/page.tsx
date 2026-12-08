@@ -150,14 +150,32 @@ export async function generateMetadata({
     categoryKeywords[product.category] || "Real-World Learning Activities";
   const ageBand = product.ageRange?.replace(/^Ages\s*/i, "") || "6-14";
 
-  // Build a meaningful ~150-char description: keep the short product blurb,
-  // add age + category + key practical points so Google has more keyword space.
+  // Keep the short product blurb whole and only add the format line when it
+  // fits Google's ~155-character snippet. Never cut mid-word: if the blurb
+  // alone is too long, end at its last full sentence (or last word) instead.
+  const DESC_MAX = 155;
   const baseDesc = product.shortDescription.trim().replace(/\.$/, "");
-  const description =
-    `${baseDesc}. ${suffix} for ages ${ageBand}. Parent-led activity guide, no curriculum needed, use on any device.`.slice(
-      0,
-      160,
+  const withFormat = `${baseDesc}. A parent-led guide you open on any device.`;
+  let description: string;
+  if (withFormat.length <= DESC_MAX) {
+    description = withFormat;
+  } else if (`${baseDesc}.`.length <= DESC_MAX) {
+    description = `${baseDesc}.`;
+  } else {
+    const head = baseDesc.slice(0, DESC_MAX);
+    const lastSentence = Math.max(
+      head.lastIndexOf(". "),
+      head.lastIndexOf("! "),
+      head.lastIndexOf("? "),
     );
+    if (lastSentence >= 60) {
+      description = head.slice(0, lastSentence + 1);
+    } else {
+      const lastSpace = head.slice(0, DESC_MAX - 1).lastIndexOf(" ");
+      const cut = lastSpace > 0 ? head.slice(0, lastSpace) : head.slice(0, DESC_MAX - 1);
+      description = `${cut.replace(/[\s,;:.!?(&-]+$/, "")}.`;
+    }
+  }
 
   // A hand-tuned title/description wins over the template where one is set.
   // See ProductDescription.seo for when that is justified.

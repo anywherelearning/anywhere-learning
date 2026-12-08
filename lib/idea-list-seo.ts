@@ -245,7 +245,7 @@ export const IDEA_LIST_SEO: Record<string, IdeaListSeo> = {
   'life-skills-ideas': {
     seoTitle: 'Life Skills Checklist for Kids: 28 Printable Skills by Area',
     metaDescription:
-      'A printable life skills checklist for kids: 28 skills across money, independence, home, and thinking. Free to read, PDF by email. Build one skill at a time.',
+      'A printable life skills checklist for kids: 28 skills across money, independence, home and thinking. Free to read, PDF by email. Build one skill at a time.',
     howToUse:
       'Start small and hand over real responsibility a little at a time, then resist the urge to step in and fix it. Whether it is the grocery run, the laundry, or a phone call, doing the real thing with you nearby beats any lesson about it. Work through the checklist slowly over months, not days, and let your kids surprise you with what they can handle.',
     faqs: [
@@ -275,7 +275,7 @@ export const IDEA_LIST_SEO: Record<string, IdeaListSeo> = {
   'chores-by-age-ideas': {
     seoTitle: 'Chore List for Kids by Age: 2 to 14 (Free Chore Chart)',
     metaDescription:
-      '30 chores by age (2-5, 6-8, tweens 9-11, teens 12-14) plus a daily chore list. Free printable chore chart, sent by email. Post it once and stop the reminding.',
+      '30 chores by age (2-5, 6-8, tweens 9-11, teens 12-14) plus a daily chore list. Free printable chore chart by email. Post it once and stop the reminding.',
     howToUse:
       'Chores are not punishment. They are how kids learn they are capable of real contribution to the family. Find your child age group in the chart, pick a couple of chores, and teach them properly once instead of redoing it for them. Post the chart where everyone can see who does what, and let the chart do the reminding.',
     faqs: [

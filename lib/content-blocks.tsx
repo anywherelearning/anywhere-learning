@@ -362,7 +362,7 @@ export function renderBlock(block: ContentBlock, index: number, isFirstParagraph
                   </svg>
                 </summary>
                 <div className="px-6 pb-5 text-gray-600 text-[1.02rem] leading-[1.75]">
-                  {item.answer}
+                  {parseInlineLinks(item.answer)}
                 </div>
               </details>
             ))}

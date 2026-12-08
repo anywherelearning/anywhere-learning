@@ -84,6 +84,7 @@ const resources: ResourcePage[] = [
     slug: 'real-world-learning',
     title: 'Real-World Learning for Kids: The Complete Family Guide',
     excerpt: 'How to teach life skills, money, entrepreneurship, writing, and problem-solving through everyday experiences. Works for any family, no curriculum required.',
+    metaDescription: 'Real-world learning for kids 6 to 14: what it is, why it works, and everyday ways to learn money, writing, math and life skills, starting this week.',
     topic: 'real-world-learning',
     publishedAt: '2026-03-21',
     dateModified: '2026-09-22',
@@ -232,7 +233,7 @@ const resources: ResourcePage[] = [
       },
       {
         type: 'paragraph',
-        text: 'Every kid has a business idea. Some want to sell friendship bracelets. Others want to start a dog-walking service or a YouTube channel. The magic of entrepreneurship education isn\'t teaching kids to make money. It\'s teaching them to identify problems, create solutions, serve others, and handle setbacks with resilience.',
+        text: 'Every kid has a business idea. Some want to sell friendship bracelets. Others want to start a dog-walking service or a YouTube channel. The magic of entrepreneurship education isn\'t teaching kids to make money. It\'s teaching them to identify problems, create solutions, [serve others](/blog/community-impact-projects-for-kids), and handle setbacks with resilience.',
       },
       {
         type: 'paragraph',
@@ -262,7 +263,7 @@ const resources: ResourcePage[] = [
       },
       {
         type: 'paragraph',
-        text: 'Real-world writing teaches kids that words have power. They can persuade, entertain, inform, and connect. That\'s a lesson no grammar worksheet will ever teach. Our kids have written more willingly for their [video projects](/blog/kids-making-videos-learning), scripts, titles, descriptions, than they ever did for a writing prompt.',
+        text: '[Real-world writing](/blog/real-world-writing-for-kids) teaches kids that words have power. They can persuade, entertain, inform, and connect. That\'s a lesson no grammar worksheet will ever teach. Our kids have written more willingly for their [video projects](/blog/kids-making-videos-learning), scripts, titles, descriptions, than they ever did for a writing prompt.',
       },
       {
         type: 'paragraph',
@@ -285,7 +286,7 @@ const resources: ResourcePage[] = [
           'Math: cooking (fractions, ratios), shopping (estimation, unit prices, percentages), budgeting (decimals, addition, subtraction), building projects (measurement, geometry), travel (distance, time, currency conversion).',
           'Science: cooking (chemistry, heat, states of matter), gardening (biology, weather, soil), nature walks (botany, ecology, ornithology), fixing things (mechanics, electricity), the night sky (astronomy).',
           'Reading and writing: real books with discussion, letters to grandparents, recipes followed and adapted, journals, blog posts, video scripts, business pitches, persuasive letters to parents about pets.',
-          'History and geography: travel, museum visits, family stories, conversations with elderly neighbours, documentaries paired with discussion, cooking food from other cultures, learning about local history through walking tours.',
+          '[History and geography](/blog/real-world-history-for-kids): travel, museum visits, family stories, conversations with elderly neighbours, documentaries paired with discussion, cooking food from other cultures, learning about local history through walking tours.',
           'Social skills: ordering at restaurants, calling to make appointments, talking to strangers in safe contexts (librarians, market vendors), conflict resolution with siblings, presenting a project to a relative.',
           'Health and PE: real movement (hikes, bikes, swimming, climbing, dance), real food preparation, basic first aid, sleep hygiene, mental health conversations.',
         ],
@@ -466,6 +467,10 @@ const resources: ResourcePage[] = [
           {
             question: 'What about kids who resist this kind of learning?',
             answer: 'Resistance usually comes from one of two places: the parent is making it feel like school (with announcements, expectations, and verbal reflection prompts) or the task is genuinely too hard or unappealing. Drop the school framing. Try shorter, more engaging tasks. Let the child choose the next one. Resistance fades when ownership rises.',
+          },
+          {
+            question: 'Do I need a real-world life skills curriculum?',
+            answer: 'Probably not, because the tasks are already in your week: planning a meal, budgeting an outing, fixing something that broke. What helps is a simple order for which skill to hand over next and a guide you can open and follow with your kid, which is how our library is set up.',
           },
         ],
       },
@@ -828,7 +833,7 @@ const resources: ResourcePage[] = [
       },
       {
         type: 'paragraph',
-        text: 'The research consistently shows that risky play (within reason) is not a danger; it is a developmental need. Kids who are allowed to test their physical limits develop better risk assessment, more accurate body awareness, and more confidence. Kids who are constantly stopped tend to be more anxious, less coordinated, and ironically more accident-prone when they finally do encounter real risk.',
+        text: 'The research consistently shows that [risky play](/blog/risky-play-for-kids) (within reason) is not a danger; it is a developmental need. Kids who are allowed to test their physical limits develop better risk assessment, more accurate body awareness, and more confidence. Kids who are constantly stopped tend to be more anxious, less coordinated, and ironically more accident-prone when they finally do encounter real risk.',
       },
       {
         type: 'paragraph',
@@ -929,11 +934,19 @@ const resources: ResourcePage[] = [
           },
           {
             question: 'How is nature-based learning different from Forest School?',
-            answer: 'Forest School is a formal pedagogy with certified practitioners, typically full-day or half-day programs where children spend extended time outdoors regardless of weather. Nature-based learning is the broader family practice; it can include Forest School principles but does not require certification, a forest, or specific hours. Many families adopt the philosophy without ever joining a formal program.',
+            answer: 'Forest School is a formal pedagogy with certified practitioners, typically full-day or half-day programs where children spend extended time outdoors regardless of weather. Nature-based learning is the broader family practice; it can include Forest School principles but does not require certification, a forest, or specific hours. Many families adopt the philosophy without ever joining a formal program. You can borrow its best activities at home with our free [forest school checklist](/ideas/forest-school-ideas).',
           },
           {
             question: 'Can nature-based learning replace formal science curriculum?',
             answer: 'For elementary ages, yes, often more effectively. Nature provides concrete experiences with biology, ecology, weather, geology, physics, and chemistry that classroom science struggles to match. For middle school and up, families typically combine nature-based learning with some structured science content (textbook chapters, video lessons, online courses) for topics like cell biology, periodic table, or physics formulas that need explicit instruction. The two complement each other.',
+          },
+          {
+            question: 'How do I teach my kids about nature?',
+            answer: 'Pick one spot close to home and visit it often, noticing out loud what changed since last time and asking questions you don\'t know the answer to either. Kids learn nature by paying attention alongside you, so a notebook, a hand lens and the same trail walked every week do more than any lesson plan.',
+          },
+          {
+            question: 'What is nature-based play?',
+            answer: 'Nature-based play is unstructured play outside with natural materials like sticks, mud, water, rocks and leaves, where your kid decides what happens next. It builds balance, problem-solving and imagination, and it\'s often where the best questions for later learning come from.',
           },
         ],
       },
@@ -987,7 +1000,7 @@ const resources: ResourcePage[] = [
       },
       {
         type: 'paragraph',
-        text: 'Worldschooling means using the world as your classroom. It\'s not just "homeschooling while traveling"; it\'s an intentional approach that treats every new place, culture, and experience as a learning opportunity. A market in Guatemala teaches economics. A museum in Paris teaches history. A hike in Costa Rica teaches biology. The world does the teaching; you just facilitate.',
+        text: 'Worldschooling means using the world as your classroom. It\'s not just "homeschooling while traveling"; it\'s an intentional approach that treats every new place, culture, and experience as a learning opportunity. A market in Guatemala teaches economics. A museum in Paris teaches history. A hike in Costa Rica teaches biology. The world does the teaching; you just facilitate. If you\'re weighing the two, here\'s [homeschool vs worldschool](/blog/homeschool-vs-worldschool) side by side.',
       },
       {
         type: 'paragraph',
@@ -1120,7 +1133,7 @@ const resources: ResourcePage[] = [
       },
       {
         type: 'paragraph',
-        text: 'We also started photography lessons. We bought a digital camera, and the kids are learning how to use it and how to make a great photo, not just take one. Last winter, each country also got one bigger project to show family and friends, like the ones in our [travel journal ideas for kids](/blog/travel-journal-ideas-for-kids). And at the end of each country, everyone writes a review scored out of 100: you can read [the kids\' real reviews and print the scorecard](/ideas/kids-country-review).',
+        text: 'We also started photography lessons. We bought a digital camera, and the kids are learning how to use it and how to make a great photo, not just take one. Last winter, each country also got one bigger project to show family and friends, like the ones in our [travel journal ideas for kids](/blog/travel-journal-ideas-for-kids). And at the end of each country, everyone writes a review scored out of 100: you can read [the kids\' real reviews and print the scorecard](/ideas/kids-country-review). For smaller everyday ideas, the [travel activities checklist](/ideas/travel-ideas) has 22.',
       },
       {
         type: 'heading',
@@ -1289,6 +1302,7 @@ const resources: ResourcePage[] = [
     seoTitle: 'Creativity & Maker Activities for Kids: Hands-On Ideas',
     title: 'Creativity & Maker Activities for Kids: Hands-On Learning That Sticks',
     excerpt: 'How to nurture creativity, invention, and design thinking through hands-on projects, no artistic talent required.',
+    metaDescription: 'Maker activities for kids 6 to 14 that build creativity and design thinking: projects by age, a low-prep supply list, and what to do when they get stuck.',
     topic: 'creativity-maker',
     publishedAt: '2026-03-21',
     dateModified: '2026-09-22',
@@ -1767,7 +1781,7 @@ const resources: ResourcePage[] = [
       },
       {
         type: 'paragraph',
-        text: 'Older teens can engage with the ethical dimensions: AI in hiring, AI in justice systems, AI and privacy, AI-generated misinformation. They can also become sophisticated users, learning prompt engineering, understanding model limitations, and using AI as a genuine tool for research, creation, and problem-solving. The goal at this age is to develop a nuanced perspective: AI is powerful AND limited, useful AND potentially harmful, a tool that amplifies both good and bad intentions.',
+        text: 'Older teens can engage with the ethical dimensions: AI in hiring, AI in justice systems, AI and privacy, AI-generated misinformation. They can also become sophisticated users, [learning prompt engineering](/blog/teach-kids-prompt-ai), understanding model limitations, and using AI as a genuine tool for research, creation, and problem-solving. The goal at this age is to develop a nuanced perspective: AI is powerful AND limited, useful AND potentially harmful, a tool that amplifies both good and bad intentions.',
       },
       {
         type: 'product-callout',
@@ -2159,7 +2173,7 @@ const resources: ResourcePage[] = [
       { type: 'list', ordered: false, items: [
         'Practical skills: cooking, cleaning, laundry, basic repairs, personal hygiene, navigating public spaces. These are the skills that let a person take care of themselves and their environment without depending on someone else for basic daily functioning.',
         'Financial skills: understanding money, saving, budgeting, earning, understanding value. Financial literacy is the ability to make informed decisions about money, and it is one of the biggest predictors of adult stability.',
-        'Emotional skills: naming feelings, self-regulation, handling frustration, empathy, resilience, asking for help. This is the foundation everything else is built on. A child who cannot manage their own emotions will struggle with every other skill on this list.',
+        'Emotional skills: naming feelings, self-regulation, handling frustration, empathy, [resilience](/ideas/resilience-ideas), asking for help. This is the foundation everything else is built on. A child who cannot manage their own emotions will struggle with every other skill on this list.',
         'Social skills: conversation, conflict resolution, cooperation, reading social cues, setting boundaries. Social skills are how a person navigates relationships, workplaces, and communities. They are not personality traits. They are learned behaviors.',
         'Thinking skills: problem-solving, decision-making, critical thinking, planning ahead, evaluating information. These are the executive function skills that let a person think before they act, weigh options, and adjust when things go wrong.',
         'Communication skills: expressing ideas clearly, listening actively, presenting, writing for a real audience. Communication is not just talking. It is the ability to make yourself understood and to understand others, even when you disagree.',
@@ -2744,6 +2758,10 @@ const resources: ResourcePage[] = [
           {
             question: 'What if my kid only wants to do one part of STEM?',
             answer: 'Lean in. A kid obsessed with bridges, weather, code, or numbers is doing exactly what real scientists and engineers did at their age. Depth of interest in one area transfers more than thin coverage of all four. Specialisation is not a problem, it is a sign.',
+          },
+          {
+            question: 'What free STEM resources can parents use at home?',
+            answer: 'Most of what you need is already in the house: the recycling bin, tape, a measuring tape, a kitchen scale and a notebook to write down what happened. Add a library card for books on whatever your kid is curious about, and you can run real STEM projects for years without buying a kit.',
           },
         ],
       },
