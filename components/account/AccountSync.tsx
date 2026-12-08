@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { useAuth } from '@clerk/nextjs';
+import { useAuthState } from '@/components/auth/AuthState';
 import { applyServerState, clearLocalState, gatherLocalState, hasLocalOnly, isEmptyState } from '@/lib/account-sync';
 
 const hasClerk = !!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
@@ -26,7 +26,7 @@ function push(data: unknown) {
  * then pushes a debounced copy whenever local state changes.
  */
 function SyncInner() {
-  const { isLoaded, isSignedIn, userId } = useAuth();
+  const { isLoaded, isSignedIn, userId } = useAuthState();
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pulled = useRef(false);
 

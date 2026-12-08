@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useAuth } from '@clerk/nextjs';
+import { useAuthState } from '@/components/auth/AuthState';
 import { useAccessTier } from '@/hooks/useAccessTier';
 
 const hasClerk = !!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
@@ -28,7 +28,7 @@ export default function AccessTierSwitch(props: AccessTierSwitchProps) {
 }
 
 function ClerkAccessTierSwitch({ guest, member, trial }: AccessTierSwitchProps) {
-  const { isSignedIn } = useAuth();
+  const { isSignedIn } = useAuthState();
   const tier = useAccessTier(!!isSignedIn);
   if (tier === 'member') return <>{member}</>;
   if (tier === 'trial') return <>{trial ?? member}</>;

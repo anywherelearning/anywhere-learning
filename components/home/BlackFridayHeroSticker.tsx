@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { useUser } from '@clerk/nextjs';
+import { useAuthState } from '@/components/auth/AuthState';
 import { useAccessTier } from '@/hooks/useAccessTier';
 import {
   BLACK_FRIDAY_OFFER,
@@ -33,7 +33,7 @@ export default function BlackFridayHeroSticker() {
 }
 
 function Gated() {
-  const { isLoaded, isSignedIn } = useUser();
+  const { isLoaded, isSignedIn } = useAuthState();
   const tier = useAccessTier(!!isSignedIn);
   if (!isLoaded) return null;
   if (isSignedIn && tier === null) return null;

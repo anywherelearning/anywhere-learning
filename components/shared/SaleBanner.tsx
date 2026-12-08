@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { useUser } from '@clerk/nextjs';
+import { useAuthState } from '@/components/auth/AuthState';
 import { useAccessTier } from '@/hooks/useAccessTier';
 import { SALE_CONFIG, isSaleActive, saleDaysLeft } from '@/lib/sale';
 import {
@@ -29,7 +29,7 @@ export default function SaleBanner() {
  * membership and would hide its own sale banner.
  */
 function Gated() {
-  const { isLoaded, isSignedIn } = useUser();
+  const { isLoaded, isSignedIn } = useAuthState();
   const tier = useAccessTier(!!isSignedIn);
   if (!isLoaded) return null;
   // Signed in but the tier hasn't landed yet: wait, rather than flashing the

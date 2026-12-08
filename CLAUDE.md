@@ -55,6 +55,7 @@
 
 - **Server Components by default**: Client Components only where interactivity is needed
 - **Clerk is optional**: app renders without NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
+- **No ClerkProvider in the root layout** (Dec 2026 speed pass): public pages read auth via `useAuthState()` (`components/auth/AuthState.tsx`), which checks Clerk's `__client_uat` cookie and only lazy-loads clerk-js for visitors who look signed in. Routes that render Clerk UI/hooks wrap themselves in `<ClerkWrapper>` (`components/auth/ClerkWrapper.tsx`) AND must be listed in `CLERK_ROUTES` in AuthState.tsx, or Clerk throws "multiple ClerkProvider". Never import from `@clerk/nextjs` in a component that renders on public pages
 - **Database is optional**: shop/homepage use try/catch fallbacks when DATABASE_URL is missing
 - **Homepage uses hardcoded product data**: no DB dependency for the most important page
 - **Lead magnet page** uses its own Header/Footer; rest of site uses SiteHeader/SiteFooter
