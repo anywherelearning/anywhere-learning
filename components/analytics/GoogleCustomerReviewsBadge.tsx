@@ -27,7 +27,7 @@ export default function GoogleCustomerReviewsBadge() {
     <Script
       id="merchantWidgetScript"
       src="https://www.gstatic.com/shopping/merchant/merchantwidget.js"
-      strategy="afterInteractive"
+      strategy="lazyOnload"
       onLoad={() => {
         if (typeof window !== 'undefined' && window.merchantwidget) {
           window.merchantwidget.start({

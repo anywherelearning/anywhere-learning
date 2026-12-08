@@ -299,10 +299,19 @@ export function applyLeadMagnetCta(
 // 24 sessions into 6 leads. Which ask goes first is decided per post by
 // earlyAskFor() below, so it always matches what the reader came for.
 
+// Dec 8 2026: the other five guides had no inline ask at all, only a quiz link
+// at the very bottom. The worldschooling guide held organic readers 7 minutes
+// on average with 0 leads in 28 days. Every guide now gets its topic's offer
+// under the summary.
 export const INLINE_CAPTURE_GUIDES = new Set<string>([
   'life-skills-for-kids',
   'stem-for-kids',
   'creativity-maker-activities',
+  'worldschooling-guide',
+  'nature-based-learning',
+  'real-world-learning',
+  'ai-digital-literacy',
+  'homeschool-journey',
 ]);
 
 /**

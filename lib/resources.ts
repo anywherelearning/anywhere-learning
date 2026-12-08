@@ -664,7 +664,7 @@ const resources: ResourcePage[] = [
       },
       {
         type: 'paragraph',
-        text: 'Spring is the most visually dramatic season for learning. Changes happen fast: buds appear, birds return, insects emerge, and the whole landscape shifts week to week. This is the perfect time for growth experiments. Plant seeds indoors and outdoors and compare germination rates. Track the first appearances of flowers, butterflies, and birdsong. Measure the days getting longer with a shadow stick; mark the length of a shadow at the same time each week and watch it shrink toward summer.',
+        text: 'Spring is the most visually dramatic season for learning. Changes happen fast: buds appear, [birds return](/blog/bird-watching-with-kids), insects emerge, and the whole landscape shifts week to week. This is the perfect time for growth experiments. Plant seeds indoors and outdoors and compare germination rates. Track the first appearances of flowers, butterflies, and birdsong. Measure the days getting longer with a shadow stick; mark the length of a shadow at the same time each week and watch it shrink toward summer.',
       },
       {
         type: 'paragraph',
@@ -1034,7 +1034,7 @@ const resources: ResourcePage[] = [
       },
       {
         type: 'paragraph',
-        text: 'Easier, because real-world experiences naturally scale. A visit to a historical site works for a 5-year-old (who notices the big cannon) and a 12-year-old (who reads about the battle) simultaneously. A cooking class teaches knife skills to one child and fractions to another. The world provides multi-level learning automatically.',
+        text: 'Easier, because real-world experiences naturally scale. A visit to a historical site works for a 5-year-old (who notices the big cannon) and a 12-year-old (who reads about the battle) simultaneously. A cooking class teaches knife skills to one child and fractions to another. The world provides multi-level learning automatically. It does something for siblings too: [traveling made my kids best friends](/blog/siblings-worldschooling-bond).',
       },
       {
         type: 'paragraph',

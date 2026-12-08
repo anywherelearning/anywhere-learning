@@ -24,7 +24,9 @@
     "email:preview": "email dev",
     "test": "vitest run",
     "test:watch": "vitest",
-    "seo:pull": "node --env-file=.env.local node_modules/.bin/tsx scripts/seo-pull.ts"
+    "seo:pull": "node --env-file=.env.local node_modules/.bin/tsx scripts/seo-pull.ts",
+    "seo:page-query": "npx tsx scripts/seo-page-query.ts",
+    "bing:keywords": "npx tsx scripts/bing-keywords.ts"
   },
   "repository": {
     "type": "git",

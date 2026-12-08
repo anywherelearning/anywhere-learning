@@ -47,6 +47,9 @@ const plateFont = Bricolage_Grotesque({
   weight: ["600", "700", "800"],
   variable: "--font-plate",
   display: "swap",
+  // Member Field Study surfaces only (plus two small marketing spots), so
+  // public pages don't preload it ahead of their own text (Dec 8 2026 speed pass).
+  preload: false,
 });
 
 const catalogFont = JetBrains_Mono({
@@ -54,6 +57,7 @@ const catalogFont = JetBrains_Mono({
   weight: ["400", "500", "700"],
   variable: "--font-catalog",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -222,7 +226,11 @@ export default function RootLayout({
             gtag('config', 'G-WF83M4HF46');
           `}
         </Script>
-        <Script id="pinterest-tag" strategy="afterInteractive">
+        {/* Ad pixels load once the page is idle (Dec 8 2026 speed pass: mobile
+            Lighthouse 60, 580 ms blocking time). Leads still reach Meta through
+            the server-side Conversions API, so nothing is lost when a pixel
+            event fires before the library is in. */}
+        <Script id="pinterest-tag" strategy="lazyOnload">
           {`
             !function(e){if(!window.pintrk){window.pintrk=function(){window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var n=window.pintrk;n.queue=[],n.version="3.0";var t=document.createElement("script");t.async=!0,t.src=e;var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
             pintrk('load', '2613130206618');
@@ -238,7 +246,7 @@ export default function RootLayout({
             src="https://ct.pinterest.com/v3/?event=init&tid=2613130206618&noscript=1"
           />
         </noscript>
-        <Script id="meta-pixel" strategy="afterInteractive">
+        <Script id="meta-pixel" strategy="lazyOnload">
           {`
             !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
             fbq('init', '1048095041182252');
