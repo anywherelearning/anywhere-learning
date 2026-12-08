@@ -14,7 +14,7 @@ import PinterestTracker from "@/components/analytics/PinterestTracker";
 import MetaPixelTracker from "@/components/analytics/MetaPixelTracker";
 import AttributionCookie from "@/components/analytics/AttributionCookie";
 import PinterestEnhancedMatch from "@/components/analytics/PinterestEnhancedMatch";
-import GoogleCustomerReviewsBadge from "@/components/analytics/GoogleCustomerReviewsBadge";
+import DeferredThirdParty from "@/components/analytics/DeferredThirdParty";
 import ImageProtection from "@/components/shared/ImageProtection";
 import { AuthStateProvider } from "@/components/auth/AuthState";
 import "./globals.css";
@@ -106,6 +106,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        {/* Meta + Pinterest queue stubs. The libraries themselves load on first
+            interaction or ~4 s after load (components/analytics/DeferredThirdParty.tsx,
+            Dec 2026 speed pass); every call made before then is queued here and
+            replayed, so the initial PageView and early user data aren't lost. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `!function(w){if(!w.pintrk){w.pintrk=function(){w.pintrk.queue.push(Array.prototype.slice.call(arguments))};w.pintrk.queue=[];w.pintrk.version="3.0"}if(!w.fbq){var n=w.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!w._fbq)w._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[]}w.pintrk("load","2613130206618");w.pintrk("page");w.fbq("init","1048095041182252");w.fbq("track","PageView")}(window);`,
+          }}
+        />
         <link
           rel="alternate"
           type="application/rss+xml"
@@ -201,17 +210,6 @@ export default function RootLayout({
             gtag('config', 'G-WF83M4HF46');
           `}
         </Script>
-        {/* Ad pixels load once the page is idle (Dec 8 2026 speed pass: mobile
-            Lighthouse 60, 580 ms blocking time). Leads still reach Meta through
-            the server-side Conversions API, so nothing is lost when a pixel
-            event fires before the library is in. */}
-        <Script id="pinterest-tag" strategy="lazyOnload">
-          {`
-            !function(e){if(!window.pintrk){window.pintrk=function(){window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var n=window.pintrk;n.queue=[],n.version="3.0";var t=document.createElement("script");t.async=!0,t.src=e;var r=document.getElementsByTagName("script")[0];r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
-            pintrk('load', '2613130206618');
-            pintrk('page');
-          `}
-        </Script>
         <noscript>
           <img
             height="1"
@@ -221,13 +219,6 @@ export default function RootLayout({
             src="https://ct.pinterest.com/v3/?event=init&tid=2613130206618&noscript=1"
           />
         </noscript>
-        <Script id="meta-pixel" strategy="lazyOnload">
-          {`
-            !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', '1048095041182252');
-            fbq('track', 'PageView');
-          `}
-        </Script>
         <noscript>
           <img
             height="1"
@@ -239,7 +230,7 @@ export default function RootLayout({
         </noscript>
         <PinterestTracker />
         <MetaPixelTracker />
-        <GoogleCustomerReviewsBadge />
+        <DeferredThirdParty />
         <SpeedInsights />
         <Analytics />
       </body>
