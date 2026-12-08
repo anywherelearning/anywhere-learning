@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Dancing_Script, DM_Sans, Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
-import { ClerkProvider } from "@clerk/nextjs";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
@@ -17,6 +16,7 @@ import AttributionCookie from "@/components/analytics/AttributionCookie";
 import PinterestEnhancedMatch from "@/components/analytics/PinterestEnhancedMatch";
 import GoogleCustomerReviewsBadge from "@/components/analytics/GoogleCustomerReviewsBadge";
 import ImageProtection from "@/components/shared/ImageProtection";
+import { AuthStateProvider } from "@/components/auth/AuthState";
 import "./globals.css";
 
 // Dancing Script is NOT used by the marketing site. It is referenced by literal
@@ -98,32 +98,6 @@ export const viewport: Viewport = {
   themeColor: "#588157",
 };
 
-const clerkAppearance = {
-  variables: {
-    colorPrimary: "#588157",
-    colorBackground: "#faf9f6",
-    colorText: "#1a1a1a",
-    colorInputBackground: "#ffffff",
-    borderRadius: "0.5rem",
-    fontFamily: "DM Sans, sans-serif",
-  },
-};
-
-function ClerkWrapper({ children }: { children: React.ReactNode }) {
-  const publishableKey = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
-  if (!publishableKey) {
-    return <>{children}</>;
-  }
-  return (
-    <ClerkProvider
-      publishableKey={publishableKey}
-      appearance={{ ...clerkAppearance, cssLayerName: 'clerk' }}
-    >
-      {children}
-    </ClerkProvider>
-  );
-}
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -132,7 +106,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link rel="preconnect" href="https://clerk.anywherelearning.co" />
         <link
           rel="alternate"
           type="application/rss+xml"
@@ -201,7 +174,9 @@ export default function RootLayout({
       <body
         className={`${bodyFont.variable} ${displayFont.variable} ${plateFont.variable} ${catalogFont.variable} font-[family-name:var(--font-body)] bg-cream text-gray-800 antialiased`}
       >
-        <ClerkWrapper>
+        {/* No ClerkProvider here: public pages skip clerk-js for signed-out
+            visitors. See components/auth/AuthState.tsx (Dec 8 2026). */}
+        <AuthStateProvider>
           <CapacitorProvider>
             <NativeRedirectGuard />
             <ImageProtection />
@@ -213,7 +188,7 @@ export default function RootLayout({
             <AttributionCookie />
             <MobileTabBar />
           </CapacitorProvider>
-        </ClerkWrapper>
+        </AuthStateProvider>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-WF83M4HF46"
           strategy="afterInteractive"

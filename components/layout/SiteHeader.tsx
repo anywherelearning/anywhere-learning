@@ -4,27 +4,11 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { useUser, useClerk } from '@clerk/nextjs';
+import { useAuthState } from '@/components/auth/AuthState';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { useAccessTier } from '@/hooks/useAccessTier';
 import { CHALLENGE } from '@/lib/challenge';
 
-const hasClerk = !!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
-
-interface AuthState {
-  isSignedIn: boolean;
-  initial: string;
-  name: string;
-  email: string;
-  /** Profile image URL set in /account/settings. Null when user hasn't
-   *  uploaded one (we show their initial as a letter avatar instead). */
-  imageUrl: string | null;
-  /** True only if the user paid the founder rate ($99/yr first-100). False
-   *  for post-founder members ($129/yr). Read from Clerk's publicMetadata,
-   *  which the webhook sets after each purchase. Cosmetic only — never gate
-   *  the member nav on it, see hasAccess below. */
-  founder: boolean;
-}
 
 /** Brand logo (PNG icon + brand name in two-font lockup, matches footer). */
 function Logo() {
@@ -122,14 +106,15 @@ export default function SiteHeader() {
   const focusTrapRef = useFocusTrap(mobileOpen);
   const accountRef = useRef<HTMLDivElement>(null);
   const resourcesRef = useRef<HTMLDivElement>(null);
-  const [auth, setAuth] = useState<AuthState>({
-    isSignedIn: false,
-    initial: '',
-    name: '',
-    email: '',
-    imageUrl: null,
-    founder: false,
-  });
+  const authState = useAuthState();
+  const auth = {
+    isSignedIn: authState.isSignedIn,
+    initial: authState.user?.initial ?? '',
+    name: authState.user?.name ?? '',
+    email: authState.user?.email ?? '',
+    imageUrl: authState.user?.imageUrl ?? null,
+    founder: authState.user?.founder ?? false,
+  };
   const accessTier = useAccessTier(auth.isSignedIn);
 
   // Close on route change
@@ -214,7 +199,6 @@ export default function SiteHeader() {
 
   return (
     <>
-      {hasClerk && <ClerkAuthBridge onChange={setAuth} />}
 
       <header
         className={`sticky top-0 z-50 bg-[#DAD7CD] transition-all duration-200 ${
@@ -854,7 +838,7 @@ function MobileResourcesAccordion() {
 
 /** Inline sign-out menu item. Uses Clerk's signOut() then redirects home. */
 function SignOutItem() {
-  const { signOut } = useClerk();
+  const { signOut } = useAuthState();
   return (
     <button
       type="button"
@@ -868,7 +852,7 @@ function SignOutItem() {
 }
 
 function MobileSignOutLink() {
-  const { signOut } = useClerk();
+  const { signOut } = useAuthState();
   return (
     <button
       type="button"
@@ -878,49 +862,4 @@ function MobileSignOutLink() {
       Sign out
     </button>
   );
-}
-
-/** Reads Clerk auth state and pushes it up to SiteHeader via the onChange prop.
- *  Isolated so the hook is only mounted when NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY is set. */
-function ClerkAuthBridge({ onChange }: { onChange: (s: AuthState) => void }) {
-  const { isSignedIn, user } = useUser();
-  useEffect(() => {
-    if (!isSignedIn || !user) {
-      onChange({
-        isSignedIn: false,
-        initial: '',
-        name: '',
-        email: '',
-        imageUrl: null,
-        founder: false,
-      });
-      return;
-    }
-    const name =
-      user.fullName ||
-      [user.firstName, user.lastName].filter(Boolean).join(' ') ||
-      user.username ||
-      'Member';
-    const initial = (name || 'M').trim().charAt(0).toUpperCase();
-    const email = user.primaryEmailAddress?.emailAddress || '';
-    // Avatar — only treat as "uploaded" if the user actually set one. Clerk
-    // returns an auto-generated identicon otherwise, which we'd rather hide
-    // in favor of the letter avatar.
-    const imageUrl =
-      user.hasImage && !user.imageUrl?.includes('clerk.com/identicon')
-        ? user.imageUrl
-        : null;
-    // Founder is stamped onto publicMetadata by the Stripe webhook. Access
-    // itself comes from useAccessTier, not from here.
-    const meta = user.publicMetadata as { founder?: boolean };
-    onChange({
-      isSignedIn: true,
-      initial,
-      name,
-      email,
-      imageUrl,
-      founder: !!meta.founder,
-    });
-  }, [isSignedIn, user, onChange]);
-  return null;
 }

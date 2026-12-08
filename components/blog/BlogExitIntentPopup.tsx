@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useRef, FormEvent } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useUser } from '@clerk/nextjs';
+import { useAuthState } from '@/components/auth/AuthState';
 import { useAccessTier } from '@/hooks/useAccessTier';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
 import useAttributionSource from '@/components/useAttributionSource';
@@ -81,7 +81,7 @@ export default function BlogExitIntentPopup({ magnet }: Props) {
 }
 
 function MemberGate({ magnet }: Props) {
-  const { isLoaded, isSignedIn } = useUser();
+  const { isLoaded, isSignedIn } = useAuthState();
   // Access comes from the database via useAccessTier, not Clerk's
   // publicMetadata.tier: the mirror only gets corrected by a Stripe webhook, so
   // an account whose subscription went away any other way keeps claiming

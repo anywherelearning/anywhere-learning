@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { useAuth } from '@clerk/nextjs';
+import { useAuthState } from '@/components/auth/AuthState';
 import Link from 'next/link';
 import StarRating from './StarRating';
 
@@ -252,7 +252,7 @@ export default function ReviewFormWrapper(props: ReviewFormWrapperProps) {
 }
 
 function ReviewFormInner(props: ReviewFormWrapperProps) {
-  const { isSignedIn } = useAuth();
+  const { isSignedIn } = useAuthState();
 
   if (!isSignedIn) {
     return <SignInPrompt />;

@@ -1,5 +1,6 @@
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
+import ClerkWrapper from "@/components/auth/ClerkWrapper";
 import MemberNav from "@/components/account/MemberNav";
 import MemberFooter from "@/components/account/MemberFooter";
 import MemberPaywallOverlay from "@/components/account/MemberPaywallOverlay";
@@ -51,7 +52,7 @@ export default async function AccountLayout({
   // The member zone has its own header (MemberNav); SiteHeader hides itself on
   // /account so there's a single nav. One render here covers every member page.
   return (
-    <>
+    <ClerkWrapper>
       <MemberNav />
       {children}
       {/* Auto-opens once for members; guests can still reopen it from the menu,
@@ -66,6 +67,6 @@ export default async function AccountLayout({
       ) : (
         <MemberFooter />
       )}
-    </>
+    </ClerkWrapper>
   );
 }
