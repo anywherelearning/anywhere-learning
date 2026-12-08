@@ -154,21 +154,27 @@ export async function createMembershipCheckout(opts: {
   // the price in their own currency at the top of the Stripe page, so a
   // "$99/year" line here contradicted it (Nov 2026: 7 of 9 ad visitors left
   // at this page, all 4 Australians). Stripe's own summary carries the amount.
+  //
+  // Trial messages lead with the safety net (Dec 2026: 22 of 39 people who
+  // reached this page left without finishing). "$0 today" and the reminder
+  // email come first; the reminder is real: customer.subscription.trial_will_end
+  // fires 3 days before the trial ends and the webhook sends the email.
   const afterTrial = offerFounderRate ? 'your founder rate, locked in for life' : 'the regular price';
+  const trialOpener = `$0 today. Free for ${TRIAL_DAYS} days, and we email you 3 days before your trial ends. Cancel anytime before then and pay nothing.`;
   const submitMessage = coopPromo
     ? applyTrial
-      ? `Free for ${TRIAL_DAYS} days: read every guide in your browser. Then your co-op price for the first year (code ${coopPromo.code}), and your founder rate after that, locked in for life. Cancel anytime before your trial ends and pay nothing.`
+      ? `${trialOpener} After the trial: your co-op price for the first year (code ${coopPromo.code}), then your founder rate, locked in for life.`
       : `Co-op code ${coopPromo.code}: your co-op price for the first year, then your founder rate, locked in for life.`
     : applyMapOffer
     ? applyTrial
-      ? `Free for ${TRIAL_DAYS} days: read every guide in your browser. Then ${OWNER_OFFER.percentOff}% off your first year (Skills Map owner), and ${afterTrial} after that. Cancel anytime before your trial ends and pay nothing.`
+      ? `${trialOpener} After the trial: ${OWNER_OFFER.percentOff}% off your first year (Skills Map owner), then ${afterTrial}.`
       : `Skills Map owner: ${OWNER_OFFER.percentOff}% off your first year, then ${afterTrial}.`
     : applyBlackFriday
     ? applyTrial
-      ? `Free for ${TRIAL_DAYS} days: read every guide in your browser. Then your ${BLACK_FRIDAY_OFFER.name} price for the first year, and your founder rate after that, locked in for life. Cancel anytime before your trial ends and pay nothing.`
+      ? `${trialOpener} After the trial: your ${BLACK_FRIDAY_OFFER.name} price for the first year, then your founder rate, locked in for life.`
       : `${BLACK_FRIDAY_OFFER.name} price for your first year, then your founder rate, locked in for life.`
     : applyTrial
-    ? `Free for ${TRIAL_DAYS} days: read every guide in your browser. Downloads unlock when your membership starts${offerFounderRate ? ', at your founder rate, locked in for life' : ''}. Cancel anytime before then and pay nothing.`
+    ? `${trialOpener} Read every guide during the trial. Downloads unlock when your membership starts${offerFounderRate ? ', at your founder rate, locked in for life' : ''}.`
     : offerFounderRate
       ? `Founder rate, locked in for life.`
       : plan === 'monthly'
@@ -182,6 +188,12 @@ export async function createMembershipCheckout(opts: {
     // while intent is still warm rather than a full day later. Stripe allows
     // 30min–24h; 2h is long enough to rule out a quick distraction.
     expires_at: Math.floor(Date.now() / 1000) + 2 * 60 * 60,
+    // Recovery link: the expired session hands back a URL that reopens this
+    // same checkout (plan, trial, offer, metadata) for 30 days. The webhook
+    // puts it in the "I held your spot" email; without it the email could only
+    // link to the homepage and the visitor had to start over (Dec 2026: 0 of
+    // 22 abandoners came back).
+    after_expiration: { recovery: { enabled: true, allow_promotion_codes: !applyBlackFriday && !applyMapOffer && !coopPromo } },
     mode: 'subscription',
     line_items: [{ price: priceId, quantity: 1 }],
     // Stripe rejects `discounts` together with `allow_promotion_codes`.

@@ -50,7 +50,10 @@ interface ProductSpec {
 const SPECS: ProductSpec[] = [
   {
     name: 'Anywhere Learning Membership',
-    description: 'Read every guide in the library on any device. During your free trial, viewing is unlimited and downloads unlock when your membership starts. New activities added through the year.',
+    // Shown under the price at the top of Stripe Checkout (truncated after
+    // ~80 chars on phones), so the reassurance comes first. Live product
+    // updated to this text Dec 8 2026.
+    description: 'Cancel anytime from your account. On a free trial, we email you 3 days before it ends, so there are no surprise charges. Every guide, on any device, with new activities added through the year.',
     metadata: { kind: 'membership' },
     prices: [
       {
