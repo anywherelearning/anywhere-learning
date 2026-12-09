@@ -246,8 +246,8 @@ export default function AboutPage() {
                   className="border-b border-gray-300 pb-px transition-colors hover:border-forest hover:text-forest-dark"
                 >
                   Where Parents Talk podcast
-                </a>{' '}
-                and featured in{' '}
+                </a>
+                , featured in{' '}
                 <a
                   href="https://www.kootenaybiz.com/stories/anywhere-learning"
                   target="_blank"
@@ -255,6 +255,15 @@ export default function AboutPage() {
                   className="border-b border-gray-300 pb-px transition-colors hover:border-forest hover:text-forest-dark"
                 >
                   KootenayBiz
+                </a>
+                , and published in{' '}
+                <a
+                  href="https://mydigitalpublication.com/article/More+than+just+a+day+in+the+mountains/5247266/874388/article.html"
+                  target="_blank"
+                  rel="noopener"
+                  className="border-b border-gray-300 pb-px transition-colors hover:border-forest hover:text-forest-dark"
+                >
+                  Calgary&apos;s Child Magazine
                 </a>
               </p>
             </div>
