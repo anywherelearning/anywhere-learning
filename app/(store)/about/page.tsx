@@ -264,6 +264,15 @@ export default function AboutPage() {
                   className="border-b border-gray-300 pb-px transition-colors hover:border-forest hover:text-forest-dark"
                 >
                   Calgary&apos;s Child Magazine
+                </a>{' '}
+                and{' '}
+                <a
+                  href="https://theoldschoolhouse.com/homeschool-help/educational-gifts-build-skills-not-clutter/"
+                  target="_blank"
+                  rel="noopener"
+                  className="border-b border-gray-300 pb-px transition-colors hover:border-forest hover:text-forest-dark"
+                >
+                  The Old Schoolhouse
                 </a>
               </p>
             </div>
