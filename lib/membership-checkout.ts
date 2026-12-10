@@ -97,14 +97,7 @@ export async function createMembershipCheckout(opts: {
   // The monthly plan sits outside the founder system entirely: one $15/month
   // rate for everyone, no lock-in framing. offerFounderRate stays false so
   // none of the founder copy leaks into a monthly checkout.
-  const offerFounderRate = plan === 'annual' ? await isFounderPhaseOpen() : false;
-  const priceId =
-    plan === 'monthly'
-      ? requirePriceId(STRIPE_PRICES.MEMBERSHIP_MONTHLY, 'Membership Monthly')
-      : requirePriceId(
-          offerFounderRate ? STRIPE_PRICES.MEMBERSHIP_FOUNDER : STRIPE_PRICES.MEMBERSHIP_STANDARD,
-          offerFounderRate ? 'Membership Founder' : 'Membership Standard',
-        );
+  const founderPhaseOpen = plan === 'annual' ? await isFounderPhaseOpen() : false;
 
   // Free trial: one per customer, ever. Anyone with a prior subscription
   // row (canceled trial, refunded membership, active membership) checks
@@ -117,7 +110,7 @@ export async function createMembershipCheckout(opts: {
   // Founder-only because the coupon is sized against $99 (and restricted to
   // the founder product at Stripe).
   const applyBlackFriday =
-    opts.offer === 'bf' && plan === 'annual' && offerFounderRate && isBlackFridayActive();
+    opts.offer === 'bf' && plan === 'annual' && founderPhaseOpen && isBlackFridayActive();
 
   // Skills Map owners: 20% off the first year of the yearly plan, for 72h
   // after buying the Map. The coupon is limited to the yearly products.
@@ -126,8 +119,11 @@ export async function createMembershipCheckout(opts: {
   // Co-op code: $79 for the first year, then the $99 founder rate for life. Looked up at
   // Stripe so an expired, used-up or unknown code just falls back to a normal
   // checkout (where the family can still type a code).
+  // Not tied to the public founder phase: co-op codes can outlive it (they
+  // carry their own expiry at Stripe, see COOP_OFFER.codesExpireAt), and a
+  // live code still gets the founder price it was promised.
   let coopPromo: { id: string; code: string } | null = null;
-  if (opts.coopCode && !applyBlackFriday && !applyMapOffer && plan === 'annual' && offerFounderRate) {
+  if (opts.coopCode && !applyBlackFriday && !applyMapOffer && plan === 'annual') {
     try {
       const found = await stripe.promotionCodes.list({ code: opts.coopCode, active: true, limit: 1 });
       const p = found.data[0];
@@ -136,6 +132,18 @@ export async function createMembershipCheckout(opts: {
       console.error('[membership-checkout] co-op code lookup failed:', err);
     }
   }
+
+  // The founder price goes to anyone joining while the founder phase is open,
+  // and to any family holding a live co-op code after it closes. The coupon is
+  // restricted to the founder product, so the code needs this price to apply.
+  const offerFounderRate = founderPhaseOpen || Boolean(coopPromo);
+  const priceId =
+    plan === 'monthly'
+      ? requirePriceId(STRIPE_PRICES.MEMBERSHIP_MONTHLY, 'Membership Monthly')
+      : requirePriceId(
+          offerFounderRate ? STRIPE_PRICES.MEMBERSHIP_FOUNDER : STRIPE_PRICES.MEMBERSHIP_STANDARD,
+          offerFounderRate ? 'Membership Founder' : 'Membership Standard',
+        );
 
   // Debug log (dev only): what the route decided about credit/trial/rate per
   // request. Gated so production checkout logs don't carry clerkIds.

@@ -1,9 +1,12 @@
 /**
  * Co-op offer (Nov 2026): each homeschool co-op gets its own promotion code.
  * Any family who joins the yearly plan with it pays $79 for the first year
- * ($20 off), then renews at the $99 founder rate, kept for life. Codes stop
- * working at the end of the founder phase (Tue Jan 12 2027, 11:59 PM ET) and
- * each one is capped at 30 families. All codes share one Stripe coupon, so Stripe's redemption
+ * ($20 off), then renews at the $99 founder rate, kept for life. New codes
+ * stop working on Sun Jan 31 2027, 11:59 PM ET (extended Dec 10 2026 for the
+ * January round of co-op letters; checkout gives a live code the founder
+ * price even after the public founder phase closes on Jan 12). The first two
+ * codes, COLLECTIVE and LOYALHEIGHTS, keep their Jan 12 expiry at Stripe.
+ * Each code is capped at 30 families. All codes share one Stripe coupon, so Stripe's redemption
  * count per code tells us how many families each co-op brought.
  *
  * The flyer link /coop/<code> sends families to /start-trial with `?code=`,
@@ -20,8 +23,8 @@ export const COOP_OFFER = {
   /** First-year price; renewals bill the $99 founder rate. */
   priceUsd: 79,
   maxFamiliesPerCode: 30,
-  /** Tue Jan 12 2027, 11:59:59 PM Eastern (EST, UTC-5). */
-  codesExpireAt: new Date('2027-01-13T04:59:59Z'),
+  /** Sun Jan 31 2027, 11:59:59 PM Eastern (EST, UTC-5). Used for NEW codes only. */
+  codesExpireAt: new Date('2027-02-01T04:59:59Z'),
 } as const;
 
 /** Cookie set by /start-trial?code= so the code survives sign-up. */
