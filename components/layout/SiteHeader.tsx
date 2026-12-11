@@ -192,6 +192,9 @@ export default function SiteHeader() {
   // mismatch is what put member links on the marketing homepage while the
   // member zone itself showed the paywall.
   const hasAccess = accessTier === 'member' || accessTier === 'trial';
+  // The paid program's sales page keeps one offer in view: no trial or course
+  // buttons in the top bar there (the menu still has them).
+  const onProgramPage = pathname?.startsWith('/a-reason-to-learn') ?? false;
 
   // The member zone (/account) has its own header (MemberNav) — hide SiteHeader
   // there so members see a single nav, not two stacked headers.
@@ -354,12 +357,15 @@ export default function SiteHeader() {
                     </Link>
                   ) : (
                     <>
+{!onProgramPage && (
                       <Link
                         href="/course?source=header"
                         className="hidden lg:inline-block text-gray-600 font-body font-medium text-[14.5px] py-1 hover:text-forest-dark transition-colors no-underline"
                       >
                         Free course
                       </Link>
+)}
+{!onProgramPage && (
                       <Link
                         href="/start-trial"
                         className="hidden sm:inline-flex items-center gap-1.5 bg-forest text-cream font-body font-semibold text-[14.5px] px-4 py-2 rounded-full no-underline shadow-[0_8px_18px_-10px_rgba(58,90,64,0.5)] hover:bg-forest-dark hover:-translate-y-px transition-all"
@@ -367,6 +373,7 @@ export default function SiteHeader() {
                         Start free trial
                         <span aria-hidden="true">&rarr;</span>
                       </Link>
+)}
                     </>
                   )}
                   <div ref={accountRef} className="relative">
@@ -429,12 +436,15 @@ export default function SiteHeader() {
                     aria-hidden="true"
                     className="hidden lg:inline-block w-px h-4 bg-[#C9C5B7]"
                   />
+{!onProgramPage && (
                   <Link
                     href="/course?source=header"
                     className="hidden lg:inline-flex items-center border border-forest/60 text-forest-dark font-body font-semibold text-[14.5px] px-4 py-[7px] rounded-full no-underline hover:bg-forest/10 hover:border-forest transition-colors"
                   >
                     Free 5-day course
                   </Link>
+)}
+{!onProgramPage && (
                   <Link
                     href="/start-trial"
                     className="hidden sm:inline-flex items-center gap-1.5 bg-forest text-cream font-body font-semibold text-[14.5px] px-4 py-2 rounded-full no-underline shadow-[0_8px_18px_-10px_rgba(58,90,64,0.5)] hover:bg-forest-dark hover:-translate-y-px hover:shadow-[0_12px_24px_-10px_rgba(58,90,64,0.6)] transition-all"
@@ -442,6 +452,7 @@ export default function SiteHeader() {
                     Start free trial
                     <span aria-hidden="true">&rarr;</span>
                   </Link>
+)}
                 </>
               )}
 

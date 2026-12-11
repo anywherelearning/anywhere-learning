@@ -27,6 +27,30 @@ const A_WEEK: { when: string; what: string }[] = [
   { when: "Friday", what: "Show-and-tell: one photo of what your kid made this week. Seeing other families' projects is half the fun." },
 ];
 
+const HERO_PHOTOS = [
+  {
+    src: "/images/reason-to-learn/hero-kitchen.jpg",
+    alt: "A girl in a store aisle reading her own shopping list, with a basket of food at her feet",
+    caption: "Shopping from her own list",
+    aspect: "aspect-[4/5]",
+    className: "w-[31%] max-w-[230px] -rotate-[5deg] translate-y-3 md:-mr-6",
+  },
+  {
+    src: "/images/reason-to-learn/hero-movie.jpg",
+    alt: "A dad, a girl and a boy acting out a scene on a sofa for their homemade movie",
+    caption: "Filming their movie",
+    aspect: "aspect-[11/9]",
+    className: "w-[40%] max-w-[330px] rotate-[1.5deg]",
+  },
+  {
+    src: "/images/reason-to-learn/hero-tour.jpg",
+    alt: "A girl talking to the camera by a lake, leading a tour",
+    caption: "Leading the tour",
+    aspect: "aspect-[4/5]",
+    className: "w-[31%] max-w-[230px] rotate-[4deg] translate-y-2 md:-ml-6",
+  },
+];
+
 const CHANGES: { title: string; body: string }[] = [
   {
     title: "Six things your kids made",
@@ -135,6 +159,23 @@ export default function SalesView({
               <span className="font-semibold text-ink">{seatsLine}</span> · Sign-ups close {RTL_CLOSES_LABEL}
             </p>
           </div>
+        </div>
+
+        {/* Three real moments from the six weeks, as polaroids (same language as the trail). */}
+        <div className="relative mx-auto flex max-w-[960px] items-end justify-center gap-1.5 px-3 md:gap-0 md:px-4 pb-16 md:pb-20">
+          {HERO_PHOTOS.map((ph, i) => (
+            <figure
+              key={ph.src}
+              className={`relative bg-white p-2 pb-3 shadow-[0_24px_48px_-24px_rgba(45,58,46,0.55)] md:p-3 md:pb-4 ${ph.className} ${i === 1 ? "z-10" : ""}`}
+            >
+              <div className={`relative overflow-hidden bg-[#eee] ${ph.aspect}`}>
+                <Image src={ph.src} alt={ph.alt} fill sizes="(min-width: 768px) 300px, 34vw" className="object-cover" priority={i === 1} />
+              </div>
+              <figcaption className="mt-2 text-center text-[10.5px] italic leading-tight text-gray-600 md:text-[13.5px]">
+                {ph.caption}
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 
@@ -250,6 +291,20 @@ export default function SalesView({
             </p>
           </div>
         </div>
+      </section>
+
+      {/* ── A member's words (Victoria, consent on file: first name + UK, use anywhere) ── */}
+      <section className="bg-cream">
+        <figure className="mx-auto max-w-[720px] px-6 py-14 text-center md:py-16">
+          <div aria-hidden="true" className="font-display text-[56px] italic leading-none text-gold">&ldquo;</div>
+          <blockquote className="mt-1 text-[clamp(1.25rem,2.6vw,1.6rem)] leading-[1.45] text-ink">
+            Everything we have done so far has kept them so engaged and they have had so much{" "}
+            <span className="italic text-forest">fun.</span>
+          </blockquote>
+          <figcaption className="mt-4 text-[14.5px] text-gray-600">
+            Victoria · UK · A member family using the guides
+          </figcaption>
+        </figure>
       </section>
 
       {/* ── Price ────────────────────────────────────────────────────── */}
