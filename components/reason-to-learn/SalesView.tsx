@@ -23,7 +23,7 @@ const ACTION = "/api/checkout/reason-to-learn";
 const A_WEEK: { when: string; what: string }[] = [
   { when: "Monday morning", what: "This week's guide lands in your inbox and in the group, with a 3-minute video from me on what to look for." },
   { when: "Any day that suits you", what: "Your family does the guide together. Post a photo, a question, or a win in the private group. I reply to every family myself." },
-  { when: `Tuesday, 7 PM ET`, what: "A 40-minute call on Zoom: how it's going, where the learning hides, and your questions. Recorded and posted the same evening." },
+  { when: `Tuesday, 8 PM ET`, what: "A 40-minute call on Zoom: how it's going, where the learning hides, and your questions. Recorded and posted the same evening." },
   { when: "Friday", what: "Show-and-tell: one photo of what your kid made this week. Seeing other families' projects is half the fun." },
 ];
 
@@ -61,7 +61,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Which time zone are the calls in?",
-    a: "Tuesdays at 7 PM Eastern, which is 4 PM Pacific. If that doesn't work where you live, watch the replay and post your questions in the group. I answer those too.",
+    a: "Tuesdays at 8 PM Eastern, which is 5 PM Pacific and Wednesday lunchtime in Australia. If that doesn't work where you live, watch the replay and post your questions in the group. I answer those too.",
   },
   {
     q: "Do we need to buy materials?",

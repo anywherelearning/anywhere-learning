@@ -8,7 +8,7 @@ import { REASON_TO_LEARN } from "@/lib/workshop";
 const FACTS: [string, string][] = [
   ["When", `${REASON_TO_LEARN.runsLabel}, 2027`],
   ["Each week", "One real-world guide your family does together, whenever suits you. Ages 6 to 14."],
-  ["Live", "A 40-minute call on Zoom every Tuesday at 7 PM ET, recorded for every time zone."],
+  ["Live", "A 40-minute call on Zoom every Tuesday at 8 PM ET, recorded for every time zone."],
   ["Support", "A private group where you share how it went and I reply to you personally."],
   ["Small", `${REASON_TO_LEARN.capFamilies} families at most, so I can actually answer everyone.`],
   ["Included", "A full year of the activity library for new families, to keep going after week 6."],

@@ -140,7 +140,7 @@ ProgramWelcome.PreviewProps = {
   tier: 'new',
   signInUrl: 'https://anywherelearning.co',
   runsLabel: 'Monday, February 1 to Sunday, March 14',
-  callsLabel: 'Tuesdays at 7:00 PM ET',
+  callsLabel: 'Tuesdays at 8:00 PM ET',
   refundLabel: 'Sunday, February 7',
   weeks: [
     { week: 1, dates: 'Feb 1 to 7', title: 'My Review Column' },

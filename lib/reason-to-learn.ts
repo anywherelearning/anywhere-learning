@@ -32,7 +32,7 @@ export const RTL_CLOSES_AT = new Date('2027-01-27T05:00:00Z');
 export const RTL_CLOSES_LABEL = 'Tuesday, January 26 at 11:59 PM ET';
 /** Full refund until the end of week 1. */
 export const RTL_REFUND_LABEL = 'Sunday, February 7';
-export const RTL_CALLS_LABEL = 'Tuesdays at 7:00 PM ET';
+export const RTL_CALLS_LABEL = 'Tuesdays at 8:00 PM ET';
 export const RTL_CALL_DATES = ['Feb 2', 'Feb 9', 'Feb 16', 'Feb 23', 'Mar 2', 'Mar 9'];
 
 export const RTL_PRICE = {
