@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
-import { currentUser } from '@clerk/nextjs/server';
+import Link from 'next/link';
+import { adminEmail } from '@/lib/admin-auth';
 import {
   GRANT_SOURCES,
   GRANT_SOURCE_LABELS,
@@ -17,28 +18,6 @@ export const metadata: Metadata = {
 };
 
 export const dynamic = 'force-dynamic';
-
-/** Comma-separated ADMIN_EMAILS, defaulting to the owner inbox. */
-function adminEmails(): string[] {
-  return (process.env.ADMIN_EMAILS || 'info@anywherelearning.co')
-    .split(',')
-    .map((e) => e.trim().toLowerCase())
-    .filter(Boolean);
-}
-
-/** The signed-in admin's email, or null. Every action re-checks this. */
-async function adminEmail(): Promise<string | null> {
-  try {
-    const u = await currentUser();
-    const allowed = adminEmails();
-    const match = u?.emailAddresses.find(
-      (e) => e.verification?.status === 'verified' && allowed.includes(e.emailAddress.toLowerCase()),
-    );
-    return match ? match.emailAddress : null;
-  } catch {
-    return null;
-  }
-}
 
 async function createGrant(formData: FormData) {
   'use server';
@@ -109,6 +88,11 @@ export default async function GrantsAdminPage({
         <p className="mt-1 text-[15px] text-gray-600">
           Membership with no card and no auto-renewal. Use it for gifts, Odyssey or charter orders, co-op
           families and comps. {activeCount} active right now.
+        </p>
+        <p className="mt-2 text-[14px]">
+          A school or program paying by invoice?{' '}
+          <Link href="/admin/invoices" className="font-semibold text-[#3d5c3b] underline">School invoices</Link>{' '}
+          creates the invoice and the family&apos;s access together.
         </p>
 
         {ok && <p className="mt-5 rounded-lg bg-[#E6EBDF] px-4 py-3 text-[15px] text-[#3d5c3b]">{ok}</p>}

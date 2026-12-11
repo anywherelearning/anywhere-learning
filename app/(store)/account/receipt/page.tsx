@@ -245,12 +245,21 @@ export default async function ReceiptPage({
               </section>
 
               <p className="m-0 mt-6 text-[12.5px] leading-[1.6] text-gray-500">
-                Paid in full by card. Questions about this receipt: info@anywherelearning.co
+                Paid in full by card.
+                {current.currency !== 'CAD' &&
+                  ` Charged in ${current.currency === 'USD' ? 'US dollars' : current.currency}: the amount in Canadian dollars, including any currency conversion by your bank, is on your card or bank statement.`}{' '}
+                Questions about this receipt: info@anywherelearning.co
               </p>
             </article>
 
             <p className="no-print mt-5 font-body text-[13.5px] leading-[1.6] text-gray-600">
               Use <strong>Print</strong> and choose “Save as PDF” to get a file you can upload or email.
+              {current.currency !== 'CAD' && (
+                <>
+                  {' '}Claiming in Canadian dollars? Send this receipt together with the line from your card or bank
+                  statement for the same date: that line shows exactly what you paid in CAD.
+                </>
+              )}{' '}
               Each program has its own rules, so check with your facilitator or coordinator about what they reimburse.
             </p>
           </>

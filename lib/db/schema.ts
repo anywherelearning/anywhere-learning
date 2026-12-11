@@ -343,3 +343,40 @@ export const accessGrants = pgTable('access_grants', {
   index('idx_access_grants_ends').on(table.endsAt),
   uniqueIndex('idx_access_grants_stripe_session').on(table.stripeSessionId),
 ]);
+
+/**
+ * School invoices (Dec 2026): a school board or program pays for a family's
+ * membership by invoice (SD8 Elev8 DESK, SD47 PIE, ...). Billed in CAD and
+ * paid by EFT to the bank account on the district's vendor file, so there is
+ * no Stripe object behind it. The family's access is an access grant
+ * (source 'school'), linked by grantId. Created from /admin/invoices.
+ */
+export const schoolInvoices = pgTable('school_invoices', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  /** Sequential, shown as INV-1001. Unique. */
+  number: integer('number').notNull(),
+  /** District or program name, e.g. "School District No. 8 (Kootenay Lake), Elev8 DESK". */
+  billTo: text('bill_to').notNull(),
+  /** Mailing address / attention line, free text, may hold line breaks. */
+  billToAddress: text('bill_to_address'),
+  billToEmail: text('bill_to_email'),
+  /** The school's purchase order or request reference, if they gave one. */
+  poNumber: text('po_number'),
+  studentName: text('student_name').notNull(),
+  /** Lowercased email of the parent who uses the membership. */
+  familyEmail: text('family_email').notNull(),
+  amountCents: integer('amount_cents').notNull(),
+  currency: text('currency').notNull().default('cad'),
+  serviceStart: timestamp('service_start').notNull(),
+  serviceEnd: timestamp('service_end').notNull(),
+  issuedAt: timestamp('issued_at').defaultNow().notNull(),
+  /** Days after issuedAt the payment is due. */
+  dueDays: integer('due_days').notNull().default(30),
+  paidAt: timestamp('paid_at'),
+  voidedAt: timestamp('voided_at'),
+  grantId: uuid('grant_id').references(() => accessGrants.id),
+  note: text('note'),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+}, (table) => [
+  uniqueIndex('idx_school_invoices_number').on(table.number),
+]);

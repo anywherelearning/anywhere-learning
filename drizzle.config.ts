@@ -39,5 +39,6 @@ export default defineConfig({
     'activity_events',
     'map_purchases',
     'access_grants',
+    'school_invoices',
   ],
 });
