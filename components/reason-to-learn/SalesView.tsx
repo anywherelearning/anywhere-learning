@@ -25,7 +25,7 @@ const ACTION = "/api/checkout/reason-to-learn";
 
 const A_WEEK: { when: string; what: string }[] = [
   { when: `Tuesday, 8 PM ET`, what: "A 40-minute call on Zoom: how last week went, your questions, and a walk-through of this week's project so you start it ready. Recorded and posted the same evening." },
-  { when: "Right after the call", what: "The guide lands in your inbox and in the group, with a 3-minute video from me on what to look for." },
+  { when: "Right after the call", what: "The guide lands in your inbox and in the group, with the call replay in case you missed it." },
   { when: "Any day that suits you", what: "Your family does the guide together. Post a photo, a question, or a win in the private group. I reply to every family myself." },
   { when: "By Monday", what: "Show-and-tell: one photo of what your kid made this week. Seeing other families' projects is half the fun." },
 ];
@@ -96,7 +96,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "I'm already a member. What's different?",
-    a: `You already have the library, so you pay $${RTL_PRICE.member} for the six weeks: the group, the calls, the weekly videos and my replies. Sign in with your membership email and the member price comes up on its own.`,
+    a: `You already have the library, so you pay $${RTL_PRICE.member} for the six weeks: the group, the calls and replays, and my replies. Sign in with your membership email and the member price comes up on its own.`,
   },
   {
     q: "What if it's not for us?",
@@ -389,7 +389,7 @@ export default function SalesView({
               </div>
               <p className="mt-4 text-[15.5px] leading-[1.6] text-gray-700">
                 You already have the library, so you get everything else: the six guided weeks, the calls, the
-                weekly videos and the group.
+                replays and the group.
               </p>
               <form action={ACTION} method="post" className="mt-6">
                 <input type="hidden" name="tier" value="member" />
