@@ -34,7 +34,7 @@ const CHANGES: { title: string; body: string }[] = [
   },
   {
     title: "Math and writing that had a reason",
-    body: "Prices, servings, persuasive writing, explaining, measuring. None of it on a worksheet, all of it needed to get the job done.",
+    body: "Clues, prices, servings, a script, a route, a pitch. None of it on a worksheet, all of it needed to get the job done.",
   },
   {
     title: "A way of doing this you keep",
@@ -236,7 +236,7 @@ export default function SalesView({
             <div className="text-[13px] font-semibold uppercase tracking-[0.12em] text-forest">Live calls</div>
             <p className="mt-2 text-[17px] font-semibold text-ink">{RTL_CALLS_LABEL}, 40 minutes</p>
             <p className="mt-1 text-[15px] leading-[1.6] text-gray-700">
-              That&apos;s 4 PM Pacific. Every call is recorded, so any time zone works.
+              That&apos;s 5 PM Pacific and Wednesday lunchtime in Australia. Every call is recorded, so any time zone works.
             </p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {RTL_CALL_DATES.map((d) => (
