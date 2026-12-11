@@ -195,6 +195,14 @@ export default function AccountSettings({
                   Manage billing &rarr;
                 </span>
               )}
+              {!member.isTrialing && member.billingPortalAvailable && (
+                <Link
+                  href="/account/receipt"
+                  className="font-body font-medium text-[13px] text-forest-dark no-underline hover:underline"
+                >
+                  Receipt for funding
+                </Link>
+              )}
               {/* Trial members cancel via the trial card above (it sets
                   cancel-at-trial-end with no charge). Showing a second
                   "Cancel subscription" portal link here would be confusing,

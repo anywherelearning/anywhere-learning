@@ -35,6 +35,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/course': '2026-09-23',
     '/guides/capable-kid': '2026-08-21',
     '/faq': '2026-08-07',
+    '/alberta': '2026-12-10',
+    '/facilitators': '2026-12-10',
     '/contact': '2026-08-07',
     '/privacy': '2026-08-04',
     '/terms': '2026-08-04',
@@ -125,6 +127,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: staticDate('/faq'),
       changeFrequency: 'monthly',
       priority: 0.5,
+    },
+    {
+      url: 'https://anywherelearning.co/alberta',
+      lastModified: staticDate('/alberta'),
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    },
+    {
+      url: 'https://anywherelearning.co/facilitators',
+      lastModified: staticDate('/facilitators'),
+      changeFrequency: 'monthly',
+      priority: 0.4,
     },
     {
       url: 'https://anywherelearning.co/contact',
