@@ -55,6 +55,7 @@ const nextConfig: NextConfig = {
     localPatterns: [
       { pathname: "/**" },
       { pathname: "/products/**", search: "?v=2" },
+      { pathname: "/products/**", search: "?v=3" },
     ],
     remotePatterns: [
       { protocol: "https", hostname: "img.clerk.com" },

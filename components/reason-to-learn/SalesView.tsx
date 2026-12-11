@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { coverSrc } from "@/lib/cover";
 import PageEyebrow from "@/components/shared/PageEyebrow";
 import LiveSignup from "@/components/live/LiveSignup";
 import {
@@ -239,7 +240,7 @@ export default function SalesView({
                             right ? "rotate-[2.5deg] md:ml-auto md:mr-0" : "rotate-[-2.5deg] md:ml-0 md:mr-auto"
                           }`}
                         >
-                          <Image src={`/products/${w.slug}.jpg`} alt={`${w.title} guide cover`} fill sizes="230px" className="object-cover" />
+                          <Image src={coverSrc(`/products/${w.slug}.jpg`)!} alt={`${w.title} guide cover`} fill sizes="230px" className="object-cover" />
                         </div>
                       ) : (
                         <div className="mx-auto flex aspect-[4/5] w-full max-w-[230px] flex-col items-center justify-center rounded-[6px] border-[3px] border-dashed border-[#C9BFA3] bg-white/60 p-6 text-center md:ml-0 md:mr-auto">

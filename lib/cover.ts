@@ -10,7 +10,7 @@
  * update the matching `search` value in next.config.ts `images.localPatterns`
  * (next/image rejects query strings that aren't allow-listed).
  */
-export const COVER_VERSION = '2';
+export const COVER_VERSION = '3';
 
 /** Append the cover cache-bust version to a local /products/*.jpg path. */
 export function coverSrc(path: string | null | undefined): string | undefined {
