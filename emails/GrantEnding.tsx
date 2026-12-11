@@ -1,6 +1,6 @@
 import { Body, Container, Head, Html, Img, Link, Preview, Text } from '@react-email/components';
 
-type Source = 'gift' | 'odyssey' | 'charter' | 'coop' | 'school' | 'comp';
+type Source = 'gift' | 'odyssey' | 'charter' | 'coop' | 'school' | 'comp' | 'program';
 
 interface Props {
   firstName?: string;

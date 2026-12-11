@@ -40,5 +40,6 @@ export default defineConfig({
     'map_purchases',
     'access_grants',
     'school_invoices',
+    'program_enrollments',
   ],
 });

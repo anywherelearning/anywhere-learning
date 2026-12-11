@@ -380,3 +380,33 @@ export const schoolInvoices = pgTable('school_invoices', {
 }, (table) => [
   uniqueIndex('idx_school_invoices_number').on(table.number),
 ]);
+
+/**
+ * One row per family in a paid group program (A Reason to Learn, see
+ * lib/reason-to-learn.ts). The seat count for the 15-family cap reads this.
+ * Written by the Stripe webhook (handleProgramPurchase). A refund sets
+ * refundedAt, which frees the seat.
+ */
+export const programEnrollments = pgTable('program_enrollments', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  /** Program group, e.g. '2027-02' (first A Reason to Learn group). */
+  cohort: text('cohort').notNull(),
+  /** Lowercased parent email (Stripe checkout email). */
+  email: text('email').notNull(),
+  firstName: text('first_name'),
+  /** 'new' (gets a 12-month grant) | 'member' (already has the library). */
+  tier: text('tier').notNull(),
+  /** 'full' (one payment; the 2-payment option was dropped) */
+  plan: text('plan').notNull(),
+  /** What the first checkout charged, in cents. */
+  amountCents: integer('amount_cents').notNull(),
+  /** Unique, so a replayed webhook can't take two seats. */
+  stripeSessionId: text('stripe_session_id').notNull(),
+  /** Two-pay only: the 2-invoice subscription. */
+  stripeSubscriptionId: text('stripe_subscription_id'),
+  grantId: uuid('grant_id').references(() => accessGrants.id),
+  refundedAt: timestamp('refunded_at'),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+}, (table) => [
+  uniqueIndex('idx_program_enrollments_session').on(table.stripeSessionId),
+]);

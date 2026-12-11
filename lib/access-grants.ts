@@ -22,7 +22,7 @@ import { applyAndRemoveTags } from '@/lib/convertkit';
 import { sendGrantEndingEmail, sendGrantWelcomeEmail } from '@/lib/resend';
 import { findOrCreateClerkUser, generateSignInUrl, getClerk, upsertUser } from '@/lib/member-provision';
 
-export const GRANT_SOURCES = ['gift', 'odyssey', 'charter', 'coop', 'school', 'comp'] as const;
+export const GRANT_SOURCES = ['gift', 'odyssey', 'charter', 'coop', 'school', 'comp', 'program'] as const;
 export type GrantSource = (typeof GRANT_SOURCES)[number];
 
 export const GRANT_SOURCE_LABELS: Record<GrantSource, string> = {
@@ -32,6 +32,7 @@ export const GRANT_SOURCE_LABELS: Record<GrantSource, string> = {
   coop: 'Co-op license',
   school: 'School / teacher',
   comp: 'Comp (free)',
+  program: 'A Reason to Learn',
 };
 
 /** Days before endsAt the "your year ends soon" email goes out. */

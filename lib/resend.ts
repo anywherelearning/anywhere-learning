@@ -32,6 +32,7 @@ import PaymentFailed from '@/emails/PaymentFailed';
 import GrantWelcome, { grantWelcomeSubject } from '@/emails/GrantWelcome';
 import GrantEnding from '@/emails/GrantEnding';
 import BasecampReminder from '@/emails/BasecampReminder';
+import ProgramWelcome from '@/emails/ProgramWelcome';
 import BasecampAnnouncement from '@/emails/BasecampAnnouncement';
 import GiftReceipt from '@/emails/GiftReceipt';
 import WorkshopConfirmation from '@/emails/WorkshopConfirmation';
@@ -418,7 +419,7 @@ export async function sendSkillsMapDeliveryEmail(props: {
   });
 }
 
-type GrantSource = 'gift' | 'odyssey' | 'charter' | 'coop' | 'school' | 'comp';
+type GrantSource = 'gift' | 'odyssey' | 'charter' | 'coop' | 'school' | 'comp' | 'program';
 
 /** Welcome for a prepaid access grant (lib/access-grants.ts). */
 export async function sendGrantWelcomeEmail(props: {
@@ -457,6 +458,18 @@ export async function sendGrantEndingEmail(props: {
     to,
     subject: 'Your Anywhere Learning membership ends in 2 weeks',
     react: GrantEnding(rest),
+  });
+}
+
+/** "You're in": A Reason to Learn purchase confirmation (lib/program-purchase.ts). */
+export async function sendProgramWelcomeEmail(props: { to: string } & Parameters<typeof ProgramWelcome>[0]) {
+  const { to, ...rest } = props;
+  return getResend().emails.send({
+    from: FROM,
+    replyTo: REPLY_TO,
+    to,
+    subject: "You're in: A Reason to Learn starts February 1",
+    react: ProgramWelcome(rest),
   });
 }
 

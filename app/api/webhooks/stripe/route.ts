@@ -55,6 +55,7 @@ import {
   sendOwnerAlertEmail,
 } from '@/lib/resend';
 import { grantAccess } from '@/lib/access-grants';
+import { handleProgramPurchase, handleProgramRefund, isProgramMetadata } from '@/lib/program-purchase';
 import { GIFT_MONTHS, deliveryMoment } from '@/lib/gift';
 import {
   OWNER_OFFER,
@@ -233,6 +234,28 @@ async function sendTrialCanceledOnce(
  * hosted invoice page so they can pay with a new card without signing in.
  */
 async function handlePaymentFailed(inv: Stripe.Invoice) {
+  // A Reason to Learn second payment: tell Amelie instead of sending the
+  // membership "payment failed" email. Stripe keeps retrying on its own.
+  // (Newer Stripe API versions moved it under parent.subscription_details.)
+  const invAny = inv as Stripe.Invoice & {
+    subscription?: string | Stripe.Subscription | null;
+    parent?: { subscription_details?: { subscription?: string | null } | null } | null;
+  };
+  const failedSubRef = invAny.subscription || invAny.parent?.subscription_details?.subscription || null;
+  if (failedSubRef) {
+    try {
+      const failedSub = await stripe.subscriptions.retrieve(typeof failedSubRef === 'string' ? failedSubRef : failedSubRef.id);
+      if (isProgramMetadata(failedSub.metadata)) {
+        await sendOwnerAlertEmail({
+          subject: 'A Reason to Learn: a second payment failed',
+          text: `The second payment for ${inv.customer_email || 'a family'} failed (invoice ${inv.id}). Stripe will retry. Their payment page: ${inv.hosted_invoice_url || 'see Stripe'}`,
+        }).catch(() => {});
+        return;
+      }
+    } catch (err) {
+      console.warn('[webhook] payment_failed program check:', err);
+    }
+  }
   const customerId = typeof inv.customer === 'string' ? inv.customer : inv.customer?.id;
   if (!customerId || !inv.id || !inv.hosted_invoice_url) {
     console.warn('[webhook] payment_failed without customer/invoice url:', inv.id);
@@ -490,6 +513,11 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
     await handleGiftPurchase(session);
     return;
   }
+  // A Reason to Learn (group program): its own seat + grant path.
+  if (isProgramMetadata(session.metadata)) {
+    await handleProgramPurchase(session);
+    return;
+  }
   if (session.payment_status !== 'paid' && session.mode !== 'subscription') {
     console.log('[webhook] session not paid, ignoring:', session.id);
     return;
@@ -709,7 +737,7 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
  */
 async function handleCheckoutExpired(session: Stripe.Checkout.Session) {
   // The membership "I held your spot" flow doesn't apply to the Skills Map.
-  if (session.metadata?.kind === 'skills-map' || session.metadata?.kind === 'gift') return;
+  if (session.metadata?.kind === 'skills-map' || session.metadata?.kind === 'gift' || isProgramMetadata(session.metadata)) return;
   const email = (
     session.customer_details?.email ||
     session.customer_email ||
@@ -866,6 +894,12 @@ async function handleChargeRefunded(charge: Stripe.Charge) {
         .subscription;
       if (subscriptionId) {
         const subId = typeof subscriptionId === 'string' ? subscriptionId : subscriptionId.id;
+        // A Reason to Learn 2-payment plan: not a membership.
+        const pre = await stripe.subscriptions.retrieve(subId);
+        if (isProgramMetadata(pre.metadata)) {
+          await handleProgramRefund({ subscriptionId: subId });
+          return;
+        }
         const sub = await stripe.subscriptions.cancel(subId, {
           invoice_now: false,
           prorate: false,
@@ -909,6 +943,10 @@ async function handleChargeRefunded(charge: Stripe.Charge) {
     try {
       const sessions = await stripe.checkout.sessions.list({ payment_intent: piId, limit: 1 });
       const s = sessions.data[0];
+      if (s && isProgramMetadata(s.metadata)) {
+        await handleProgramRefund({ sessionId: s.id });
+        return;
+      }
       if (s?.metadata?.kind === 'gift') {
         const revoked = await db
           .update(accessGrants)
@@ -989,6 +1027,9 @@ async function handleTrialWillEnd(sub: Stripe.Subscription) {
 
 /** Upsert a subscriptions row from a Stripe Subscription object. */
 async function upsertSubscriptionFromStripe(sub: Stripe.Subscription) {
+  // The A Reason to Learn 2-payment plan is a subscription too, but not a
+  // membership: never let it into the subscriptions table.
+  if (isProgramMetadata(sub.metadata)) return;
   const customerId = typeof sub.customer === 'string' ? sub.customer : sub.customer.id;
   const priceId = sub.items.data[0]?.price.id || '';
 
