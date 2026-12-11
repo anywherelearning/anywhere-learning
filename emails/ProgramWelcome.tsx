@@ -21,11 +21,7 @@ const LOGO_CREAM = `${SITE}/email-logo-cream.png`;
 /** Keep in step with COVER_VERSION in lib/cover.ts. */
 const COVER_V = '3';
 
-const PHOTOS = [
-  { src: `${SITE}/images/reason-to-learn/email-kitchen.jpg`, alt: 'A girl in a store aisle reading her own shopping list', caption: 'Shopping from her own list' },
-  { src: `${SITE}/images/reason-to-learn/email-movie.jpg`, alt: 'A family acting out a scene on a sofa for their homemade movie', caption: 'Filming their movie' },
-  { src: `${SITE}/images/reason-to-learn/email-tour.jpg`, alt: 'A girl talking to the camera by a lake, leading a tour', caption: 'Leading the tour' },
-];
+const POLAROIDS = `${SITE}/images/reason-to-learn/email-polaroids.jpg`;
 
 /**
  * "You're in": sent by the Stripe webhook (lib/program-purchase.ts) the moment
@@ -89,23 +85,15 @@ export default function ProgramWelcome({
                 </td>
               </tr>
 
-              {/* ── Three photos ── */}
+              {/* ── Three photos (one composed image: tilted polaroids with tape, renders the same in every inbox) ── */}
               <tr>
-                <td style={{ padding: '24px 26px 24px', backgroundColor: '#F2EFE4' }}>
-                  <table role="presentation" cellPadding={0} cellSpacing={0} style={{ width: '100%', borderCollapse: 'collapse' }}>
-                    <tbody>
-                      <tr>
-                        {PHOTOS.map((ph) => (
-                          <td key={ph.src} style={{ width: '33.33%', padding: '0 5px', verticalAlign: 'top' }}>
-                            <div style={polaroid}>
-                              <Img src={ph.src} alt={ph.alt} width="160" style={{ display: 'block', width: '100%', height: 'auto' }} />
-                              <div style={polaroidCap}>{ph.caption}</div>
-                            </div>
-                          </td>
-                        ))}
-                      </tr>
-                    </tbody>
-                  </table>
+                <td style={{ padding: 0, backgroundColor: '#F2EFE4' }}>
+                  <Img
+                    src={POLAROIDS}
+                    alt="Three photos as polaroids: a girl cooking in the kitchen, a girl at her popcorn stand, a boy leading a tour"
+                    width="598"
+                    style={{ display: 'block', width: '100%', maxWidth: '598px', height: 'auto' }}
+                  />
                 </td>
               </tr>
 
@@ -160,32 +148,37 @@ export default function ProgramWelcome({
                 </td>
               </tr>
 
-              {/* ── The six weeks ── */}
+              {/* ── The six weeks: 3 x 2 grid of covers ── */}
               <tr>
-                <td style={{ padding: '30px 36px 0' }}>
-                  <div style={h2}>
+                <td style={{ padding: '30px 30px 0' }}>
+                  <div style={{ ...h2, padding: '0 6px' }}>
                     The six <span style={{ fontStyle: 'italic', color: C_FOREST }}>weeks</span>
                   </div>
-                  <table role="presentation" cellPadding={0} cellSpacing={0} style={{ width: '100%', borderCollapse: 'collapse', marginTop: '14px' }}>
+                  <table role="presentation" cellPadding={0} cellSpacing={0} style={{ width: '100%', borderCollapse: 'collapse', marginTop: '14px', tableLayout: 'fixed' as const }}>
                     <tbody>
-                      {weeks.map((w) => (
-                        <tr key={w.week}>
-                          <td style={{ width: '64px', padding: '0 16px 12px 0', verticalAlign: 'middle' }}>
-                            {w.slug ? (
-                              <Img
-                                src={`${SITE}/products/${w.slug}.jpg?v=${COVER_V}`}
-                                alt={`${w.title} guide cover`}
-                                width="64"
-                                style={{ display: 'block', width: '64px', height: 'auto', borderRadius: '6px', border: `1px solid ${C_RULE}` }}
-                              />
-                            ) : (
-                              <div style={choiceTile}>?</div>
-                            )}
-                          </td>
-                          <td style={{ padding: '0 0 12px', verticalAlign: 'middle' }}>
-                            <div style={weekLabel}>Week {w.week} · {w.dates}</div>
-                            <div style={weekTitle}>{w.title}</div>
-                          </td>
+                      {[weeks.slice(0, 3), weeks.slice(3, 6)].map((row, r) => (
+                        <tr key={r}>
+                          {row.map((w) => (
+                            <td key={w.week} style={{ width: '33.33%', padding: '0 6px 18px', verticalAlign: 'top' }}>
+                              {w.slug ? (
+                                <Img
+                                  src={`${SITE}/products/${w.slug}.jpg?v=${COVER_V}`}
+                                  alt={`${w.title} guide cover`}
+                                  width="164"
+                                  style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '8px', border: `1px solid ${C_RULE}` }}
+                                />
+                              ) : (
+                                <div style={choiceTile}>
+                                  <div style={{ fontSize: '40px', lineHeight: 1, fontStyle: 'italic' as const }}>?</div>
+                                  <div style={{ fontSize: '13px', fontStyle: 'normal' as const, color: C_INK, fontWeight: 600, marginTop: '10px' }}>Their pick</div>
+                                  <div style={{ fontSize: '12px', fontStyle: 'normal' as const, color: C_MUTED, marginTop: '2px' }}>from 120+ guides</div>
+                                </div>
+                              )}
+                              <div style={{ ...weekLabel, marginTop: '8px' }}>Week {w.week}</div>
+                              <div style={weekTitle}>{w.title}</div>
+                              <div style={{ fontSize: '13px', color: C_MUTED, fontFamily: FONT, marginTop: '2px' }}>{w.dates}</div>
+                            </td>
+                          ))}
                         </tr>
                       ))}
                     </tbody>
@@ -216,12 +209,29 @@ export default function ProgramWelcome({
                 </td>
               </tr>
 
-              {/* ── Refund + sign-off ── */}
+              {/* ── Good to know ── */}
               <tr>
-                <td style={{ padding: '24px 36px 0' }}>
-                  <Text style={{ ...p, fontSize: '14px', color: C_MUTED }}>
-                    Changed your mind? You get a full refund until {refundLabel}, the end of week 1.
-                  </Text>
+                <td style={{ padding: '26px 36px 0' }}>
+                  <div style={h2}>
+                    Good to <span style={{ fontStyle: 'italic', color: C_FOREST }}>know</span>
+                  </div>
+                  <table role="presentation" cellPadding={0} cellSpacing={0} style={{ width: '100%', borderCollapse: 'collapse', marginTop: '10px' }}>
+                    <tbody>
+                      {[
+                        ['Time', 'Plan on two to four hours a week, whenever suits your family. The calls are optional and recorded.'],
+                        ['What you need', 'Nothing special: paper and pens, your kitchen, and a phone or tablet for filming. Each guide tells you what to gather.'],
+                        ['The group', 'It\u2019s a private Facebook group. No Facebook? Write to info@anywherelearning.co and we\u2019ll sort it out.'],
+                        ['Refunds', `Full refund until ${refundLabel}, the end of week 1. Just write to info@anywherelearning.co.`],
+                      ].map(([k, v]) => (
+                        <tr key={k}>
+                          <td style={{ padding: '10px 0', borderTop: `1px dashed ${C_RULE}`, verticalAlign: 'top' }}>
+                            <div style={whenLabel}>{k}</div>
+                            <div style={{ ...p, fontSize: '15px' }}>{v}</div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </td>
               </tr>
 
@@ -283,16 +293,13 @@ const band = { backgroundColor: C_FOREST_DARK, padding: '26px 36px 28px', border
 const eyebrow = { fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase' as const, color: '#E8C99A', fontWeight: 700, margin: '20px 0 0', fontFamily: FONT };
 const h1 = { fontFamily: FONT, fontSize: '38px', fontWeight: 400, lineHeight: 1.1, color: C_CARD, margin: '8px 0 8px', letterSpacing: '-0.01em' };
 const subline = { fontSize: '15px', lineHeight: 1.5, color: '#DFE8DC', fontFamily: FONT };
-const polaroid = { backgroundColor: '#ffffff', padding: '6px 6px 8px', border: '1px solid #E3DFD2', boxShadow: '0 10px 20px -12px rgba(45,58,46,0.45)' };
-const polaroidCap = { fontFamily: FONT, fontStyle: 'italic' as const, fontSize: '11px', lineHeight: 1.3, color: '#6B6B6B', textAlign: 'center' as const, marginTop: '6px' };
 const p = { fontSize: '16px', lineHeight: 1.65, color: C_BODY, margin: 0, fontFamily: FONT };
 const h2 = { fontFamily: FONT, fontSize: '24px', fontWeight: 400, lineHeight: 1.2, color: C_INK };
 const whenLabel = { fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase' as const, color: C_GOLD, fontWeight: 700, fontFamily: FONT, margin: '0 0 2px' };
 const dot = { width: '8px', height: '8px', borderRadius: '10px', border: `2px solid ${C_FOREST}`, backgroundColor: C_CARD, fontSize: 0, lineHeight: 0 };
 const dotOn = { ...dot, backgroundColor: C_FOREST };
 const weekLabel = { fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase' as const, color: C_MUTED, fontWeight: 700, fontFamily: FONT };
-const weekTitle = { fontSize: '17px', lineHeight: 1.35, color: C_INK, fontWeight: 600, fontFamily: FONT, marginTop: '2px' };
-const choiceTile = { width: '62px', height: '80px', lineHeight: '80px', textAlign: 'center' as const, border: `1.5px dashed ${C_GOLD}`, borderRadius: '6px', color: C_GOLD, fontSize: '28px', fontStyle: 'italic' as const, fontFamily: FONT, backgroundColor: '#FFFDF8' };
+const weekTitle = { fontSize: '15px', lineHeight: 1.3, color: C_INK, fontWeight: 600, fontFamily: FONT, marginTop: '2px' };
 const callsCard = { backgroundColor: '#ffffff', border: `1px solid ${C_RULE}`, borderRadius: '14px', padding: '18px 20px' };
 const chip = { display: 'inline-block', backgroundColor: '#EEF2EA', color: C_FOREST_DARK, fontSize: '13px', fontWeight: 600, fontFamily: FONT, borderRadius: '999px', padding: '3px 12px', margin: '0 6px 6px 0', lineHeight: '22px' };
 const btnCell = { backgroundColor: C_FOREST, borderRadius: '999px', textAlign: 'center' as const };
@@ -300,3 +307,4 @@ const btn = { display: 'inline-block', padding: '15px 34px', fontSize: '16px', f
 const micro = { fontSize: '13px', color: C_MUTED, marginTop: '12px', lineHeight: 1.5, fontFamily: FONT };
 const rule = { height: '1px', lineHeight: '1px', fontSize: 0, backgroundColor: '#E3E0D6', marginBottom: '18px' };
 const motto = { fontFamily: FONT, fontStyle: 'italic' as const, fontSize: '14px', color: C_MUTED };
+const choiceTile = { border: `1.5px dashed ${C_GOLD}`, borderRadius: '8px', color: C_GOLD, fontFamily: FONT, backgroundColor: '#FFFDF8', textAlign: 'center' as const, padding: '72px 6px 74px' };
