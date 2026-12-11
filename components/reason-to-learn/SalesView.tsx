@@ -6,6 +6,7 @@ import {
   RTL_CALLS_LABEL,
   RTL_CALL_DATES,
   RTL_CLOSES_LABEL,
+  RTL_PUBLIC_OPENS_LABEL,
   RTL_PRICE,
   RTL_REFUND_LABEL,
   RTL_WEEKS,
@@ -86,13 +87,17 @@ export default function SalesView({
   isMember,
   error,
   preview,
+  membersOnly,
   email,
 }: {
   email: string;
   seatsLeft: number;
   isMember: boolean;
   error?: string;
-  preview: boolean;
+  /** Dev-only preview key, passed back to checkout. */
+  preview: string | null;
+  /** Jan 13 and 14: only paid members can join. */
+  membersOnly: boolean;
 }) {
   const full = seatsLeft <= 0;
   const cap = REASON_TO_LEARN.capFamilies;
@@ -132,7 +137,8 @@ export default function SalesView({
               {full ? "Join the waitlist" : "Get your spot"} <span aria-hidden="true">&rarr;</span>
             </a>
             <p className="text-[14.5px] text-gray-600">
-              <span className="font-semibold text-ink">{seatsLine}</span> · Sign-ups close {RTL_CLOSES_LABEL}
+              <span className="font-semibold text-ink">{seatsLine}</span> ·{" "}
+              {membersOnly ? `Members first, open to everyone ${RTL_PUBLIC_OPENS_LABEL}` : `Sign-ups close ${RTL_CLOSES_LABEL}`}
             </p>
           </div>
         </div>
@@ -260,7 +266,10 @@ export default function SalesView({
             Get your <span className="italic text-forest">spot</span>
           </h2>
           <p className="mx-auto mt-4 max-w-[54ch] text-center text-[16.5px] leading-[1.65] text-gray-700">
-            {cap} families at most, so I can answer every one of you. Sign-ups close {RTL_CLOSES_LABEL}.
+            {cap} families at most, so I can answer every one of you.{" "}
+            {membersOnly
+              ? `Members get a two-day head start. Sign-ups open to everyone ${RTL_PUBLIC_OPENS_LABEL} and close ${RTL_CLOSES_LABEL}.`
+              : `Sign-ups close ${RTL_CLOSES_LABEL}.`}
           </p>
 
           {error ? (
@@ -304,21 +313,26 @@ export default function SalesView({
                 </ul>
                 <form action={ACTION} method="post" className="mt-6 space-y-3">
                   <input type="hidden" name="tier" value="new" />
-                  {preview ? <input type="hidden" name="preview" value="open" /> : null}
+                  {preview ? <input type="hidden" name="preview" value={preview} /> : null}
                   <button
                     type="submit"
-                    disabled={full}
+                    disabled={full || membersOnly}
                     className="w-full rounded-full bg-forest px-6 py-4 text-[16.5px] font-semibold text-white transition hover:bg-forest-dark disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    Get your spot, ${RTL_PRICE.newFull}
+                    {membersOnly ? `Opens ${RTL_PUBLIC_OPENS_LABEL}` : `Get your spot, $${RTL_PRICE.newFull}`}
                   </button>
+                  {membersOnly ? (
+                    <p className="text-center text-[14px] leading-[1.55] text-gray-600">
+                      Members get first pick for two days. Come back {RTL_PUBLIC_OPENS_LABEL} to get your spot.
+                    </p>
+                  ) : null}
                 </form>
               </div>
             ) : null}
 
             <div className={`rounded-3xl border border-[#E7E1CF] bg-white/80 p-7 ${isMember ? "mx-auto w-full max-w-[460px] border-2 border-forest bg-white" : ""}`}>
               <div className="text-[13px] font-semibold uppercase tracking-[0.12em] text-forest">
-                {isMember ? "Your member price" : "Already a member?"}
+                {isMember ? (membersOnly ? "Your member head start" : "Your member price") : "Already a member?"}
               </div>
               <div className="mt-3 flex items-baseline gap-2">
                 <span className="text-[46px] font-bold leading-none text-ink">${RTL_PRICE.member}</span>
@@ -326,10 +340,11 @@ export default function SalesView({
               <p className="mt-4 text-[15.5px] leading-[1.6] text-gray-700">
                 You already have the library, so you get everything else: the six guided weeks, the calls, the
                 weekly videos and the group.
+                {membersOnly ? ` Members can join before anyone else, until ${RTL_PUBLIC_OPENS_LABEL}.` : ""}
               </p>
               <form action={ACTION} method="post" className="mt-6">
                 <input type="hidden" name="tier" value="member" />
-                {preview ? <input type="hidden" name="preview" value="open" /> : null}
+                {preview ? <input type="hidden" name="preview" value={preview} /> : null}
                 <button
                   type="submit"
                   disabled={full}

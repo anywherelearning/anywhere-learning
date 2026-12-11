@@ -27,6 +27,13 @@ export const RTL_COHORT = '2027-02';
 
 /** Wed Jan 13 2027, 12:00 AM Eastern. */
 export const RTL_OPENS_AT = new Date('2027-01-13T05:00:00Z');
+/**
+ * Members get a 48-hour head start: Jan 13 and 14 only paid members can join.
+ * Fri Jan 15 2027, 12:00 AM Eastern, it opens to everyone.
+ */
+export const RTL_PUBLIC_OPENS_AT = new Date('2027-01-15T05:00:00Z');
+export const RTL_PUBLIC_OPENS_LABEL = 'Friday, January 15';
+
 /** Tue Jan 26 2027, 11:59 PM Eastern (the first minute of Jan 27). */
 export const RTL_CLOSES_AT = new Date('2027-01-27T05:00:00Z');
 export const RTL_CLOSES_LABEL = 'Tuesday, January 26 at 11:59 PM ET';
@@ -39,7 +46,8 @@ export const RTL_PRICE = {
   /** New families, first group: pay in full. */
   newFull: 247,
   /** Current members (they already have the library). */
-  member: 147,
+  /** $247 minus the $129 membership they already have (set Dec 11 2026). */
+  member: 117,
 } as const;
 
 /** Months of membership a new family gets with the program. */
@@ -50,6 +58,11 @@ export type RtlTier = 'new' | 'member';
 export type RtlPlan = 'full';
 
 export type RtlPhase = 'interest' | 'open' | 'closed';
+
+/** True during the members-only head start (Jan 13 and 14). */
+export function rtlMembersOnly(now: Date = new Date()): boolean {
+  return now >= RTL_OPENS_AT && now < RTL_PUBLIC_OPENS_AT;
+}
 
 export function rtlPhase(now: Date = new Date()): RtlPhase {
   if (now < RTL_OPENS_AT) return 'interest';
