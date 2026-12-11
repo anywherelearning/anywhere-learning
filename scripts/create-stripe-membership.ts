@@ -3,7 +3,7 @@
  * post-pivot model.
  *
  *   1. Anywhere Learning Membership — Founder rate ($99/year, recurring)
- *   2. Anywhere Learning Membership — Standard rate ($149/year, recurring)
+ *   2. Anywhere Learning Membership — Standard rate ($129/year, recurring)
  *
  * Re-runnable: it looks up existing products by name first and reuses them.
  *
@@ -64,8 +64,8 @@ const SPECS: ProductSpec[] = [
         metadata: { tier: 'founder', kind: 'membership' },
       },
       {
-        nickname: 'Standard rate (member 101+)',
-        unit_amount: 14900,
+        nickname: 'Standard yearly ($129)',
+        unit_amount: 12900,
         currency: 'usd',
         recurring: { interval: 'year' },
         metadata: { tier: 'standard', kind: 'membership' },
