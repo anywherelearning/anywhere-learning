@@ -124,7 +124,7 @@ export async function POST(req: NextRequest) {
     metadata,
     custom_text: {
       submit: {
-        message: 'Full refund until the end of week 1 (Sunday, February 7).',
+        message: 'Full refund until the end of week 1 (Tuesday, February 9).',
       },
     },
   };

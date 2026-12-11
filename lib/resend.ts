@@ -468,7 +468,7 @@ export async function sendProgramWelcomeEmail(props: { to: string } & Parameters
     from: FROM,
     replyTo: REPLY_TO,
     to,
-    subject: "You're in: A Reason to Learn starts February 1",
+    subject: "You're in: A Reason to Learn starts February 2",
     react: ProgramWelcome(rest),
   });
 }

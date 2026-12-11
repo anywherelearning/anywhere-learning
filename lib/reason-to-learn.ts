@@ -31,9 +31,13 @@ export const RTL_OPENS_AT = new Date('2027-01-13T05:00:00Z');
 export const RTL_CLOSES_AT = new Date('2027-01-27T05:00:00Z');
 export const RTL_CLOSES_LABEL = 'Tuesday, January 26 at 11:59 PM ET';
 /** Full refund until the end of week 1. */
-export const RTL_REFUND_LABEL = 'Sunday, February 7';
+export const RTL_REFUND_LABEL = 'Tuesday, February 9';
 export const RTL_CALLS_LABEL = 'Tuesdays at 8:00 PM ET';
 export const RTL_CALL_DATES = ['Feb 2', 'Feb 9', 'Feb 16', 'Feb 23', 'Mar 2', 'Mar 9'];
+/** Each Tuesday call explains the coming week; its guide email goes out right after the call (Wed to Tue weeks, Dec 11 2026).
+ *  Optional show-and-tell after week 6 (added Dec 11 2026). */
+export const RTL_WRAPUP_DATE = 'Mar 16';
+export const RTL_WRAPUP_LABEL = 'Tuesday, March 16 at 8:00 PM ET';
 
 export const RTL_PRICE = {
   /** New families, first group: pay in full. */
@@ -70,7 +74,7 @@ export interface RtlWeek {
 export const RTL_WEEKS: RtlWeek[] = [
   {
     week: 1,
-    dates: 'Feb 1 to 7',
+    dates: 'Feb 3 to 9',
     title: 'Scavenger Hunt Designer',
     slug: 'scavenger-hunt-designer',
     builds: 'Writing clear clues, mapping a route, running an event',
@@ -78,7 +82,7 @@ export const RTL_WEEKS: RtlWeek[] = [
   },
   {
     week: 2,
-    dates: 'Feb 8 to 14',
+    dates: 'Feb 10 to 16',
     title: 'Kitchen Math & Meal Planning',
     slug: 'kitchen-math-challenge',
     builds: 'Servings, package prices, planning a real meal',
@@ -86,7 +90,7 @@ export const RTL_WEEKS: RtlWeek[] = [
   },
   {
     week: 3,
-    dates: 'Feb 15 to 21',
+    dates: 'Feb 17 to 23',
     title: 'Mini Movie',
     slug: 'mini-movie',
     builds: 'Writing a script, planning scenes, performing for an audience',
@@ -94,7 +98,7 @@ export const RTL_WEEKS: RtlWeek[] = [
   },
   {
     week: 4,
-    dates: 'Feb 22 to 28',
+    dates: 'Feb 24 to Mar 2',
     title: 'Community Tour Guide',
     slug: 'community-tour-guide',
     builds: 'Researching local stories, drawing a route, speaking to a group',
@@ -102,7 +106,7 @@ export const RTL_WEEKS: RtlWeek[] = [
   },
   {
     week: 5,
-    dates: 'Mar 1 to 7',
+    dates: 'Mar 3 to 9',
     title: 'Shark Tank Style Pitch',
     slug: 'shark-tank-pitch',
     builds: 'Costs and profit, a one-minute pitch, a real written deal',
@@ -110,7 +114,7 @@ export const RTL_WEEKS: RtlWeek[] = [
   },
   {
     week: 6,
-    dates: 'Mar 8 to 14',
+    dates: 'Mar 10 to 16',
     title: "Your kid's choice",
     slug: null,
     builds: 'Choosing and leading their own project',

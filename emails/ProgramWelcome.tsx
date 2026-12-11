@@ -11,6 +11,8 @@ interface Props {
   refundLabel: string;
   /** Short call dates, e.g. "Feb 2". */
   callDates: string[];
+  /** Optional show-and-tell after week 6, e.g. "Tuesday, March 16 at 8:00 PM ET". */
+  wrapUpLabel: string;
   weeks: { week: number; dates: string; title: string; slug: string | null }[];
 }
 
@@ -38,6 +40,7 @@ export default function ProgramWelcome({
   callsLabel,
   refundLabel,
   callDates,
+  wrapUpLabel,
   weeks,
 }: Props) {
   const name = firstName?.trim() || 'there';
@@ -56,8 +59,8 @@ export default function ProgramWelcome({
       what: 'I send you the link to our private group and the Zoom link for the live calls.',
     },
     {
-      when: startDay,
-      what: 'Week 1 starts. The week’s project lands in your inbox that morning.',
+      when: `${startDay}, 8 PM ET`,
+      what: 'Our first call. I walk you through how the six weeks work and week 1. The guide lands in your inbox right after the call.',
     },
   ];
 
@@ -196,11 +199,18 @@ export default function ProgramWelcome({
                   <div style={callsCard}>
                     <div style={{ ...whenLabel, color: C_FOREST }}>Live calls</div>
                     <div style={{ ...p, color: C_INK, fontWeight: 600, margin: '4px 0 2px' }}>{callsLabel}, 40 minutes on Zoom</div>
-                    <div style={{ ...p, fontSize: '14.5px' }}>Every call is recorded, so any time zone works.</div>
+                    <div style={{ ...p, fontSize: '14.5px' }}>
+                      Each call walks you through the coming week&apos;s project, and the guide lands in your inbox
+                      right after it. Every call is recorded, so any time zone works.
+                    </div>
                     <div style={{ marginTop: '12px', lineHeight: '30px' }}>
                       {callDates.map((d) => (
                         <span key={d} style={chip}>{d}</span>
                       ))}
+                    </div>
+                    <div style={{ ...p, fontSize: '14.5px', marginTop: '8px' }}>
+                      <strong style={{ color: C_INK }}>Optional wrap-up:</strong> {wrapUpLabel}, a show-and-tell where each
+                      family shares one moment from the six weeks.
                     </div>
                   </div>
                 </td>
@@ -240,17 +250,18 @@ ProgramWelcome.PreviewProps = {
   firstName: 'Sarah',
   tier: 'new',
   signInUrl: 'https://anywherelearning.co',
-  runsLabel: 'Monday, February 1 to Sunday, March 14',
+  runsLabel: 'Tuesday, February 2 to Tuesday, March 16',
   callsLabel: 'Tuesdays at 8:00 PM ET',
-  refundLabel: 'Sunday, February 7',
+  refundLabel: 'Tuesday, February 9',
   callDates: ['Feb 2', 'Feb 9', 'Feb 16', 'Feb 23', 'Mar 2', 'Mar 9'],
+  wrapUpLabel: 'Tuesday, March 16 at 8:00 PM ET',
   weeks: [
-    { week: 1, dates: 'Feb 1 to 7', title: 'Scavenger Hunt Designer', slug: 'scavenger-hunt-designer' },
-    { week: 2, dates: 'Feb 8 to 14', title: 'Kitchen Math & Meal Planning', slug: 'kitchen-math-challenge' },
-    { week: 3, dates: 'Feb 15 to 21', title: 'Mini Movie', slug: 'mini-movie' },
-    { week: 4, dates: 'Feb 22 to 28', title: 'Community Tour Guide', slug: 'community-tour-guide' },
-    { week: 5, dates: 'Mar 1 to 7', title: 'Shark Tank Style Pitch', slug: 'shark-tank-pitch' },
-    { week: 6, dates: 'Mar 8 to 14', title: 'Your kid’s choice', slug: null },
+    { week: 1, dates: 'Feb 3 to 9', title: 'Scavenger Hunt Designer', slug: 'scavenger-hunt-designer' },
+    { week: 2, dates: 'Feb 10 to 16', title: 'Kitchen Math & Meal Planning', slug: 'kitchen-math-challenge' },
+    { week: 3, dates: 'Feb 17 to 23', title: 'Mini Movie', slug: 'mini-movie' },
+    { week: 4, dates: 'Feb 24 to Mar 2', title: 'Community Tour Guide', slug: 'community-tour-guide' },
+    { week: 5, dates: 'Mar 3 to 9', title: 'Shark Tank Style Pitch', slug: 'shark-tank-pitch' },
+    { week: 6, dates: 'Mar 10 to 16', title: 'Your kid’s choice', slug: null },
   ],
 } satisfies Props;
 

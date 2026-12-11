@@ -21,7 +21,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: { absolute: `${REASON_TO_LEARN.name}: ${REASON_TO_LEARN.subtitle} | Anywhere Learning` },
   description:
-    "Six weeks of real-world learning at home with Amelie and a small group of families. One guide a week, a weekly live call, personal replies. Starts February 1.",
+    "Six weeks of real-world learning at home with Amelie and a small group of families. One guide a week, a weekly live call, personal replies. Starts February 2.",
   robots: { index: false, follow: true },
   alternates: { canonical: "/a-reason-to-learn" },
 };

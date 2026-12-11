@@ -6,6 +6,8 @@ import {
   REASON_TO_LEARN,
   RTL_CALLS_LABEL,
   RTL_CALL_DATES,
+  RTL_WRAPUP_DATE,
+  RTL_WRAPUP_LABEL,
   RTL_CLOSES_LABEL,
   RTL_PRICE,
   RTL_REFUND_LABEL,
@@ -22,10 +24,10 @@ import { POST_FOUNDER_PRICE_USD } from "@/lib/membership";
 const ACTION = "/api/checkout/reason-to-learn";
 
 const A_WEEK: { when: string; what: string }[] = [
-  { when: "Monday morning", what: "This week's guide lands in your inbox and in the group, with a 3-minute video from me on what to look for." },
+  { when: `Tuesday, 8 PM ET`, what: "A 40-minute call on Zoom: how last week went, your questions, and a walk-through of this week's project so you start it ready. Recorded and posted the same evening." },
+  { when: "Right after the call", what: "The guide lands in your inbox and in the group, with a 3-minute video from me on what to look for." },
   { when: "Any day that suits you", what: "Your family does the guide together. Post a photo, a question, or a win in the private group. I reply to every family myself." },
-  { when: `Tuesday, 8 PM ET`, what: "A 40-minute call on Zoom: how it's going, where the learning hides, and your questions. Recorded and posted the same evening." },
-  { when: "Friday", what: "Show-and-tell: one photo of what your kid made this week. Seeing other families' projects is half the fun." },
+  { when: "By Monday", what: "Show-and-tell: one photo of what your kid made this week. Seeing other families' projects is half the fun." },
 ];
 
 const HERO_PHOTOS = [
@@ -139,7 +141,7 @@ export default function SalesView({
         />
         <div className="relative mx-auto max-w-[880px] px-6 pb-14 pt-12 text-center md:pt-16">
           <PageEyebrow center className="al-fade">
-            Small group · February 1 to March 14 · Ages 6 to 14
+            Small group · February 2 to March 16 · Ages 6 to 14
           </PageEyebrow>
           <h1 className="al-rise mt-4 font-display text-[clamp(2.6rem,6.5vw,4.5rem)] leading-[1.02] tracking-tight text-balance">
             A Reason to <span className="italic text-forest">Learn</span>
@@ -286,9 +288,15 @@ export default function SalesView({
                   {d}
                 </li>
               ))}
+              <li className="rounded-full border border-dashed border-gold px-3 py-1 text-[13.5px] font-medium text-gray-700">
+                {RTL_WRAPUP_DATE} · wrap-up
+              </li>
             </ul>
             <p className="mt-5 text-[14.5px] leading-[1.6] text-gray-600">
-              Week 6 ends with a show-and-tell: each family shares one moment from the six weeks.
+              The first call walks you through how the six weeks work and the week 1 project, and each guide lands in your
+              inbox right after its call. After week 6, join an
+              optional wrap-up on {RTL_WRAPUP_LABEL}: a show-and-tell where each family shares one moment from
+              the six weeks.
             </p>
           </div>
         </div>

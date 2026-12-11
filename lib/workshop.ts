@@ -35,7 +35,7 @@ export const REASON_TO_LEARN = {
   interestTag: 'rtl-interested',
   /** Sign-ups open (Eastern). */
   opensLabel: 'Wednesday, January 13',
-  runsLabel: 'Monday, February 1 to Sunday, March 14',
+  runsLabel: 'Tuesday, February 2 to Tuesday, March 16',
   capFamilies: 15,
 } as const;
 

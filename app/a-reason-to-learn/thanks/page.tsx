@@ -62,7 +62,8 @@ export default async function ReasonToLearnThanksPage({
                     private group and the Zoom link for the calls ({RTL_CALLS_LABEL}).
                   </li>
                   <li>
-                    <strong className="text-ink">Monday, February 1</strong>, week 1&apos;s guide lands in your inbox.
+                    <strong className="text-ink">Tuesday, February 2 at 8 PM ET</strong>, our first call. Week 1&apos;s guide lands in your
+                    inbox right after the call.
                   </li>
                 </ul>
                 <p className="mt-5 text-[14px] leading-[1.6] text-gray-500">
