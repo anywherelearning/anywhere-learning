@@ -30,7 +30,18 @@
 //
 // You can also flip this to `false` early to close the founder phase
 // manually before reaching 100 (e.g. for a launch deadline).
-export const IS_FOUNDER_PHASE = true;
+//
+// The founder rate closes on its own at FOUNDER_CLOSES_AT (decided Nov 2
+// 2026: Tue Jan 12 2027, 11:59 PM Eastern). Server pages read this when they
+// render, so /api/cron/founder-close refreshes every cached page right after
+// the deadline; checkout checks the time on every request (isFounderPhaseOpen).
+export const FOUNDER_CLOSES_AT = new Date('2027-01-13T05:00:00Z');
+
+export function founderDeadlinePassed(now: number = Date.now()): boolean {
+  return now >= FOUNDER_CLOSES_AT.getTime();
+}
+
+export const IS_FOUNDER_PHASE = !founderDeadlinePassed();
 
 // ─── PRICING ────────────────────────────────────────────────
 export const FOUNDER_PRICE_USD = 99;
@@ -208,7 +219,9 @@ export async function getActiveMemberCount(): Promise<number> {
  * checkouts.
  */
 export async function isFounderPhaseOpen(): Promise<boolean> {
-  if (!IS_FOUNDER_PHASE) return false;
+  // Checked on every call, not the module-level constant: a server instance
+  // that started before the deadline must still stop selling $99 after it.
+  if (!IS_FOUNDER_PHASE || founderDeadlinePassed()) return false;
   const count = await getActiveMemberCount();
   return count < FOUNDER_CAP;
 }

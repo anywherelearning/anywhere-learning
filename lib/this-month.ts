@@ -358,7 +358,87 @@ const DECEMBER_2026 = {
   },
 };
 
-const MONTHS = [SEPTEMBER_2026, OCTOBER_2026, NOVEMBER_2026, DECEMBER_2026];
+const JANUARY_2027 = {
+  month: 'January',
+  year: 2027,
+  intro: 'A fresh focus, a seasonal set, and one family challenge. New every month.',
+  skill: {
+    // Six Real-World Math money picks. The Budget Challenge sits in slot two
+    // (the middle of the fan, on top): it's the Jan 7 workshop guide too.
+    slugs: [
+      'savings-goal-tracker',      // pick something worth saving for and watch the number move
+      'budget-challenge',          // a real budget for a real week, with real trade-offs
+      'snack-mission',             // twenty dollars, one store, snacks for the whole family
+      'smart-shopper',             // unit prices, sales and the question "is it really a deal?"
+      'family-electricity-audit',  // find out what the lights and the toaster actually cost
+      'clothing-swap-thrift-math', // a wardrobe refresh on a thrift-store budget
+    ],
+    // Deep ledger teal, distinct from the dawn coral of the seasonal set.
+    accent: '#2E6E7E',
+    accentDeep: '#183F49',
+    eyebrow: 'Skill of the month',
+    title: 'The month of money smarts',
+    blurb:
+      "January is a good month to talk about money, because everyone is already thinking about it. This month kids run a real budget for a week, save toward something they actually want, shop for the family with a fixed amount, and find out what the electricity bill is made of. Real money, real choices, and the math that comes with them.",
+    extras: {
+      read: { slug: 'teach-kids-about-money', title: 'How to Teach Kids About Money (Without an Allowance Chart)' },
+      books: [
+        { ages: 'Ages 4–8', title: 'Lemonade in Winter', author: 'Emily Jenkins', cover: '/books/lemonade-in-winter.jpg', link: 'https://bookshop.org/book/9780375858833' },
+        { ages: 'Ages 8–12', title: 'Lunch Money', author: 'Andrew Clements', cover: '/books/lunch-money.jpg', link: 'https://bookshop.org/book/9780689866852' },
+      ],
+      extra: {
+        title: 'Let them see the numbers',
+        items: [
+          { label: 'Hand over the grocery list and a set amount once this month. Let them decide what to swap when it goes over.' },
+          { label: 'Show them one real bill, the electricity or the phone, and ask what they think each part of it pays for.' },
+          { label: 'Pay for something small in cash and let them count the change. Cards hide the money; coins and bills make it real.' },
+        ],
+      },
+      mindset: "Kids don't learn about money from being told it doesn't grow on trees. They learn it the first time they have a fixed amount, want two things, and have to choose. Let them choose, even when you'd choose differently. The lesson sticks either way.",
+    },
+  },
+  seasonal: {
+    // A fresh start, from the reserve pool so nothing overlaps another month
+    // or the money set above. Kept to the three that truly fit the new year.
+    // Slot two (the middle of the fan) is the most new-year pick.
+    slugs: [
+      'training-plan',        // thirty days to get better at one thing, tracked
+      'time-capsule',         // a letter and a box for the kid they'll be next January
+      'hard-thing-challenge', // pick one hard thing and stick with it
+    ],
+    // Winter dawn coral, distinct from the teal above.
+    accent: '#B85F48',
+    accentDeep: '#6B2F21',
+    eyebrow: 'Seasonal pick',
+    title: 'A fresh start',
+    blurb:
+      "A new year makes kids want to start something, so let them. This set turns that feeling into something real: thirty days of getting better at one thing, one hard thing they choose and stick with, and a time capsule for the kid they'll be next January.",
+    extras: {
+      read: { slug: 'back-to-homeschool-routines', title: 'Back-to-Homeschool Routines: How to Ease Into a New Year (Without the Meltdown)' },
+      books: [
+        { ages: 'Ages 4–8', title: 'Your Fantastic Elastic Brain', author: 'JoAnn Deak', cover: '/books/your-fantastic-elastic-brain.jpg', link: 'https://bookshop.org/book/9780982993804' },
+        { ages: 'Ages 12+', title: 'The 7 Habits of Highly Effective Teens', author: 'Sean Covey', cover: '/books/the-7-habits-of-highly-effective-teens.jpg', link: 'https://bookshop.org/book/9781476764665' },
+      ],
+      extra: {
+        title: 'Start small, start together',
+        items: [
+          { label: 'Skip the resolutions. Ask each person for one thing they want to be able to do by the end of winter.' },
+          { label: 'Put a calendar on the fridge and let everyone mark the days they practised. A row of marks does more than a pep talk.' },
+          { label: 'Pick one thing to drop this year, too. Fresh starts need room.' },
+        ],
+      },
+      mindset: "Kids give up on new things right where it gets hard, and that's exactly where the learning is. Don't rescue them from the hard part. Sit with them in it, and remind them how far they've already come.",
+    },
+  },
+  challenge: {
+    title: 'The family money meeting',
+    short: 'Once a week, the whole family sits down for ten minutes to talk about money.',
+    text:
+      "Once a week this month, hold a ten-minute family money meeting. Pick the same day and time. Look at one real thing together: the grocery receipt, a bill, what's left in someone's savings jar. Let the kids ask anything, and answer honestly at their level. Add one small decision they get to make, like where the family eats out or how to spend a set amount. The point isn't a lecture. It's a kid who grows up thinking money is something you can talk about, plan, and choose.",
+  },
+};
+
+const MONTHS = [SEPTEMBER_2026, OCTOBER_2026, NOVEMBER_2026, DECEMBER_2026, JANUARY_2027];
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 /** The month to show right now, by the Eastern-time calendar. */
