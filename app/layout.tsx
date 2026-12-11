@@ -52,9 +52,11 @@ const plateFont = Bricolage_Grotesque({
   preload: false,
 });
 
+// Variable font (covers 400-700). Listing separate weights broke the build
+// on Dec 10 2026: Google now serves one file for all three, and Turbopack's
+// font loader fails with "queries have exactly one entry".
 const catalogFont = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
   variable: "--font-catalog",
   display: "swap",
   preload: false,
