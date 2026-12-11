@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { currentUser } from '@clerk/nextjs/server';
@@ -180,9 +181,15 @@ export default async function ReceiptPage({
             <article className="receipt rounded-[16px] bg-white p-6 sm:p-9 font-body text-[14.5px] text-gray-800 shadow-sm">
               <header className="flex flex-wrap items-start justify-between gap-4 border-b border-gray-200 pb-5">
                 <div>
-                  <p className="m-0 text-[22px] font-semibold text-gray-900">Anywhere Learning</p>
-                  <p className="m-0 mt-1 text-[13px] leading-[1.6] text-gray-600">
-                    Amelie Drouin, sole proprietor
+                  <div className="flex items-center gap-2.5" aria-label="Anywhere Learning">
+                    <Image src="/logo-icon-transparent.png" alt="" width={48} height={35} className="h-11 w-auto" aria-hidden="true" />
+                    <span className="inline-flex items-baseline gap-1">
+                      <span className="font-body text-[21px] tracking-wide text-gray-900">anywhere</span>
+                      <span className="font-display text-[23px] italic leading-none text-forest-dark">learning</span>
+                    </span>
+                  </div>
+                  <p className="m-0 mt-3 text-[13px] leading-[1.6] text-gray-600">
+                    Amelie Drouin, founder
                     <br />
                     British Columbia, Canada
                     <br />
@@ -251,9 +258,15 @@ export default async function ReceiptPage({
       </div>
       <style>{`
         @media print {
-          header[style], nav, footer, .no-print { display: none !important; }
-          .receipt-page { background: #fff !important; }
-          .receipt { box-shadow: none !important; padding: 0 !important; }
+          /* Print only the receipt: hide everything that is not the receipt
+             or one of its ancestors (gift banner, site header, hero, footer). */
+          body *:not(:has(.receipt)):not(.receipt):not(.receipt *) { display: none !important; }
+          html, body, body *:has(.receipt) {
+            min-height: 0 !important; height: auto !important; margin: 0 !important;
+            padding: 0 !important; background: #fff !important; box-shadow: none !important;
+          }
+          .receipt { box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; break-inside: avoid; }
+          @page { size: letter; margin: 0.75in; }
         }
       `}</style>
     </div>
