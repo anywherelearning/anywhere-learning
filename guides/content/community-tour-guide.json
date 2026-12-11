@@ -47,6 +47,10 @@
       }
     ]
   },
+  "fromHome": {
+    "text": "After a month in San Pedro La Laguna, Guatemala, each of my kids picked four places they wanted to show family and friends. We followed the steps in this guide, then filmed the tour stop by stop, because the audience lives far away. They'll edit the clips in iMovie into a movie they can send to anyone they want.",
+    "quotes": []
+  },
   "skills": [
     {
       "name": "Public speaking",
@@ -177,8 +181,8 @@
   },
   "photo": {
     "src": "guides/assets/community-tour-guide.jpg",
-    "alt": "Two kids on scooters riding toward a covered bridge, next to a tall clock tower",
-    "caption": "Your town already has the stops. Your kid just has to find the stories."
+    "alt": "Two photos side by side: a boy with his arms spread presenting a garden below a volcano, and a girl talking to the camera on a path beside a lake",
+    "caption": "Their tour of San Pedro La Laguna, Guatemala, filmed stop by stop."
   },
   "lesson": {
     "text": "A good tour stop does three things: point at something people can see, tell one thing they didn't know, and ask them a question. Teach it at the first stop and your kid will use it at every one.",

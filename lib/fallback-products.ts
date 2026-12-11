@@ -1338,7 +1338,7 @@ export const fallbackProducts: FallbackProduct[] = [
     stripePriceId: "price_1TLo8iAkIBECpwGmITWjmOaq",
     blobUrl: "",
     imageUrl: "/products/community-tour-guide.jpg",
-    previewFile: "Preview Communication & Writing - Community Tour Guide v12.pdf",
+    previewFile: "Preview Communication & Writing - Community Tour Guide v13.pdf",
     category: "communication-writing",
     isBundle: false,
     bundleProductIds: null,
