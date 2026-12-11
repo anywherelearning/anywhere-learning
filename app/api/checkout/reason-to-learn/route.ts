@@ -105,7 +105,7 @@ export async function POST(req: NextRequest) {
     tier === 'member'
       ? `${REASON_TO_LEARN.runsLabel}, 2027. Member price: you already have the library.`
       : `${REASON_TO_LEARN.runsLabel}, 2027. Includes a full year of the Anywhere Learning membership.`;
-  const image = 'https://anywherelearning.co/products/my-review-column.jpg';
+  const image = 'https://anywherelearning.co/products/kitchen-math-challenge.jpg';
 
   const metadata: Stripe.MetadataParam = {
     kind: 'rtl',

@@ -143,7 +143,7 @@ ProgramWelcome.PreviewProps = {
   callsLabel: 'Tuesdays at 8:00 PM ET',
   refundLabel: 'Sunday, February 7',
   weeks: [
-    { week: 1, dates: 'Feb 1 to 7', title: 'My Review Column' },
+    { week: 1, dates: 'Feb 1 to 7', title: 'Scavenger Hunt Designer' },
     { week: 2, dates: 'Feb 8 to 14', title: 'Kitchen Math & Meal Planning' },
   ],
 } satisfies Props;

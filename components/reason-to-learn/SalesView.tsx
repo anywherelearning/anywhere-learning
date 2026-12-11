@@ -30,7 +30,7 @@ const A_WEEK: { when: string; what: string }[] = [
 const CHANGES: { title: string; body: string }[] = [
   {
     title: "Six things your kids made",
-    body: "A review column, a family meal, a lesson they taught, a fix, a market stall, and a project they chose and led. Real work, with real people on the other end.",
+    body: "A scavenger hunt, a family meal, a movie, a walking tour, a business pitch, and a project they chose and led. Real work, with real people on the other end.",
   },
   {
     title: "Math and writing that had a reason",
@@ -65,7 +65,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Do we need to buy materials?",
-    a: "No kits, nothing to order. Each guide uses what's already in a normal house: the kitchen, a toolbox, paper and pens, things to sell you already have or can make.",
+    a: "No kits, nothing to order. Each guide uses what's already in a normal house: paper and pens, the kitchen, a phone or tablet for filming (or none, if it's a live show), and a few dollars your kid can borrow from the family sharks.",
   },
   {
     q: "I'm already a member. What's different?",
@@ -378,7 +378,7 @@ export default function SalesView({
             <p className="mt-5 text-[16.5px] leading-[1.7] text-gray-700">
               I taught for fifteen years. Then I took a year off to travel and learn with my own two kids, and we
               never went back. What I saw, over and over, is that kids learn fastest when the work is real: a meal
-              to plan, a thing to fix, a customer to convince.
+              to plan, a story to tell, an investor to convince.
             </p>
             <p className="mt-4 text-[16.5px] leading-[1.7] text-gray-700">
               The guides make that easy to start. The hard part is the first few on your own: knowing it&apos;s
