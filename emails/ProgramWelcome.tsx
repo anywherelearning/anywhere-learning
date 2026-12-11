@@ -21,7 +21,7 @@ const LOGO_CREAM = `${SITE}/email-logo-cream.png`;
 /** Keep in step with COVER_VERSION in lib/cover.ts. */
 const COVER_V = '3';
 
-const POLAROIDS = `${SITE}/images/reason-to-learn/email-polaroids.jpg`;
+const POLAROIDS = `${SITE}/images/reason-to-learn/email-polaroids-v2.jpg`;
 
 /**
  * "You're in": sent by the Stripe webhook (lib/program-purchase.ts) the moment
@@ -90,7 +90,7 @@ export default function ProgramWelcome({
                 <td style={{ padding: 0, backgroundColor: '#F2EFE4' }}>
                   <Img
                     src={POLAROIDS}
-                    alt="Three photos as polaroids: a girl cooking in the kitchen, a girl at her popcorn stand, a boy leading a tour"
+                    alt="Three photos as polaroids: a girl shopping from her own list, a family filming their movie, a boy leading a tour"
                     width="598"
                     style={{ display: 'block', width: '100%', maxWidth: '598px', height: 'auto' }}
                   />
