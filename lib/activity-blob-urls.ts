@@ -105,7 +105,7 @@ export const ACTIVITY_BLOB_URLS: Record<string, string> = {
   "risky-play-lab": "https://xkj3tzlgu6ylgllk.public.blob.vercel-storage.com/Outdoor%20%26%20Nature%20-%20Risky%20Play%20Lab%20v4.pdf",
   "mend-it-make-it": "https://xkj3tzlgu6ylgllk.public.blob.vercel-storage.com/Creativity%20%26%20Maker%20Mend%20It%2C%20Make%20It%20v3.pdf",
   "navigate-by-the-stars": "https://xkj3tzlgu6ylgllk.public.blob.vercel-storage.com/Outdoor%20%26%20Nature%20-%20Navigate%20by%20the%20Stars%20v4.pdf",
-  "learn-a-local-dance": "https://xkj3tzlgu6ylgllk.public.blob.vercel-storage.com/Worldschooling%20-%20Learn%20a%20Local%20Dance%20v4.pdf",
+  "learn-a-local-dance": "https://xkj3tzlgu6ylgllk.public.blob.vercel-storage.com/Worldschooling%20-%20Learn%20a%20Local%20Dance%20v5.pdf",
   "feedback-studio": "https://xkj3tzlgu6ylgllk.public.blob.vercel-storage.com/Emotional%20%26%20Social%20Skills%20-%20Feedback%20Studio%20v4.pdf",
   "fundraiser-challenge": "https://xkj3tzlgu6ylgllk.public.blob.vercel-storage.com/Entrepreneurship%20-%20Fundraiser%20Challenge%20v3.pdf",
   "how-does-it-make-money": "https://xkj3tzlgu6ylgllk.public.blob.vercel-storage.com/Entrepreneurship%20-%20How%20Does%20It%20Make%20Money%20v3.pdf",

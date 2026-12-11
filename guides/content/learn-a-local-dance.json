@@ -50,7 +50,7 @@
     "troubleshoot": [
       {
         "q": "We're not travelling right now",
-        "a": "Ask the oldest relatives you can reach what they danced at weddings and festivals. Look for a cultural association from your family's roots, or a ceilidh or barn dance night, where a caller usually walks beginners through each dance first."
+        "a": "Ask the oldest relatives you can reach what they danced at weddings and festivals. Look for a cultural association from your family's roots, or a ceilidh or barn dance night, where a caller walks beginners through each dance."
       },
       {
         "q": "The steps are too fast",
@@ -58,9 +58,13 @@
       },
       {
         "q": "They freeze when people watch",
-        "a": "Perform side by side with them, or for one person first. Let them start with the story, which gives them a minute to settle before the first step."
+        "a": "Perform side by side with them, or for one person first. Let them start with the story, which gives them a minute to settle."
       }
     ]
+  },
+  "fromHome": {
+    "text": "In Panama, we took a boat to the Emberá village of Puru Biakiru. The villagers danced for us, then pulled every visitor onto the dirt floor. My son danced hand in hand with a girl from the village, and my daughter joined the line. Nobody taught the steps. The kids watched and copied.",
+    "quotes": []
   },
   "lesson": {
     "text": "A traditional dance is a pattern of moves laid over a count, and kept for a reason: a wedding, a harvest, a festival, a way of saying who you are. Once you can hear the count and see the moves as small pieces, almost anyone can learn it.",
@@ -347,7 +351,8 @@
   },
   "photo": {
     "src": "guides/assets/learn-a-local-dance.jpg",
-    "alt": "Watercolour illustration of a pair of small dance shoes beside a folded embroidered scarf, a small hand drum and a notebook with footprint drawings",
-    "caption": "Footprints on a page, counted out loud until they became steps."
+    "alt": "A smiling boy in a cap dancing hand in hand with a girl from the village, with Emberá musicians playing behind them under a thatched roof",
+    "caption": "Hand in hand in the Emberá village of Puru Biakiru, Panama.",
+    "tall": true
   }
 }

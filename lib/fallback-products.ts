@@ -3250,7 +3250,7 @@ export const fallbackProducts: FallbackProduct[] = [
     stripePriceId: "",
     blobUrl: "",
     imageUrl: "/products/learn-a-local-dance.jpg",
-    previewFile: "Preview Worldschooling - Learn a Local Dance v4.pdf",
+    previewFile: "Preview Worldschooling - Learn a Local Dance v5.pdf",
     category: "worldschooling",
     isBundle: false,
     bundleProductIds: null,
