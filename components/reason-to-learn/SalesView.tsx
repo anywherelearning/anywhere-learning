@@ -432,14 +432,15 @@ export default function SalesView({
               Hi, I&apos;m <span className="italic text-forest">Amelie</span>
             </h2>
             <p className="mt-5 text-[16.5px] leading-[1.7] text-gray-700">
-              I taught for fifteen years. Then I took a year off to travel and learn with my own two kids, and we
-              never went back. What I saw, over and over, is that kids learn fastest when the work is real: a meal
-              to plan, a story to tell, an investor to convince.
+              I believe kids learn best when the work is real. When there&apos;s a meal to plan, a story to tell
+              or an investor to convince, math and writing stop being chores. They&apos;re just what it takes to get
+              the job done, and what they learn that way sticks.
             </p>
             <p className="mt-4 text-[16.5px] leading-[1.7] text-gray-700">
-              The guides make that easy to start. The hard part is the first few on your own: knowing it&apos;s
-              normal when a kid digs in their heels, and noticing &ldquo;that was math&rdquo; when it works. For these
-              six weeks, I&apos;m right there with you for those first few.
+              I also believe you don&apos;t need to be a teacher to do this. You need a good project, a little
+              patience, and permission to let it be messy. The guides give you the project. For these six weeks,
+              you won&apos;t be doing it alone: I&apos;ll be there every week to answer your questions, help when
+              something doesn&apos;t go as planned, and cheer on what your kids make.
             </p>
           </div>
         </div>
