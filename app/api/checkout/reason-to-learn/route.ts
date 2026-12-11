@@ -6,7 +6,6 @@
  *   tier  'new' | 'member'   members pay $117 and must be signed in
  *
  * Opens Stripe Checkout for one payment ($247 new family, $117 member).
- * Jan 13 and 14 are members only (rtlMembersOnly); new families from Jan 15.
  *
  * The webhook (handleProgramPurchase) records the seat, gives new families a
  * 12-month membership grant and sends the confirmation email. Sign-ups must be
@@ -24,8 +23,6 @@ import {
   RTL_COHORT,
   RTL_PRICE,
   rtlPhase,
-  rtlMembersOnly,
-  RTL_PUBLIC_OPENS_LABEL,
   rtlSeatsLeft,
   type RtlPlan,
   type RtlTier,
@@ -42,9 +39,9 @@ function getSiteOrigin(req: NextRequest): string {
   return `${proto}://${host}`;
 }
 
-/** Local dev can test checkout before Jan 13 (?preview=open or ?preview=members on the page). */
+/** Local dev can test checkout before Jan 13 (?preview=open on the page). */
 function devPreview(form: FormData): boolean {
-  return process.env.NODE_ENV !== 'production' && ['open', 'members'].includes(String(form.get('preview') ?? ''));
+  return process.env.NODE_ENV !== 'production' && String(form.get('preview') ?? '') === 'open';
 }
 
 async function signedIn(): Promise<{ clerkId: string; email: string } | null> {
@@ -71,9 +68,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.redirect(`${origin}${PAGE}?error=${encodeURIComponent('Something went wrong. Please try again.')}#join`, 303);
   }
   const preview = devPreview(form);
-  const previewQs = preview ? `preview=${String(form.get('preview'))}` : '';
   const back = (error: string) =>
-    NextResponse.redirect(`${origin}${PAGE}?${previewQs ? `${previewQs}&` : ''}error=${encodeURIComponent(error)}#join`, 303);
+    NextResponse.redirect(`${origin}${PAGE}?${preview ? 'preview=open&' : ''}error=${encodeURIComponent(error)}#join`, 303);
 
   if (rtlPhase() !== 'open' && !preview) {
     return back(rtlPhase() === 'interest' ? 'Sign-ups open on January 13.' : 'Sign-ups for this group are closed.');
@@ -96,18 +92,12 @@ export async function POST(req: NextRequest) {
   }
   if (tier === 'member' && !isMember) {
     if (!who) {
-      const after = `${PAGE}${previewQs ? `?${previewQs}` : ''}#join`;
+      const after = `${PAGE}${preview ? '?preview=open' : ''}#join`;
       return NextResponse.redirect(`${origin}/sign-in?redirect_url=${encodeURIComponent(after)}`, 303);
     }
     return back("We couldn't find a paid membership on this account. Sign in with the email you joined with, or choose the new family price.");
   }
   if (isMember) tier = 'member';
-
-  // Members' head start: new families can join from Jan 15.
-  const membersOnly = preview ? String(form.get('preview')) === 'members' : rtlMembersOnly();
-  if (membersOnly && tier !== 'member') {
-    return back(`Members get first pick until ${RTL_PUBLIC_OPENS_LABEL}. Sign-ups open to everyone that day.`);
-  }
   const finalPlan: RtlPlan = 'full';
 
   const productName = `${REASON_TO_LEARN.name}: ${REASON_TO_LEARN.subtitle}`;
@@ -128,7 +118,7 @@ export async function POST(req: NextRequest) {
 
   const common = {
     success_url: `${origin}${PAGE}/thanks?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${origin}${PAGE}${previewQs ? `?${previewQs}` : ''}#join`,
+    cancel_url: `${origin}${PAGE}${preview ? '?preview=open' : ''}#join`,
     ...(who?.email ? { customer_email: who.email } : {}),
     billing_address_collection: 'auto' as const,
     metadata,
