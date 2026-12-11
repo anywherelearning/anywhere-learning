@@ -32,9 +32,11 @@ const displayFont = Dancing_Script({
   preload: false,
 });
 
+// Variable fonts (no weight list): Google now serves one file for all
+// weights, and listing several breaks the Turbopack build with "queries
+// have exactly one entry" (JetBrains Mono Dec 10, Bricolage Dec 11 2026).
 const bodyFont = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   variable: "--font-body",
   display: "swap",
 });
@@ -44,7 +46,6 @@ const bodyFont = DM_Sans({
 // member Field Study surfaces via var(--font-plate)/var(--font-catalog).
 const plateFont = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
   variable: "--font-plate",
   display: "swap",
   // Member Field Study surfaces only (plus two small marketing spots), so
