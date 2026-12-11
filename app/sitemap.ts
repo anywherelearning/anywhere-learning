@@ -36,6 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/guides/capable-kid': '2026-08-21',
     '/faq': '2026-08-07',
     '/alberta': '2026-12-10',
+    '/saskatchewan': '2026-12-10',
     '/facilitators': '2026-12-10',
     '/contact': '2026-08-07',
     '/privacy': '2026-08-04',
@@ -131,6 +132,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {
       url: 'https://anywherelearning.co/alberta',
       lastModified: staticDate('/alberta'),
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    },
+    {
+      url: 'https://anywherelearning.co/saskatchewan',
+      lastModified: staticDate('/saskatchewan'),
       changeFrequency: 'monthly',
       priority: 0.5,
     },

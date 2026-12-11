@@ -172,9 +172,13 @@ export default function FacilitatorsPage() {
           <p className="mt-8 text-center text-[15px] text-gray-600">
             Sending families here? The{' '}
             <Link href="/alberta" className="font-semibold text-forest-dark underline underline-offset-4">
-              Alberta funding page
+              Alberta
             </Link>{' '}
-            explains how to claim the membership and get a receipt.
+            and{' '}
+            <Link href="/saskatchewan" className="font-semibold text-forest-dark underline underline-offset-4">
+              Saskatchewan
+            </Link>{' '}
+            funding pages explain how to claim the membership and get a receipt.
           </p>
         </div>
       </section>
