@@ -28,6 +28,7 @@ import { sendOwnerAlertEmail, sendProgramWelcomeEmail } from '@/lib/resend';
 import {
   REASON_TO_LEARN,
   RTL_CALLS_LABEL,
+  RTL_CALL_DATES,
   RTL_MEMBERSHIP_MONTHS,
   RTL_PRICE,
   RTL_REFUND_LABEL,
@@ -151,7 +152,8 @@ export async function handleProgramPurchase(session: Stripe.Checkout.Session): P
       runsLabel: REASON_TO_LEARN.runsLabel,
       callsLabel: RTL_CALLS_LABEL,
       refundLabel: RTL_REFUND_LABEL,
-      weeks: RTL_WEEKS.map((w) => ({ week: w.week, dates: w.dates, title: w.title })),
+      callDates: RTL_CALL_DATES,
+      weeks: RTL_WEEKS.map((w) => ({ week: w.week, dates: w.dates, title: w.title, slug: w.slug })),
     });
   } catch (err) {
     console.error('[rtl] confirmation email failed:', err);

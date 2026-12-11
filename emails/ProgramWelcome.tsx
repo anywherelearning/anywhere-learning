@@ -9,11 +9,21 @@ interface Props {
   runsLabel: string;
   callsLabel: string;
   refundLabel: string;
-  weeks: { week: number; dates: string; title: string }[];
+  /** Short call dates, e.g. "Feb 2". */
+  callDates: string[];
+  weeks: { week: number; dates: string; title: string; slug: string | null }[];
 }
 
 const SITE = 'https://anywherelearning.co';
 const LOGO_CREAM = `${SITE}/email-logo-cream.png`;
+/** Keep in step with COVER_VERSION in lib/cover.ts. */
+const COVER_V = '3';
+
+const PHOTOS = [
+  { src: `${SITE}/images/reason-to-learn/email-kitchen.jpg`, alt: 'A girl in a store aisle reading her own shopping list', caption: 'Shopping from her own list' },
+  { src: `${SITE}/images/reason-to-learn/email-movie.jpg`, alt: 'A family acting out a scene on a sofa for their homemade movie', caption: 'Filming their movie' },
+  { src: `${SITE}/images/reason-to-learn/email-tour.jpg`, alt: 'A girl talking to the camera by a lake, leading a tour', caption: 'Leading the tour' },
+];
 
 /**
  * "You're in": sent by the Stripe webhook (lib/program-purchase.ts) the moment
@@ -27,85 +37,176 @@ export default function ProgramWelcome({
   runsLabel,
   callsLabel,
   refundLabel,
+  callDates,
   weeks,
 }: Props) {
   const name = firstName?.trim() || 'there';
+  const startDay = runsLabel.split(' to ')[0];
+
+  const next = [
+    {
+      when: 'Today',
+      what:
+        tier === 'new'
+          ? 'Your year of the membership starts now, so you can look around the library before we begin.'
+          : 'Nothing to do. You already have the library, so you are all set.',
+    },
+    {
+      when: 'Week of January 25',
+      what: 'I send you the link to our private group and the Zoom link for the live calls.',
+    },
+    {
+      when: startDay,
+      what: 'Week 1 starts. The week’s project lands in your inbox that morning.',
+    },
+  ];
 
   return (
     <Html>
-      <Head />
-      <Preview>{`You're in. Six weeks of real-world learning start ${runsLabel.split(' to ')[0]}.`}</Preview>
+      <Head>
+        <link
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+          rel="stylesheet"
+        />
+      </Head>
+      <Preview>{`You're in. Six weeks of real projects start ${startDay}.`}</Preview>
       <Body style={body}>
         <Container style={{ maxWidth: '600px', margin: '0 auto' }}>
           <table role="presentation" cellPadding={0} cellSpacing={0} style={card}>
             <tbody>
+              {/* ── Band ── */}
               <tr>
                 <td style={band}>
                   <Img src={LOGO_CREAM} alt="Anywhere Learning" width="38" style={{ display: 'block', width: '38px', height: 'auto' }} />
                   <div style={eyebrow}>A Reason to Learn · Small group</div>
-                  <div style={h1}>You&apos;re in.</div>
+                  <div style={h1}>
+                    You&apos;re <span style={{ fontStyle: 'italic', color: '#E8C99A' }}>in.</span>
+                  </div>
                   <div style={subline}>{runsLabel}, 2027</div>
                 </td>
               </tr>
 
+              {/* ── Three photos ── */}
               <tr>
-                <td style={{ padding: '28px 36px 0' }}>
+                <td style={{ padding: '24px 26px 24px', backgroundColor: '#F2EFE4' }}>
+                  <table role="presentation" cellPadding={0} cellSpacing={0} style={{ width: '100%', borderCollapse: 'collapse' }}>
+                    <tbody>
+                      <tr>
+                        {PHOTOS.map((ph) => (
+                          <td key={ph.src} style={{ width: '33.33%', padding: '0 5px', verticalAlign: 'top' }}>
+                            <div style={polaroid}>
+                              <Img src={ph.src} alt={ph.alt} width="160" style={{ display: 'block', width: '100%', height: 'auto' }} />
+                              <div style={polaroidCap}>{ph.caption}</div>
+                            </div>
+                          </td>
+                        ))}
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+
+              {/* ── Hello ── */}
+              <tr>
+                <td style={{ padding: '30px 36px 0' }}>
                   <Text style={p}>Hi {name},</Text>
                   <Text style={{ ...p, margin: '14px 0 0' }}>
-                    I&apos;m so glad your family is coming along. For six weeks we&apos;ll do one real project a week
-                    together, and by the end your kids will have six things they actually made, wrote, fixed and sold.
-                  </Text>
-                  <Text style={{ ...p, margin: '14px 0 0' }}>
-                    <strong style={{ color: C_INK }}>What happens next:</strong> the week before we start, I&apos;ll
-                    send you the link to our private group and the Zoom link for the live calls. Nothing to do until
-                    then.
+                    I&apos;m so glad your family is coming along. For six weeks we&apos;ll do one real project a week,
+                    together with a small group of families. By the end, your kids will have planned a meal, filmed a
+                    movie, led a tour, pitched a business idea, and more.
                   </Text>
                 </td>
               </tr>
 
+              {/* ── What happens next ── */}
               <tr>
-                <td style={{ padding: '22px 36px 0' }}>
-                  <div style={label}>The six weeks</div>
-                  <table role="presentation" cellPadding={0} cellSpacing={0} style={steps}>
+                <td style={{ padding: '28px 36px 0' }}>
+                  <div style={h2}>
+                    What happens <span style={{ fontStyle: 'italic', color: C_FOREST }}>next</span>
+                  </div>
+                  <table role="presentation" cellPadding={0} cellSpacing={0} style={{ width: '100%', borderCollapse: 'collapse', marginTop: '14px' }}>
                     <tbody>
-                      {weeks.map((w) => (
-                        <tr key={w.week}>
-                          <td style={num}>{w.week}</td>
-                          <td style={stepCell}>
-                            <strong style={{ color: C_INK }}>{w.title}</strong>
-                            <span style={{ color: C_MUTED }}> · {w.dates}</span>
+                      {next.map((n, i) => (
+                        <tr key={n.when}>
+                          <td style={{ width: '24px', verticalAlign: 'top', paddingTop: '4px' }}>
+                            <div style={i === 0 ? dotOn : dot}>&nbsp;</div>
+                          </td>
+                          <td style={{ padding: '0 0 14px', verticalAlign: 'top' }}>
+                            <div style={whenLabel}>{n.when}</div>
+                            <div style={{ ...p, fontSize: '15px' }}>{n.what}</div>
                           </td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
-                  <Text style={{ ...p, margin: '14px 0 0', fontSize: '15px' }}>
-                    Live calls: {callsLabel}, 40 minutes on Zoom. Every call is recorded, so any time zone works.
-                  </Text>
+
+                  {tier === 'new' && signInUrl ? (
+                    <div style={{ textAlign: 'center' as const, margin: '6px 0 0' }}>
+                      <table role="presentation" cellPadding={0} cellSpacing={0} style={{ margin: '0 auto' }}>
+                        <tbody>
+                          <tr>
+                            <td style={btnCell}>
+                              <Link href={signInUrl} style={btn}>Open your library &rarr;</Link>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                      <div style={micro}>This button signs you in. It works once, then use your email to sign in at anywherelearning.co.</div>
+                    </div>
+                  ) : null}
                 </td>
               </tr>
 
-              {tier === 'new' && signInUrl ? (
-                <tr>
-                  <td style={{ padding: '26px 36px 0', textAlign: 'center' as const }}>
-                    <Text style={{ ...p, textAlign: 'left' as const, margin: '0 0 16px' }}>
-                      Your year of the Anywhere Learning membership starts today, so you can look around the
-                      library before we begin.
-                    </Text>
-                    <table role="presentation" cellPadding={0} cellSpacing={0} style={{ margin: '0 auto' }}>
-                      <tbody>
-                        <tr>
-                          <td style={btnCell}>
-                            <Link href={signInUrl} style={btn}>Open your library &rarr;</Link>
+              {/* ── The six weeks ── */}
+              <tr>
+                <td style={{ padding: '30px 36px 0' }}>
+                  <div style={h2}>
+                    The six <span style={{ fontStyle: 'italic', color: C_FOREST }}>weeks</span>
+                  </div>
+                  <table role="presentation" cellPadding={0} cellSpacing={0} style={{ width: '100%', borderCollapse: 'collapse', marginTop: '14px' }}>
+                    <tbody>
+                      {weeks.map((w) => (
+                        <tr key={w.week}>
+                          <td style={{ width: '64px', padding: '0 16px 12px 0', verticalAlign: 'middle' }}>
+                            {w.slug ? (
+                              <Img
+                                src={`${SITE}/products/${w.slug}.jpg?v=${COVER_V}`}
+                                alt={`${w.title} guide cover`}
+                                width="64"
+                                style={{ display: 'block', width: '64px', height: 'auto', borderRadius: '6px', border: `1px solid ${C_RULE}` }}
+                              />
+                            ) : (
+                              <div style={choiceTile}>?</div>
+                            )}
+                          </td>
+                          <td style={{ padding: '0 0 12px', verticalAlign: 'middle' }}>
+                            <div style={weekLabel}>Week {w.week} · {w.dates}</div>
+                            <div style={weekTitle}>{w.title}</div>
                           </td>
                         </tr>
-                      </tbody>
-                    </table>
-                    <div style={micro}>This button signs you in. It works once, then use your email to sign in at anywherelearning.co.</div>
-                  </td>
-                </tr>
-              ) : null}
+                      ))}
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
 
+              {/* ── Live calls ── */}
+              <tr>
+                <td style={{ padding: '16px 36px 0' }}>
+                  <div style={callsCard}>
+                    <div style={{ ...whenLabel, color: C_FOREST }}>Live calls</div>
+                    <div style={{ ...p, color: C_INK, fontWeight: 600, margin: '4px 0 2px' }}>{callsLabel}, 40 minutes on Zoom</div>
+                    <div style={{ ...p, fontSize: '14.5px' }}>Every call is recorded, so any time zone works.</div>
+                    <div style={{ marginTop: '12px', lineHeight: '30px' }}>
+                      {callDates.map((d) => (
+                        <span key={d} style={chip}>{d}</span>
+                      ))}
+                    </div>
+                  </div>
+                </td>
+              </tr>
+
+              {/* ── Refund + sign-off ── */}
               <tr>
                 <td style={{ padding: '24px 36px 0' }}>
                   <Text style={{ ...p, fontSize: '14px', color: C_MUTED }}>
@@ -142,15 +243,19 @@ ProgramWelcome.PreviewProps = {
   runsLabel: 'Monday, February 1 to Sunday, March 14',
   callsLabel: 'Tuesdays at 8:00 PM ET',
   refundLabel: 'Sunday, February 7',
+  callDates: ['Feb 2', 'Feb 9', 'Feb 16', 'Feb 23', 'Mar 2', 'Mar 9'],
   weeks: [
-    { week: 1, dates: 'Feb 1 to 7', title: 'Scavenger Hunt Designer' },
-    { week: 2, dates: 'Feb 8 to 14', title: 'Kitchen Math & Meal Planning' },
+    { week: 1, dates: 'Feb 1 to 7', title: 'Scavenger Hunt Designer', slug: 'scavenger-hunt-designer' },
+    { week: 2, dates: 'Feb 8 to 14', title: 'Kitchen Math & Meal Planning', slug: 'kitchen-math-challenge' },
+    { week: 3, dates: 'Feb 15 to 21', title: 'Mini Movie', slug: 'mini-movie' },
+    { week: 4, dates: 'Feb 22 to 28', title: 'Community Tour Guide', slug: 'community-tour-guide' },
+    { week: 5, dates: 'Mar 1 to 7', title: 'Shark Tank Style Pitch', slug: 'shark-tank-pitch' },
+    { week: 6, dates: 'Mar 8 to 14', title: 'Your kid’s choice', slug: null },
   ],
 } satisfies Props;
 
-/* ── "Trail map" tokens (match BasecampReminder) ── */
-const FONT_BODY = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif";
-const FONT_DISPLAY = "Georgia, 'Times New Roman', serif";
+/* ── Tokens (brand: cream, forest, gold; DM Sans with a system fallback) ── */
+const FONT = "'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 
 const C_CARD = '#FAF9F6';
 const C_INK = '#2F3A2E';
@@ -158,21 +263,29 @@ const C_BODY = '#4B5563';
 const C_MUTED = '#8A8578';
 const C_RULE = '#D8D4C5';
 const C_FOREST = '#588157';
-const C_PINE = '#2F5D4A';
+const C_FOREST_DARK = '#3D5C3B';
+const C_GOLD = '#B98550';
 
-const body = { backgroundColor: '#EBE9E2', fontFamily: FONT_BODY, margin: 0, padding: '32px 12px' };
+const body = { backgroundColor: '#EBE9E2', fontFamily: FONT, margin: 0, padding: '32px 12px' };
 const card = { width: '100%', borderCollapse: 'separate' as const, backgroundColor: C_CARD, border: `1px solid ${C_RULE}`, borderRadius: '18px', overflow: 'hidden' as const };
-const band = { backgroundColor: C_PINE, padding: '26px 36px 28px', borderTopLeftRadius: '17px', borderTopRightRadius: '17px' };
-const eyebrow = { fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase' as const, color: '#E8C99A', fontWeight: 700, margin: '20px 0 0', fontFamily: FONT_BODY };
-const h1 = { fontFamily: FONT_DISPLAY, fontSize: '30px', lineHeight: 1.15, color: C_CARD, margin: '8px 0 8px' };
-const subline = { fontSize: '15px', lineHeight: 1.5, color: '#DFE8DC', fontFamily: FONT_BODY };
-const p = { fontSize: '16px', lineHeight: 1.65, color: C_BODY, margin: 0, fontFamily: FONT_BODY };
-const label = { fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase' as const, color: C_FOREST, fontWeight: 700, margin: '0 0 6px', fontFamily: FONT_BODY };
-const steps = { width: '100%', borderCollapse: 'collapse' as const };
-const num = { width: '30px', verticalAlign: 'top' as const, padding: '8px 0', fontFamily: FONT_DISPLAY, fontSize: '18px', color: C_FOREST, fontWeight: 700 };
-const stepCell = { padding: '8px 0', fontSize: '15px', lineHeight: 1.55, color: C_BODY, fontFamily: FONT_BODY, borderBottom: `1px dashed ${C_RULE}` };
-const btnCell = { backgroundColor: C_INK, borderRadius: '12px', textAlign: 'center' as const };
-const btn = { display: 'inline-block', padding: '16px 34px', fontSize: '16px', fontWeight: 700, color: C_CARD, textDecoration: 'none', lineHeight: 1, fontFamily: FONT_BODY };
-const micro = { fontSize: '13px', color: C_MUTED, marginTop: '12px', lineHeight: 1.5, fontFamily: FONT_BODY };
+const band = { backgroundColor: C_FOREST_DARK, padding: '26px 36px 28px', borderTopLeftRadius: '17px', borderTopRightRadius: '17px' };
+const eyebrow = { fontSize: '11px', letterSpacing: '0.14em', textTransform: 'uppercase' as const, color: '#E8C99A', fontWeight: 700, margin: '20px 0 0', fontFamily: FONT };
+const h1 = { fontFamily: FONT, fontSize: '38px', fontWeight: 400, lineHeight: 1.1, color: C_CARD, margin: '8px 0 8px', letterSpacing: '-0.01em' };
+const subline = { fontSize: '15px', lineHeight: 1.5, color: '#DFE8DC', fontFamily: FONT };
+const polaroid = { backgroundColor: '#ffffff', padding: '6px 6px 8px', border: '1px solid #E3DFD2', boxShadow: '0 10px 20px -12px rgba(45,58,46,0.45)' };
+const polaroidCap = { fontFamily: FONT, fontStyle: 'italic' as const, fontSize: '11px', lineHeight: 1.3, color: '#6B6B6B', textAlign: 'center' as const, marginTop: '6px' };
+const p = { fontSize: '16px', lineHeight: 1.65, color: C_BODY, margin: 0, fontFamily: FONT };
+const h2 = { fontFamily: FONT, fontSize: '24px', fontWeight: 400, lineHeight: 1.2, color: C_INK };
+const whenLabel = { fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase' as const, color: C_GOLD, fontWeight: 700, fontFamily: FONT, margin: '0 0 2px' };
+const dot = { width: '8px', height: '8px', borderRadius: '10px', border: `2px solid ${C_FOREST}`, backgroundColor: C_CARD, fontSize: 0, lineHeight: 0 };
+const dotOn = { ...dot, backgroundColor: C_FOREST };
+const weekLabel = { fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase' as const, color: C_MUTED, fontWeight: 700, fontFamily: FONT };
+const weekTitle = { fontSize: '17px', lineHeight: 1.35, color: C_INK, fontWeight: 600, fontFamily: FONT, marginTop: '2px' };
+const choiceTile = { width: '62px', height: '80px', lineHeight: '80px', textAlign: 'center' as const, border: `1.5px dashed ${C_GOLD}`, borderRadius: '6px', color: C_GOLD, fontSize: '28px', fontStyle: 'italic' as const, fontFamily: FONT, backgroundColor: '#FFFDF8' };
+const callsCard = { backgroundColor: '#ffffff', border: `1px solid ${C_RULE}`, borderRadius: '14px', padding: '18px 20px' };
+const chip = { display: 'inline-block', backgroundColor: '#EEF2EA', color: C_FOREST_DARK, fontSize: '13px', fontWeight: 600, fontFamily: FONT, borderRadius: '999px', padding: '3px 12px', margin: '0 6px 6px 0', lineHeight: '22px' };
+const btnCell = { backgroundColor: C_FOREST, borderRadius: '999px', textAlign: 'center' as const };
+const btn = { display: 'inline-block', padding: '15px 34px', fontSize: '16px', fontWeight: 700, color: '#ffffff', textDecoration: 'none', lineHeight: 1, fontFamily: FONT };
+const micro = { fontSize: '13px', color: C_MUTED, marginTop: '12px', lineHeight: 1.5, fontFamily: FONT };
 const rule = { height: '1px', lineHeight: '1px', fontSize: 0, backgroundColor: '#E3E0D6', marginBottom: '18px' };
-const motto = { fontFamily: FONT_DISPLAY, fontStyle: 'italic' as const, fontSize: '14px', color: C_MUTED };
+const motto = { fontFamily: FONT, fontStyle: 'italic' as const, fontSize: '14px', color: C_MUTED };
