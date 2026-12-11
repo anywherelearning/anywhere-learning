@@ -361,17 +361,15 @@ const DECEMBER_2026 = {
 const JANUARY_2027 = {
   month: 'January',
   year: 2027,
-  intro: 'A fresh focus, a seasonal set, and one family challenge. New every month.',
+  intro: 'A fresh focus, a seasonal set, and one family challenge. Pick one activity to start. If it clicks, try another.',
   skill: {
-    // Six Real-World Math money picks. The Budget Challenge sits in slot two
-    // (the middle of the fan, on top): it's the Jan 7 workshop guide too.
+    // Three Real-World Math money picks (from Jan 2027 every set is 3, not 6:
+    // nobody does six in a month). The Budget Challenge sits in slot two, the
+    // middle of the fan, on top: it's the Jan 7 workshop guide too.
     slugs: [
-      'savings-goal-tracker',      // pick something worth saving for and watch the number move
-      'budget-challenge',          // a real budget for a real week, with real trade-offs
-      'snack-mission',             // twenty dollars, one store, snacks for the whole family
-      'smart-shopper',             // unit prices, sales and the question "is it really a deal?"
-      'family-electricity-audit',  // find out what the lights and the toaster actually cost
-      'clothing-swap-thrift-math', // a wardrobe refresh on a thrift-store budget
+      'snack-mission',        // twenty dollars, one store, snacks for the whole family
+      'budget-challenge',     // a real budget for a real week, with real trade-offs
+      'savings-goal-tracker', // pick something worth saving for and watch the number move
     ],
     // Deep ledger teal, distinct from the dawn coral of the seasonal set.
     accent: '#2E6E7E',
@@ -379,7 +377,7 @@ const JANUARY_2027 = {
     eyebrow: 'Skill of the month',
     title: 'The month of money smarts',
     blurb:
-      "January is a good month to talk about money, because everyone is already thinking about it. This month kids run a real budget for a week, save toward something they actually want, shop for the family with a fixed amount, and find out what the electricity bill is made of. Real money, real choices, and the math that comes with them.",
+      "January is a good month to talk about money, because everyone is already thinking about it. This month kids shop for the family with a fixed amount, run a real budget, and save toward something they actually want. Real money, real choices, and the math that comes with them.",
     extras: {
       read: { slug: 'teach-kids-about-money', title: 'How to Teach Kids About Money (Without an Allowance Chart)' },
       books: [
@@ -399,7 +397,7 @@ const JANUARY_2027 = {
   },
   seasonal: {
     // A fresh start, from the reserve pool so nothing overlaps another month
-    // or the money set above. Kept to the three that truly fit the new year.
+    // or the money set above. Three, like every set from January on.
     // Slot two (the middle of the fan) is the most new-year pick.
     slugs: [
       'training-plan',        // thirty days to get better at one thing, tracked
