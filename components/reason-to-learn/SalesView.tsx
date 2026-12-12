@@ -336,7 +336,7 @@ export default function SalesView({
           {full ? (
             <div className="mx-auto mt-10 max-w-[500px] rounded-2xl bg-white p-6 shadow-[0_24px_48px_-36px_rgba(45,58,46,0.6)]">
               <p className="mb-4 text-center text-[15.5px] leading-[1.6] text-gray-700">
-                This group is full. The next one starts in April. Add your email and you&apos;ll hear first.
+                This group is full. Add your email and you&apos;ll hear first when the next group opens.
               </p>
               <LiveSignup
                 id="waitlist"
@@ -346,7 +346,7 @@ export default function SalesView({
                 buttonLabel="Tell me about the next group"
                 finePrint="One email when the next group opens."
                 successTitle="You're on the list."
-                successBody={<p>You&apos;ll hear first when sign-ups for the April group open.</p>}
+                successBody={<p>You&apos;ll hear first when sign-ups for the next group open.</p>}
               />
             </div>
           ) : (
