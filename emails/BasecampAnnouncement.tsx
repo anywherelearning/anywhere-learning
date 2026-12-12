@@ -79,7 +79,7 @@ export default function BasecampAnnouncement({ firstName, dayLabel, timeLabel, t
               <tr>
                 <td style={{ padding: '20px 36px 0' }}>
                   <Text style={p}>
-                    Come as you are, camera on or off. Nobody has to talk unless they want to. Can&apos;t make it
+                    Come as you are. Nobody has to talk unless they want to. Can&apos;t make it
                     live? I&apos;ll record the trail and the questions and put the replay in your member zone.
                   </Text>
                 </td>

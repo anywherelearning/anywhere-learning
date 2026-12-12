@@ -42,7 +42,7 @@ export default function WorkshopConfirmation({ dayLabel, timeLabel, googleUrl, i
                     show up along the way.
                   </Text>
                   <Text style={{ ...p, margin: '14px 0 0' }}>
-                    Come as you are, camera on or off. Nobody has to talk. If you can&apos;t make it live, the replay
+                    Come as you are. Nobody has to talk. If you can&apos;t make it live, the replay
                     comes by email the next day.
                   </Text>
                 </td>

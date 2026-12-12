@@ -60,10 +60,6 @@ const FAQ: [string, string][] = [
     "Sign up anyway. Everyone on the list gets the replay by email the next day.",
   ],
   [
-    "Do I need to be on camera?",
-    "No. Camera on or off, and nobody has to talk. You can just listen while you make dinner.",
-  ],
-  [
     "Do I need to homeschool?",
     "No. It's for any parent of a kid 6 to 14 who wants learning to feel more real, whether your kids are in school, at home, or somewhere in between.",
   ],
