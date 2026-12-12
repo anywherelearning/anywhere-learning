@@ -2,7 +2,7 @@ import PageEyebrow from "@/components/shared/PageEyebrow";
 import LiveSignup from "@/components/live/LiveSignup";
 import { REASON_TO_LEARN } from "@/lib/reason-to-learn";
 
-/** After sign-ups close (Jan 26): the group is running, waitlist for April. */
+/** After sign-ups close (Jan 26): the group is running, waitlist for the next group. */
 export default function ClosedView({ email }: { email: string }) {
   return (
     <main className="bg-[#F2EFE4]">
@@ -20,8 +20,8 @@ export default function ClosedView({ email }: { email: string }) {
           </h1>
           <p className="mt-3 text-[19px] font-medium text-gray-700">{REASON_TO_LEARN.subtitle}</p>
           <p className="mx-auto mt-6 max-w-[54ch] text-[18px] leading-[1.7] text-gray-700">
-            This group is underway. The next one starts in April. Add your email and you&apos;ll hear first when
-            sign-ups open.
+            This group is underway. Add your email and you&apos;ll hear first when sign-ups for the next group
+            open.
           </p>
           <div className="mx-auto mt-8 max-w-[500px] rounded-2xl bg-white/80 p-6 text-left shadow-[0_24px_48px_-36px_rgba(45,58,46,0.6)]">
             <LiveSignup
@@ -32,7 +32,7 @@ export default function ClosedView({ email }: { email: string }) {
               buttonLabel="Tell me about the next group"
               finePrint="One email when the next group opens."
               successTitle="You're on the list."
-              successBody={<p>You&apos;ll hear first when sign-ups for the April group open.</p>}
+              successBody={<p>You&apos;ll hear first when sign-ups for the next group open.</p>}
             />
           </div>
         </div>
