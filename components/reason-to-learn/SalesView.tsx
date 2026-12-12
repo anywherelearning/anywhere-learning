@@ -80,7 +80,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "We're not homeschoolers. Does it still work?",
-    a: "Yes. Plenty of families do the projects on weekends and evenings. Nothing here asks you to replace school, just to give your kids real things to do with what they learn.",
+    a: "Yes. You can do the projects on weekends and evenings. Nothing here asks you to replace school, just to give your kids real things to do with what they learn.",
   },
   {
     q: "What if we miss a week, or we're travelling?",
