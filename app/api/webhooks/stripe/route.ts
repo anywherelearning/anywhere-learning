@@ -55,7 +55,7 @@ import {
   sendOwnerAlertEmail,
 } from '@/lib/resend';
 import { grantAccess } from '@/lib/access-grants';
-import { handleProgramPurchase, handleProgramRefund, isProgramMetadata } from '@/lib/program-purchase';
+import { handleProgramPurchase, handleProgramRefund, isProgramMetadata, PROGRAM_REPLACED_TRIAL } from '@/lib/program-purchase';
 import { GIFT_MONTHS, deliveryMoment } from '@/lib/gift';
 import {
   OWNER_OFFER,
@@ -1237,6 +1237,19 @@ async function upsertSubscriptionFromStripe(sub: Stripe.Subscription) {
   // Keep Clerk publicMetadata in sync with the DB so the SiteHeader badge
   // updates immediately when a subscription ends. Without this, a canceled
   // user keeps showing "Member" in the nav until they sign out + back in.
+  // A trial cancelled because the family bought A Reason to Learn: the
+  // program's 12-month grant already set the member tag and badge. Don't
+  // undo them, and don't send the trial-cancel email or win-back tags.
+  if (sub.status === 'canceled' && sub.metadata?.replaced_by === PROGRAM_REPLACED_TRIAL) {
+    try {
+      await applyAndRemoveTags(user.email, { add: [], remove: ['trial-member'] });
+    } catch (err) {
+      console.warn('[webhook] kit tag cleanup after program trial cancel failed:', err);
+    }
+    console.log(`[webhook] trial ${sub.id} replaced by the program for ${user.email}`);
+    return;
+  }
+
   if (sub.status === 'canceled' || sub.status === 'incomplete_expired') {
     try {
       const clerk = getClerk();

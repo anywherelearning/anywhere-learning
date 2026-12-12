@@ -38,6 +38,9 @@ import {
 } from '@/lib/reason-to-learn';
 
 
+/** Stripe subscription metadata.replaced_by on a trial the program cancelled. */
+export const PROGRAM_REPLACED_TRIAL = 'rtl-program';
+
 export function isProgramMetadata(md: Stripe.Metadata | null | undefined): boolean {
   return md?.kind === 'rtl';
 }
@@ -119,6 +122,12 @@ export async function handleProgramPurchase(session: Stripe.Checkout.Session): P
           .where(and(eq(subscriptions.userId, u[0].id), eq(subscriptions.status, 'trialing')));
         for (const t of trials) {
           if (!t.stripeSubscriptionId) continue;
+          // Label it first: the deletion webhook reads this and skips the
+          // trial-cancel email, the win-back Kit tags and the guest badge,
+          // since the program's year of membership replaces the trial.
+          await stripe.subscriptions.update(t.stripeSubscriptionId, {
+            metadata: { replaced_by: PROGRAM_REPLACED_TRIAL },
+          });
           await stripe.subscriptions.cancel(t.stripeSubscriptionId);
           notes.push(`Cancelled their free trial (${t.stripeSubscriptionId}) so they aren't charged for a membership on top.`);
         }
@@ -170,6 +179,9 @@ export async function handleProgramPurchase(session: Stripe.Checkout.Session): P
       `${fullName || email} (${email}) just joined A Reason to Learn.`,
       `Price: ${tier === 'member' ? 'member' : 'new family'}, paid in full ($${amount}).`,
       `Spots taken: ${taken} of ${REASON_TO_LEARN.capFamilies}.`,
+      ...(taken >= REASON_TO_LEARN.capFamilies
+        ? ['THE GROUP IS FULL. Cancel the sign-up emails still scheduled in Kit and send the "group is full" note to rtl-interested instead (notes/RTL-SIGNUP-EMAILS.md, under S5).']
+        : []),
       ...notes,
     ].join('\n'),
   }).catch(() => {});
