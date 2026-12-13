@@ -1025,6 +1025,30 @@ async function handleTrialWillEnd(sub: Stripe.Subscription) {
   }
 }
 
+/**
+ * Co-op codes are sized for the yearly plan: $20 off, repeating for 12 months
+ * (lib/coop-offer.ts). The monthly price shares the yearly product at Stripe,
+ * so the coupon's product limit can't keep it off monthly, and Checkout lets a
+ * family type any code. On the $15 monthly plan that coupon would make every
+ * month free for a year. So when a new monthly subscription carries it, drop
+ * the discount before the first charge (the free trial runs first).
+ * Percent and "once" codes (partners, HEWA, free-year) are left alone: on
+ * monthly they only discount the first month(s) as intended.
+ */
+async function dropYearlyOnlyDiscountOnMonthly(sub: Stripe.Subscription) {
+  const { STRIPE_PRICES } = await import('@/lib/stripe-prices');
+  if (sub.items.data[0]?.price?.id !== STRIPE_PRICES.MEMBERSHIP_MONTHLY) return;
+  if (!sub.discounts || sub.discounts.length === 0) return;
+  const full = await stripe.subscriptions.retrieve(sub.id, { expand: ['discounts'] });
+  const discounts = (full.discounts || []).filter(
+    (d): d is Stripe.Discount => typeof d !== 'string',
+  );
+  if (!discounts.some((d) => d.coupon?.id === COOP_OFFER.couponId)) return;
+  // '' clears them; [] is ignored by Stripe.
+  await stripe.subscriptions.update(sub.id, { discounts: '' });
+  console.warn(`[webhook] removed co-op discount from monthly subscription ${sub.id} (co-op codes are yearly only)`);
+}
+
 /** Upsert a subscriptions row from a Stripe Subscription object. */
 async function upsertSubscriptionFromStripe(sub: Stripe.Subscription) {
   // The A Reason to Learn 2-payment plan is a subscription too, but not a
@@ -1348,6 +1372,13 @@ export async function POST(req: NextRequest) {
         await handleCheckoutExpired(event.data.object as Stripe.Checkout.Session);
         break;
       case 'customer.subscription.created':
+        try {
+          await dropYearlyOnlyDiscountOnMonthly(event.data.object as Stripe.Subscription);
+        } catch (err) {
+          console.error('[webhook] co-op monthly guard failed:', err);
+        }
+        await upsertSubscriptionFromStripe(event.data.object as Stripe.Subscription);
+        break;
       case 'customer.subscription.updated':
       case 'customer.subscription.deleted':
         await upsertSubscriptionFromStripe(event.data.object as Stripe.Subscription);
