@@ -555,6 +555,7 @@ const posts: BlogPost[] = [
     slug: 'worldschool-two-kids',
     title: 'How We Worldschool With Two Kids (Ages 10 and 12)',
     excerpt: 'Worldschooling sounds romantic until you\u2019re lost in a foreign market with two hungry kids. Here\u2019s what it actually looks like: and how we make it work.',
+    metaDescription: 'Worldschooling with two kids at different ages: what a typical day looks like, the honest downsides and what makes it work for both of them.',
     hook: 'Worldschooling sounds romantic until you\u2019re explaining currency exchange on a sweaty bus with two hungry kids.',
 
     category: 'travel-worldschool',
@@ -1381,6 +1382,7 @@ const posts: BlogPost[] = [
     slug: 'worldschooling-el-salvador',
     title: 'What Worldschooling Actually Looks Like (From El Salvador)',
     excerpt: 'We\u2019re writing this from a beach in El Zonte. Our kids took a surf lesson, learned to make pupusas, hiked volcanoes, and pay for everything in Bitcoin. Here\u2019s what worldschooling actually looks like for our family.',
+    metaDescription: 'What worldschooling looks like day to day, from El Zonte, El Salvador: surf lessons, pupusas, volcano hikes, the hard parts and how to start at home.',
     hook: 'Surf lessons, volcano hikes, pupusa-making, and paying for mangoes in Bitcoin. That\u2019s a Tuesday in El Zonte.',
     category: 'travel-worldschool',
     pillarSlug: 'worldschooling-guide',
@@ -1979,6 +1981,7 @@ const posts: BlogPost[] = [
     slug: 'slow-travel-over-bucket-list',
     title: 'Why We Chose Slow Travel Over Bucket-List Tourism',
     excerpt: 'Four countries in seven months might sound slow, but that\u2019s exactly the point. Here\u2019s why staying longer in fewer places made our family trip richer, deeper, and honestly more fun.',
+    metaDescription: 'Why our family chose slow travel with kids: four countries in seven months, what staying longer teaches, what it costs and what you give up.',
     hook: 'When people ask how many countries we visited in seven months, the pause after "four" says everything.',
     category: 'travel-worldschool',
     pillarSlug: 'worldschooling-guide',
@@ -9031,6 +9034,30 @@ const posts: BlogPost[] = [
 
       { type: 'image', src: '/images/shark-tank-for-kids-stand.jpeg', alt: 'A girl running her own popcorn stand with a hand-painted sign and pricing, a kid business taken from idea to real sales', caption: 'Some kids take the pitch all the way to a real stand. That is where the biggest learning lives.' },
 
+      { type: 'heading', level: 2, text: 'Shark Tank ideas for kids and students' },
+      { type: 'paragraph', text: 'If your kid or your class is stuck at Step 2, these Shark Tank ideas get things moving. A good idea starts with a problem a kid knows well, so each one below comes with the problem it solves and a question the sharks will probably ask. Use them as starting points. The pitch gets stronger once a kid changes the idea into their own.' },
+      { type: 'heading', level: 3, text: 'Shark Tank ideas for ages 8 to 10' },
+      { type: 'list', ordered: true, items: [
+        'A dog leash with a pouch for bags and a clip for a water bottle. The problem: walking the dog takes three hands. The sharks will ask what one costs to make.',
+        'Socks sold in threes. The problem: one sock always goes missing. The sharks will ask why someone would pay more for the extra sock.',
+        'A snack box with dividers that keeps crackers from getting crushed on a car ride or a hike. The sharks will ask how it is different from the boxes already in stores.',
+        'A night light that turns itself off once you are asleep. The sharks will ask how it knows.',
+        'A board game about your own town, with real streets and places. The sharks will ask who would buy it besides your neighbours.',
+        'A pet-sitting service that sends the owner a photo every day. The sharks will ask how many pets one kid can look after in a week.',
+      ]},
+      { type: 'heading', level: 3, text: 'Shark Tank ideas for ages 11 to 14' },
+      { type: 'list', ordered: true, items: [
+        'An app that splits chores fairly between siblings and keeps track of who did what. The sharks will ask how the app makes money.',
+        'A skills swap where older kids teach younger kids one thing they are good at, like skateboarding, drawing or a card trick. The sharks will ask what a lesson costs and who gets paid.',
+        'Tote bags made from old t-shirts. The sharks will ask how long one bag takes to make and what that time is worth.',
+        'A phone and tablet help service for grandparents. The sharks will ask how you find your first five customers.',
+        'A water bottle that shows how much you have had to drink today. The sharks will ask what already exists and why yours is better.',
+        'A monthly box of baking mixes a kid can make without help. The sharks will ask what one box costs to fill and to mail.',
+      ]},
+      { type: 'heading', level: 3, text: 'Shark Tank ideas for a class or school project' },
+      { type: 'paragraph', text: 'In a classroom, it helps to give every team the same starting problem and let them compare solutions on pitch day. Three that work well: something that makes recess better, a new product for the school store, or a service that fixes something at school, like a lost-and-found that actually gets things back to their owners. Because every team started from the same place, the sharks can ask each one the same question and the class can hear how different the answers are.' },
+      { type: 'paragraph', text: 'If your kid would rather run something real than pitch something invented, these [20 business ideas for kids](/blog/business-ideas-for-kids) are sorted by age, each with the number to work out first.' },
+
       { type: 'heading', level: 2, text: 'A 60-second pitch, start to finish' },
       { type: 'paragraph', text: 'Here is what a finished pitch sounds like, built on the four parts from step 4. It is a made-up dog-walking business, about 150 words, which reads aloud in about a minute. Kids copy the shape, not the words.' },
       { type: 'list', ordered: false, items: [
@@ -9087,6 +9114,7 @@ const posts: BlogPost[] = [
         { question: 'What business ideas can kids pitch?', answer: 'The best ideas solve a problem the kid actually notices, so start by asking what annoys them or what they wish existed. Common winners include a better version of something they use (a snack, a toy, a gadget), a service (dog walking, tidying, tutoring younger kids), a craft or product they could make, or an app or invention that solves an everyday hassle. It does not need to be realistic, especially for younger kids. The point is the thinking, so let the idea be a little wild and let it be genuinely theirs.' },
         { question: 'What does a good kids\u2019 Shark Tank pitch look like?', answer: 'Four parts in about a minute: a hook, the problem someone actually has, the solution with its numbers (cost, price and what you keep per sale), and the ask. There is a full 60-second example above. Kids get it right when they practice on a sibling who is allowed to interrupt.' },
         { question: 'Can you do a Shark Tank activity in a classroom?', answer: 'Yes, it is a fantastic classroom project. Run it over several days: students build businesses individually or in teams, then hold a pitch day where classmates and the teacher play the sharks, optionally with a small prize for the best pitch. It builds public speaking to a real audience, collaboration, real-world math, and huge engagement, and it is the kind of lesson students remember for years. The same structure scales down to a single kid at home with parent-sharks.' },
+        { question: 'What are good Shark Tank ideas for students?', answer: 'The best Shark Tank ideas for students start with a problem they know well: a dog leash that holds the bags and a water bottle, socks sold in threes, an app that splits chores fairly, tote bags made from old t-shirts, or a help service for grandparents and their phones. For a class project, give every team the same problem, such as making recess better, and compare the solutions on pitch day.' },
         { question: 'How do you turn Shark Tank into a game for kids?', answer: 'Give each shark a pretend budget, say $1,000 in play money, and let them decide how much to invest in each pitch and what share of the business they want for it. When every pitch is done, the kid whose business pulled in the most shark money wins, which makes the numbers the part everyone cares about.' },
       ]},
     ],
@@ -9766,7 +9794,7 @@ const posts: BlogPost[] = [
       { type: 'paragraph', text: 'A map like this is geography, research and design on one page. They have to decide what matters enough to make the cut, find the numbers, and fit it all in a space that still reads. Presenting it out loud afterwards is the part that shows you how much actually stuck.' },
 
       { type: 'heading', level: 2, text: '3. Publish a page on a family travel website' },
-      { type: 'paragraph', text: 'Last winter we made a simple family travel website, and each kid published a page about every country. In Panama, my son wrote about the canal and Monkey Island. My daughter wrote about the wildlife in Soberanía National Park and how Panamanians celebrate Christmas.' },
+      { type: 'paragraph', text: 'Last winter we made a simple family travel website, and each kid published a page about every country. In Panama, my son wrote about the canal and Monkey Island. My daughter wrote about the wildlife in Soberanía National Park and how Panamanians celebrate Christmas. (How the days work with two ages on the road is in [worldschooling with two kids](/blog/worldschool-two-kids).)' },
       { type: 'paragraph', text: 'Knowing someone will read it changes everything (it is the same reason [real-world writing](/blog/real-world-writing-for-kids) works so well). A kid writing for grandparents and friends picks a topic they care about, does the research and fixes the mistakes before publishing, because now it matters. A free website builder is plenty, and a shared document or email to the family works too.' },
       { type: 'product-callout', slug: 'mini-magazine-creator', pinned: true, context: 'Prefer paper? Mini Magazine Creator walks your kid through planning, writing and laying out a real magazine for real readers.' },
 
@@ -9951,6 +9979,119 @@ const posts: BlogPost[] = [
       ]},
     ],
     relatedSlugs: ['shark-tank-for-kids', 'allowance-vs-commission', 'financial-literacy-for-kids-by-age', 'teach-kids-about-money', 'community-impact-projects-for-kids', 'plan-a-party-math-kids'],
+  },
+  {
+
+    slug: 'market-day-ideas-for-kids',
+    title: 'Market Day Ideas for Kids: 20 Things to Make and Sell, and the Number to Work Out First',
+    seoTitle: 'Market Day Ideas for Kids: 20 Things to Make and Sell',
+    excerpt: 'Twenty market day ideas kids ages 6 to 14 can make and sell at school, a co-op or a craft fair, sorted by age. Each one comes with the number to work out before buying a single supply: what one costs to make, what to charge, or how many to bring.',
+    metaDescription: 'Market day ideas for kids ages 6 to 14: 20 things to make and sell at school or a craft fair, sorted by age, each with the number to work out first.',
+    hook: 'My daughter sold popcorn for $2 a bag and made $86. That is 43 bags, and she set the price herself.',
+    category: 'real-world-skills',
+    pillarSlug: 'real-world-learning',
+    publishedAt: '2026-12-14',
+    draft: true,
+    keywords: ['market day ideas', 'market day ideas for kids', 'school market day ideas', 'things for kids to make and sell', 'kids market ideas', 'market day ideas for elementary students', 'easy things to make and sell at school', 'what to sell at market day', 'crafts kids can make and sell', 'market day ideas for 3rd graders'],
+    readTimeMinutes: 10,
+    author: amelie,
+    recommendedProduct: 'market-stall-pitch',
+    heroImage: '/images/market-day-ideas-hero.jpeg',
+    heroImageAlt: 'A smiling girl behind a table lined with bags of popcorn, with a hand-drawn sign showing a popcorn character, a $2 price and three flavours',
+    content: [
+      { type: 'summary', text: 'The best market day ideas for kids are cheap to make, quick to explain and priced so another kid can afford them: bookmarks, painted rocks, stress balls, bracelets, baked goods, or a game booth. What turns market day into real learning is the number a kid works out before buying supplies: what one item costs to make, what to charge, and how many to bring. Ages 6 to 8 do best with one simple product, 9 to 11 can handle a product with a recipe or a few steps, and 12 to 14 can sell something made to order.' },
+
+      { type: 'paragraph', text: 'Your kid comes home and says there is a market day in three weeks and they need something to sell. Or your co-op is planning a kids’ craft fair. Or they just want to set up a table at the end of the driveway on a Saturday.' },
+      { type: 'paragraph', text: 'There are plenty of lists of things kids can make and sell, and most of them are lists of crafts. The crafts are fine. What they leave out is the part your kid needs most: how to tell, before buying anything, whether this idea will make money or lose it.' },
+      { type: 'paragraph', text: 'So this list is sorted by age, and every idea comes with the number to work out first. That number is where the math is, and it is also what makes a kid feel like they are running something real.' },
+
+      { type: 'heading', level: 2, text: 'What a market day is' },
+      { type: 'paragraph', text: 'A market day is a small sale where kids are the sellers. In a school it is often a class or a grade, and each kid or team makes a product and sells it to the other students, sometimes with real coins and sometimes with classroom money. Homeschool co-ops run them too, and so do craft fairs with a kids’ table. The driveway version works the same way with neighbours as the customers.' },
+      { type: 'paragraph', text: 'Whatever the setting, the rules of thumb are the same. The customers are mostly other kids with a little money, the budget for supplies is small, and your kid has to make enough for a crowd without spending more than they will earn.' },
+
+      { type: 'heading', level: 2, text: 'The three numbers to work out before buying supplies' },
+      { type: 'paragraph', text: 'Sit down together with a pencil before anyone goes to the store. Three numbers decide whether an idea is a good one.' },
+      { type: 'list', ordered: true, items: [
+        'Cost per item. Add up everything it takes to make the whole batch, then divide by how many the batch makes. Kids almost always forget something, like the bags, the tape or the string, and finding the missing cost is half the lesson.',
+        'Price. It has to be higher than the cost, and low enough that another kid will pay it. If the customers have a dollar or two each, a $5 item will sit on the table.',
+        'How many to bring. Count the likely customers and guess how many of them will buy. Thirty customers does not mean thirty sales. Bringing too many means leftover stock, and bringing too few means an empty table after ten minutes.',
+      ]},
+      { type: 'heading', level: 3, text: 'A worked example: bookmarks' },
+      { type: 'paragraph', text: 'Say your kid wants to sell bookmarks. A pack of cardstock is $4 and a roll of ribbon is $3, and together they make 30 bookmarks. That is $7 for 30, so each bookmark costs about 23 cents to make.' },
+      { type: 'paragraph', text: 'At $1 each, they have to sell 7 bookmarks to earn back the $7. Everything after that is profit, and selling all 30 would leave $23. At 50 cents each, they have to sell 14 before they have made anything, and selling all 30 leaves $8. Same bookmarks, same work, very different result. Let your kid do this math for two prices and choose.' },
+      { type: 'product-callout', slug: 'market-stall-pitch', pinned: true, context: 'Market Stall Pitch walks your kid through a stall from start to finish: picking what to sell, pricing it to make a profit, a 30-second pitch, and counting up at the end.' },
+
+      { type: 'heading', level: 2, text: 'Market day ideas for ages 6 to 8' },
+      { type: 'paragraph', text: 'At this age, one simple product is plenty. You help with the shopping and anything hot or sharp. They make it, count it and do the talking.' },
+      { type: 'list', ordered: true, items: [
+        'Bookmarks from cardstock, decorated by hand, with a ribbon or a yarn tassel. The number: what one costs, worked out from the price of the pack.',
+        'Painted rocks or pet rocks with a name tag. The rocks are free. The number: how many rocks one small bottle of paint covers.',
+        'Paper fortune tellers or origami animals. The number: how many they can fold in an hour, because their time is the only real cost.',
+        'Bags of popcorn or trail mix, if food is allowed. The number: the cost of one bag, counting the kernels, the toppings and the bags themselves.',
+        'Friendship bracelets from yarn or embroidery thread. The number: minutes per bracelet, and how many that makes by market day.',
+        'A guess-the-jar game. Customers pay a little to guess how many candies are in the jar, and the closest guess wins it. The number: what the jar cost to fill, and how many guesses it takes to cover that.',
+      ]},
+
+      { type: 'heading', level: 2, text: 'Market day ideas for ages 9 to 11' },
+      { type: 'paragraph', text: 'Kids this age can follow a recipe, make a batch that all looks the same, and keep a simple record of what they spent. They are also ready to compare two prices and explain why they chose one.' },
+      { type: 'list', ordered: true, items: [
+        'Stress balls made from balloons filled with flour or rice. The number: the cost of one ball, from the price of a bag of balloons and a bag of flour.',
+        'Hand-drawn stickers or cards, copied or printed. The number: how many fit on one sheet, and what each sheet costs to print.',
+        'A mini comic or a joke book, written and drawn by them. The number: the cost of one copy, and the price that sits comfortably above it.',
+        'Beaded keychains or zipper pulls. The number: how many beads go into one, and so how many keychains one bag of beads makes.',
+        'Seedlings in small pots or seed packets, for a spring market. The number: how many weeks ahead they have to plant so the seedlings are ready on the day.',
+        'Hot chocolate mix or cookie mix in a jar or a bag, with the recipe tied on. The number: the ingredient cost for one jar, measured out from the full recipe.',
+        'A carnival game booth, like a ring toss or a coin toss, with small prizes. The number: what the prizes cost per player, next to the price of a turn.',
+      ]},
+
+      { type: 'heading', level: 2, text: 'Market day ideas for ages 12 to 14' },
+      { type: 'paragraph', text: 'Older kids can sell something made to order, handle a line of customers and think about what their own time is worth.' },
+      { type: 'list', ordered: true, items: [
+        'Name art or quick portraits drawn on the spot. The number: minutes per drawing, which tells them how many customers they can serve in an hour and what each one has to pay.',
+        'Baked goods sold by the piece, with the ingredients listed. The number: the cost of one cookie, worked out from the whole batch.',
+        'Tote bags cut from old t-shirts, which need no sewing. The shirts can come from the donation pile. The number: how long one bag takes, and what that makes per hour.',
+        'A nail art, hair braiding or face painting station. The number: customers per hour, and whether a faster, simpler design would earn more.',
+        'Name bracelets with letter beads. The number: how many of each letter they will need, since some letters run out long before others.',
+        'Bath salts in small jars, made from Epsom salt and food colouring. The number: the cost of one jar, counting the jar.',
+        'A table of their own outgrown books, games and small toys. The stock is free, so the number is the price: low enough to sell, high enough to be worth carrying it all there.',
+      ]},
+      { type: 'paragraph', text: 'If your kid is thinking past one day and wants something that keeps going, these [business ideas for kids](/blog/business-ideas-for-kids) are sorted by age the same way, and the [free kid business ideas checklist](/ideas/kid-business-ideas) puts 20 of them on one page.' },
+
+      { type: 'heading', level: 2, text: 'Market day ideas that cost almost nothing' },
+      { type: 'paragraph', text: 'When the supply budget is close to zero, look at the ideas where the cost is time instead of materials. Origami from scrap paper, painted rocks, drawings made to order, a braiding station, a game booth with a jar from the kitchen, and a table of outgrown books all start with what is already in the house. These are also the easiest ones for working out profit, because almost everything that comes in is theirs to keep.' },
+
+      { type: 'heading', level: 2, text: 'What makes a table sell' },
+      { type: 'paragraph', text: 'Two kids can sell the same thing and have very different days. A few things make the difference, and all of them are skills worth practising.' },
+      { type: 'list', ordered: false, items: [
+        'A sign people can read from a few steps away, with the name of the product and the price on it.',
+        'One clear price, or a simple deal like one for $1 and three for $2. A deal is a good math question on its own: how much do they make on the third one?',
+        'A first line to say out loud. "Hi, would you like to see my bookmarks?" is hard the first time and easy by the tenth.',
+        'Some coins to make change with, counted before the start so they can tell at the end what they really earned.',
+        'A plan for the last ten minutes. If there is stock left, do they lower the price, or keep it and sell the rest another day?',
+      ]},
+      { type: 'paragraph', text: 'The stand in the photo at the top is my daughter’s popcorn stand. She made the popcorn herself, bagged it, drew the sign and set her price at $2 a bag, with three flavours to choose from: regular, caramel and cheddar. She made $86, which is 43 bags. The sign and the price were hers, and so was the counting at the end.' },
+
+      { type: 'heading', level: 2, text: 'After the market: count it up together' },
+      { type: 'paragraph', text: 'When the table is packed up, sit down with the money and the list of what was spent. Take what came in, subtract the starting coins and the cost of supplies, and what is left is the profit. For a lot of kids this is the first time they see that money in and money made are two different numbers, which is where [financial literacy](/blog/financial-literacy-for-kids-by-age) starts.' },
+      { type: 'paragraph', text: 'Then ask three questions. What sold first? What would you charge next time? What would you make more of, or less of? If they worked in a team, it is also the moment to decide how to split what they made, and that conversation is worth having slowly.' },
+      { type: 'product-callout', slug: 'micro-business', pinned: true, context: 'Micro Business takes your kid from a first idea to a business that runs for a few weeks: asking real people first, setting a price, keeping the books and deciding what happens next.' },
+
+      { type: 'heading', level: 2, text: 'Your part as the parent' },
+      { type: 'paragraph', text: 'Drive them to the store and let them do the adding. Ask the questions ("What does one cost you?", "How many kids will be there?") and wait for the answers. Help with the oven, the scissors and the hot glue, and leave the design, the sign and the price to them.' },
+      { type: 'paragraph', text: 'If the price turns out too low or half the stock comes home, that is fine. A market day is a small, safe place to get those things wrong, and the kid who priced too low this time will remember it at the next one. If your kid enjoys the selling part, a [Shark Tank activity](/blog/shark-tank-for-kids) is a good next step, because it takes the same thinking and adds a pitch.' },
+
+      { type: 'paragraph', text: 'If you want projects like this ready to go, with steps, examples and levels for different ages, that is what the Anywhere Learning membership is for: 120+ real-world activities for ages 6 to 14, including a market stall, a small business that runs for weeks and a Shark Tank pitch.' },
+
+      { type: 'faq', items: [
+        { question: 'What sells best at a school market day?', answer: 'Things that are cheap, quick to understand and usable right away: bookmarks, stress balls, bracelets, stickers, painted rocks, small baked goods where food is allowed, and game booths. Keep the price within what another kid is likely to have, usually a dollar or two.' },
+        { question: 'What can kids make and sell with almost no money?', answer: 'Origami from scrap paper, painted rocks, drawings made to order, braiding or face painting, a guess-the-jar or ring toss game, and a table of their own outgrown books and toys. The cost is mostly time, so nearly everything they take in is profit.' },
+        { question: 'How much should kids charge at market day?', answer: 'Start with what one item costs to make, then pick a price above it that another kid can afford. Work out two prices side by side: how many they would need to sell at each one to earn back what they spent. For most kid markets, prices between 50 cents and $2 sell best.' },
+        { question: 'How many items should my kid make for market day?', answer: 'Count the likely customers, then assume only some of them will buy. For a class of 25, making 15 to 20 of a low-priced item is a reasonable start. If the item is quick to make, they can bring supplies and make more during the market.' },
+        { question: 'What are good market day ideas for 3rd graders?', answer: 'One simple product they can make mostly on their own: bookmarks, painted rocks, paper fortune tellers, friendship bracelets, bags of popcorn where food is allowed, or a guess-the-jar game. At this age the learning is in counting the cost, making the sign and talking to customers.' },
+        { question: 'Can kids sell food at a market day?', answer: 'It depends on who runs it. Many schools have rules about homemade food and allergies, so check with the teacher or organiser first. If food is allowed, sell it in single portions and list the ingredients on a small card.' },
+      ]},
+    ],
+    relatedSlugs: ['business-ideas-for-kids', 'shark-tank-for-kids', 'plan-a-party-math-kids', 'financial-literacy-for-kids-by-age', 'allowance-vs-commission', 'teach-kids-about-money'],
   },
   {
     slug: 'plan-a-party-math-kids',

@@ -155,6 +155,7 @@ const POST_OVERRIDES: Record<string, string | 'capable-kid' | 'free-guide'> = {
   'shark-tank-for-kids': 'capable-kid',
   'community-impact-projects-for-kids': 'kid-business-ideas',
   'business-ideas-for-kids': 'kid-business-ideas',
+  'market-day-ideas-for-kids': 'kid-business-ideas',
   'project-based-learning-homeschool': 'stem-ideas',
   'kids-making-videos-learning': 'creative-ideas',
   'real-world-writing-for-kids': 'creative-ideas',
