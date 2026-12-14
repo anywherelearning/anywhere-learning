@@ -10859,6 +10859,11 @@ const posts: BlogPost[] = [
 
 // ─── Helper Functions ───
 
+/** Every post slug, drafts included: drafts stay reachable by direct URL. */
+export function getAllPostSlugs(): string[] {
+  return posts.map((p) => p.slug);
+}
+
 export function getAllPosts(): BlogPost[] {
   return posts
     .filter((p) => !p.draft)

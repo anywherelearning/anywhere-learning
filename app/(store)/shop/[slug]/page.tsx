@@ -6,6 +6,7 @@ import { getProductBySlug, getActiveProducts } from "@/lib/db/queries";
 import {
   getFallbackProductBySlug,
   getFallbackProducts,
+  fallbackProducts,
   type FallbackProduct,
 } from "@/lib/fallback-products";
 import { CATEGORY_LABELS } from "@/lib/categories";
@@ -111,13 +112,22 @@ function whyItMattersFor(category: string, slug?: string): string {
    generateStaticParams + generateMetadata (kept for SEO)
    ───────────────────────────────────────────────────────────────── */
 
+// Only the slugs built below exist. Without this, an unknown slug started
+// streaming the store loading shell with a 200 before notFound() ran, so wrong
+// URLs answered 200 + noindex instead of a real 404. The list is every slug the
+// page could render before: active products in the database plus every
+// fallback product, so nothing that worked on demand stops working.
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
+  const slugs = new Set(fallbackProducts.map((p) => p.slug));
   try {
     const allProducts = await getActiveProducts();
-    return allProducts.map((p) => ({ slug: p.slug }));
+    for (const p of allProducts) slugs.add(p.slug);
   } catch {
-    return getFallbackProducts().map((p) => ({ slug: p.slug }));
+    /* DB unavailable: the fallback list alone */
   }
+  return [...slugs].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({

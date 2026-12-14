@@ -7,6 +7,7 @@ import { notFound } from 'next/navigation';
 import {
   getAllPosts,
   getPostBySlug,
+  getAllPostSlugs,
   getRelatedPosts,
   getSeoDescription,
   getArticleBodyText,
@@ -39,8 +40,13 @@ interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
 }
 
+// Only the slugs built below exist. Without this, an unknown slug started
+// streaming the store loading shell with a 200 before notFound() ran, so wrong
+// URLs answered 200 + noindex instead of a real 404.
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
-  return getAllPosts().map((post) => ({ slug: post.slug }));
+  return getAllPostSlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({

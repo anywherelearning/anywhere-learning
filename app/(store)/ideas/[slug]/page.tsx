@@ -22,6 +22,11 @@ import IdeasChecklist from './IdeasChecklist';
    Static generation. return slugs for BOTH categories AND lists
    ────────────────────────────────────────────────────────────────── */
 
+// Only the slugs built below exist. Without this, an unknown slug started
+// streaming the store loading shell with a 200 before notFound() ran, so wrong
+// URLs answered 200 + noindex instead of a real 404.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   const categorySlugs = IDEAS_DATA.map((cat) => ({ slug: cat.slug }));
   const listSlugs = IDEAS_DATA.flatMap((cat) =>

@@ -46,6 +46,11 @@ interface ResourcePageProps {
   params: Promise<{ slug: string }>;
 }
 
+// Only the slugs built below exist. Without this, an unknown slug started
+// streaming the store loading shell with a 200 before notFound() ran, so wrong
+// URLs answered 200 + noindex instead of a real 404.
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return getAllResources().map((r) => ({ slug: r.slug }));
 }

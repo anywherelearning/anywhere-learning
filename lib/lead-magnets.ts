@@ -155,6 +155,10 @@ const POST_OVERRIDES: Record<string, string | 'capable-kid' | 'free-guide'> = {
   'shark-tank-for-kids': 'capable-kid',
   'community-impact-projects-for-kids': 'kid-business-ideas',
   'business-ideas-for-kids': 'kid-business-ideas',
+  // Dec 14 2026: quiz-first with the Capable Kid form produced 0 leads from 25
+  // organic sessions (about 30% engaged, three weeks running). The life-skills
+  // checklist has a Thinking Skills section and converts on similar pages.
+  'decision-making-skills-kids': 'life-skills-ideas',
   'market-day-ideas-for-kids': 'kid-business-ideas',
   'project-based-learning-homeschool': 'stem-ideas',
   'kids-making-videos-learning': 'creative-ideas',
@@ -324,7 +328,6 @@ export const INLINE_CAPTURE_GUIDES = new Set<string>([
 export const QUIZ_FIRST_PAGES = new Set<string>([
   'life-skills-for-kids',
   'life-skills-before-12',
-  'decision-making-skills-kids',
   // Oct 19 2026: Shark Tank had 51 organic sessions in 28 days and 0 leads on
   // the inline form, while quiz-first life-skills-before-12 took 5 of 8.
   'shark-tank-for-kids',
