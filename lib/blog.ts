@@ -9056,7 +9056,7 @@ const posts: BlogPost[] = [
       ]},
       { type: 'heading', level: 3, text: 'Shark Tank ideas for a class or school project' },
       { type: 'paragraph', text: 'In a classroom, it helps to give every team the same starting problem and let them compare solutions on pitch day. Three that work well: something that makes recess better, a new product for the school store, or a service that fixes something at school, like a lost-and-found that actually gets things back to their owners. Because every team started from the same place, the sharks can ask each one the same question and the class can hear how different the answers are.' },
-      { type: 'paragraph', text: 'If your kid would rather run something real than pitch something invented, these [20 business ideas for kids](/blog/business-ideas-for-kids) are sorted by age, each with the number to work out first.' },
+      { type: 'paragraph', text: 'If your kid would rather run something real than pitch something invented, these [20 business ideas for kids](/blog/business-ideas-for-kids) are sorted by age, each with the number to work out first. And if a market day is coming up, here are [20 market day ideas](/blog/market-day-ideas-for-kids) with the same math.' },
 
       { type: 'heading', level: 2, text: 'A 60-second pitch, start to finish' },
       { type: 'paragraph', text: 'Here is what a finished pitch sounds like, built on the four parts from step 4. It is a made-up dog-walking business, about 150 words, which reads aloud in about a minute. Kids copy the shape, not the words.' },
@@ -9879,7 +9879,7 @@ const posts: BlogPost[] = [
       { type: 'heading', level: 2, text: 'Real kid businesses from our house' },
       { type: 'heading', level: 3, text: 'The one-day stands' },
       { type: 'paragraph', text: 'We have had three stands at our house: popcorn, lemonade and cookies. Each one was a one-time thing. For the popcorn, my daughter made it herself, bagged it, drew her own sign and set her price at $2 a bag. She made $86. At the lemonade stand, she didn’t wait behind the table for people to come. She walked out to people on the street and told them to come have a tasty, fresh lemonade.' },
-      { type: 'paragraph', text: 'A stand is the classic first try for a reason. It is one day, the money is right there in the jar, and the hardest part is not the math. It is saying the first "Hi, would you like some popcorn?" to a stranger. But it is a one-day event, not a business that keeps going. The next two are the ones that did.' },
+      { type: 'paragraph', text: 'A stand is the classic first try for a reason. It is one day, the money is right there in the jar, and the hardest part is not the math. It is saying the first "Hi, would you like some popcorn?" to a stranger. But it is a one-day event, not a business that keeps going. The next two are the ones that did. (If a school or co-op market day is coming up, these [market day ideas for kids](/blog/market-day-ideas-for-kids) are sorted by age the same way.)' },
       { type: 'product-callout', slug: 'market-stall-pitch', pinned: true, context: 'Market Stall Pitch walks your kid through a stall from start to finish: picking what to sell, pricing it to make a profit, a 30-second pitch, and counting up at the end.' },
 
       { type: 'heading', level: 3, text: 'The bottle return business' },
@@ -9991,13 +9991,12 @@ const posts: BlogPost[] = [
     category: 'real-world-skills',
     pillarSlug: 'real-world-learning',
     publishedAt: '2026-12-14',
-    draft: true,
     keywords: ['market day ideas', 'market day ideas for kids', 'school market day ideas', 'things for kids to make and sell', 'kids market ideas', 'market day ideas for elementary students', 'easy things to make and sell at school', 'what to sell at market day', 'crafts kids can make and sell', 'market day ideas for 3rd graders'],
     readTimeMinutes: 10,
     author: amelie,
     recommendedProduct: 'market-stall-pitch',
     heroImage: '/images/market-day-ideas-hero.jpeg',
-    heroImageAlt: 'A smiling girl behind a table lined with bags of popcorn, with a hand-drawn sign showing a popcorn character, a $2 price and three flavours',
+    heroImageAlt: 'A smiling girl behind a table lined with bags of popcorn, with a hand-drawn sign showing a popcorn character and a $2 price',
     content: [
       { type: 'summary', text: 'The best market day ideas for kids are cheap to make, quick to explain and priced so another kid can afford them: bookmarks, painted rocks, stress balls, bracelets, baked goods, or a game booth. What turns market day into real learning is the number a kid works out before buying supplies: what one item costs to make, what to charge, and how many to bring. Ages 6 to 8 do best with one simple product, 9 to 11 can handle a product with a recipe or a few steps, and 12 to 14 can sell something made to order.' },
 
@@ -10069,7 +10068,7 @@ const posts: BlogPost[] = [
         'Some coins to make change with, counted before the start so they can tell at the end what they really earned.',
         'A plan for the last ten minutes. If there is stock left, do they lower the price, or keep it and sell the rest another day?',
       ]},
-      { type: 'paragraph', text: 'The stand in the photo at the top is my daughter’s popcorn stand. She made the popcorn herself, bagged it, drew the sign and set her price at $2 a bag, with three flavours to choose from: regular, caramel and cheddar. She made $86, which is 43 bags. The sign and the price were hers, and so was the counting at the end.' },
+      { type: 'paragraph', text: 'The stand in the photo at the top is my daughter’s popcorn stand. She made the popcorn herself, bagged it, drew the sign and set her price at $2 a bag, with two flavours to choose from: caramel and cheddar. She made $86, which is 43 bags. The sign and the price were hers, and so was the counting at the end.' },
 
       { type: 'heading', level: 2, text: 'After the market: count it up together' },
       { type: 'paragraph', text: 'When the table is packed up, sit down with the money and the list of what was spent. Take what came in, subtract the starting coins and the cost of supplies, and what is left is the profit. For a lot of kids this is the first time they see that money in and money made are two different numbers, which is where [financial literacy](/blog/financial-literacy-for-kids-by-age) starts.' },
