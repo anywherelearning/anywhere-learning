@@ -40,6 +40,7 @@ import { subscribeAndTag, applyAndRemoveTags } from '@/lib/convertkit';
 import { metaMatchFromMetadata, sendMetaEvent } from '@/lib/meta-capi';
 import { FALL_OFFER, FALL_OFFER_PRICE_USD } from '@/lib/fall-offer';
 import { COOP_OFFER } from '@/lib/coop-offer';
+import { PROGRAM_OFFER } from '@/lib/program-offer';
 import { BLACK_FRIDAY_OFFER, BLACK_FRIDAY_PRICE_USD } from '@/lib/black-friday';
 import { FOUNDER_PRICE_USD, POST_FOUNDER_PRICE_USD } from '@/lib/membership';
 import {
@@ -67,14 +68,15 @@ import {
 } from '@/lib/skills-map';
 import type Stripe from 'stripe';
 
-/** Discounted first-year price for offer subscriptions ('fall' and 'bf' $79, 'map' 20% off), for emails. */
+/** Discounted first-year price for offer subscriptions ('fall' and 'bf' $79, 'map' and 'program' 20% off), for emails. */
 function offerFirstYearPrice(offer: string | undefined, isFounder: boolean): string | undefined {
   if (offer === FALL_OFFER.slug) return `$${FALL_OFFER_PRICE_USD}`;
   if (offer === BLACK_FRIDAY_OFFER.slug) return `$${BLACK_FRIDAY_PRICE_USD}`;
   if (offer === COOP_OFFER.slug) return `$${COOP_OFFER.priceUsd}`;
-  if (offer === OWNER_OFFER.slug) {
+  if (offer === OWNER_OFFER.slug || offer === PROGRAM_OFFER.slug) {
     const base = isFounder ? FOUNDER_PRICE_USD : POST_FOUNDER_PRICE_USD;
-    return `$${(Math.round(base * (100 - OWNER_OFFER.percentOff)) / 100).toFixed(2)}`;
+    const pct = offer === PROGRAM_OFFER.slug ? PROGRAM_OFFER.percentOff : OWNER_OFFER.percentOff;
+    return `$${(Math.round(base * (100 - pct)) / 100).toFixed(2)}`;
   }
   return undefined;
 }
@@ -1043,10 +1045,11 @@ async function dropYearlyOnlyDiscountOnMonthly(sub: Stripe.Subscription) {
   const discounts = (full.discounts || []).filter(
     (d): d is Stripe.Discount => typeof d !== 'string',
   );
-  if (!discounts.some((d) => d.coupon?.id === COOP_OFFER.couponId)) return;
+  const yearlyOnly: string[] = [COOP_OFFER.couponId, PROGRAM_OFFER.couponId];
+  if (!discounts.some((d) => d.coupon?.id && yearlyOnly.includes(d.coupon.id))) return;
   // '' clears them; [] is ignored by Stripe.
   await stripe.subscriptions.update(sub.id, { discounts: '' });
-  console.warn(`[webhook] removed co-op discount from monthly subscription ${sub.id} (co-op codes are yearly only)`);
+  console.warn(`[webhook] removed co-op/program discount from monthly subscription ${sub.id} (those codes are yearly only)`);
 }
 
 /** Upsert a subscriptions row from a Stripe Subscription object. */

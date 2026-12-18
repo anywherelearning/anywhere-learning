@@ -25,6 +25,7 @@ import { BLACK_FRIDAY_OFFER, isBlackFridayActive } from '@/lib/black-friday';
 import { metaMatchToMetadata, type MetaUserData } from '@/lib/meta-capi';
 import { OWNER_OFFER, OWNER_OFFER_HOURS } from '@/lib/skills-map';
 import { COOP_OFFER } from '@/lib/coop-offer';
+import { PROGRAM_OFFER } from '@/lib/program-offer';
 import { db } from '@/lib/db';
 import { mapPurchases } from '@/lib/db/schema';
 import { and, eq, gt } from 'drizzle-orm';
@@ -62,8 +63,9 @@ export async function createMembershipCheckout(opts: {
    *  the sale window) or 'map' (Skills Map owners, verified against
    *  map_purchases by email). */
   offer?: 'bf' | 'map';
-  /** Co-op code from a flyer link (already sanitized). Applied only if it's a
-   *  live promotion code on the co-op coupon (lib/coop-offer.ts). */
+  /** Co-op or program code from a link (already sanitized). Applied only if
+   *  it's a live promotion code on the co-op coupon (lib/coop-offer.ts) or the
+   *  program coupon (lib/program-offer.ts). */
   coopCode?: string | null;
   /** True when the visitor came through the email step (/get-started): the
    *  Clerk account was just made from their email and they are not signed
@@ -122,12 +124,16 @@ export async function createMembershipCheckout(opts: {
   // Not tied to the public founder phase: co-op codes can outlive it (they
   // carry their own expiry at Stripe, see COOP_OFFER.codesExpireAt), and a
   // live code still gets the founder price it was promised.
-  let coopPromo: { id: string; code: string } | null = null;
+  // Home education program codes (lib/program-offer.ts) arrive the same way
+  // and apply the same way, but are 20% off whichever yearly price is current,
+  // so they don't force the founder price.
+  let coopPromo: { id: string; code: string; kind: 'coop' | 'program' } | null = null;
   if (opts.coopCode && !applyBlackFriday && !applyMapOffer && plan === 'annual') {
     try {
       const found = await stripe.promotionCodes.list({ code: opts.coopCode, active: true, limit: 1 });
       const p = found.data[0];
-      if (p && p.coupon.id === COOP_OFFER.couponId) coopPromo = { id: p.id, code: p.code };
+      if (p && p.coupon.id === COOP_OFFER.couponId) coopPromo = { id: p.id, code: p.code, kind: 'coop' };
+      else if (p && p.coupon.id === PROGRAM_OFFER.couponId) coopPromo = { id: p.id, code: p.code, kind: 'program' };
     } catch (err) {
       console.error('[membership-checkout] co-op code lookup failed:', err);
     }
@@ -136,7 +142,7 @@ export async function createMembershipCheckout(opts: {
   // The founder price goes to anyone joining while the founder phase is open,
   // and to any family holding a live co-op code after it closes. The coupon is
   // restricted to the founder product, so the code needs this price to apply.
-  const offerFounderRate = founderPhaseOpen || Boolean(coopPromo);
+  const offerFounderRate = founderPhaseOpen || coopPromo?.kind === 'coop';
   const priceId =
     plan === 'monthly'
       ? requirePriceId(STRIPE_PRICES.MEMBERSHIP_MONTHLY, 'Membership Monthly')
@@ -173,7 +179,11 @@ export async function createMembershipCheckout(opts: {
   // fires 3 days before the trial ends and the webhook sends the email.
   const afterTrial = offerFounderRate ? 'your founder rate, locked in for life' : 'the regular price';
   const trialOpener = `$0 today. Free for ${TRIAL_DAYS} days, and we email you 3 days before your trial ends. Cancel anytime before then and pay nothing.`;
-  const submitMessage = coopPromo
+  const submitMessage = coopPromo?.kind === 'program'
+    ? applyTrial
+      ? `${trialOpener} After the trial: ${PROGRAM_OFFER.percentOff}% off your first year (code ${coopPromo.code}), then ${afterTrial}.`
+      : `Code ${coopPromo.code}: ${PROGRAM_OFFER.percentOff}% off your first year, then ${afterTrial}.`
+    : coopPromo
     ? applyTrial
       ? `${trialOpener} After the trial: your co-op price for the first year (code ${coopPromo.code}), then your founder rate, locked in for life.`
       : `Co-op code ${coopPromo.code}: your co-op price for the first year, then your founder rate, locked in for life.`
@@ -245,7 +255,7 @@ export async function createMembershipCheckout(opts: {
         trial_applied: String(applyTrial),
         ...(applyBlackFriday && { offer: BLACK_FRIDAY_OFFER.slug }),
         ...(applyMapOffer && { offer: OWNER_OFFER.slug }),
-        ...(coopPromo && { offer: COOP_OFFER.slug, coop_code: coopPromo.code }),
+        ...(coopPromo && { offer: coopPromo.kind === 'coop' ? COOP_OFFER.slug : PROGRAM_OFFER.slug, coop_code: coopPromo.code }),
         ...(clerkId && { clerk_id: clerkId }),
         // For the trial-to-paid Subscribe event 7 days later.
         ...metaMatchToMetadata(opts.meta),
@@ -268,7 +278,7 @@ export async function createMembershipCheckout(opts: {
       plan,
       ...(applyBlackFriday && { offer: BLACK_FRIDAY_OFFER.slug }),
       ...(applyMapOffer && { offer: OWNER_OFFER.slug }),
-      ...(coopPromo && { offer: COOP_OFFER.slug, coop_code: coopPromo.code }),
+      ...(coopPromo && { offer: coopPromo.kind === 'coop' ? COOP_OFFER.slug : PROGRAM_OFFER.slug, coop_code: coopPromo.code }),
       ...(clerkId && { clerk_id: clerkId }),
       ...metaMatchToMetadata(opts.meta),
     },

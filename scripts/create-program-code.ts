@@ -46,7 +46,7 @@ async function ensureCoupon() {
     percent_off: PROGRAM_OFFER.percentOff,
     duration: 'repeating',
     duration_in_months: 12,
-    name: `Home education program: ${PROGRAM_OFFER.percentOff}% off the first year`,
+    name: `Program code: ${PROGRAM_OFFER.percentOff}% off first year`,
     applies_to: { products: [...new Set(products)] },
     metadata: { campaign: 'program_2026' },
   });
