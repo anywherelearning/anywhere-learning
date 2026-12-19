@@ -72,6 +72,9 @@ export default function KidsSetup({
   );
   const [saving, setSaving] = useState(false);
   const [justSaved, setJustSaved] = useState(false);
+  // Set when they tap save with something missing, so the gaps show in red
+  // instead of the button just sitting greyed out with no reason given.
+  const [tried, setTried] = useState(false);
 
   // ─── family plan preferences (skip the whole block when editing kids) ───
   const [focusAll, setFocusAll] = useState(true);
@@ -88,7 +91,11 @@ export default function KidsSetup({
 
   useEffect(() => { onNamesChange?.(rows.map((r) => r.name.trim())); }, [rows, onNamesChange]);
 
-  const valid = rows.length > 0 && rows.every((r) => r.name.trim() && r.mon && r.year);
+  // An extra row left completely blank ("+ Add another child" tapped by
+  // mistake) is ignored rather than blocking the save.
+  const isBlank = (r: Row) => !r.name.trim() && !r.mon && !r.year;
+  const filled = rows.filter((r) => !isBlank(r));
+  const valid = filled.length > 0 && filled.every((r) => r.name.trim() && r.mon && r.year);
 
   function setRowsDirty(updater: (prev: Row[]) => Row[]) {
     setJustSaved(false);
@@ -100,10 +107,13 @@ export default function KidsSetup({
   }
 
   function finish() {
-    if (!valid) return;
+    if (!valid) {
+      setTried(true);
+      return;
+    }
     setSaving(true);
     // Assign ids once so the saved profile and the on-screen rows stay in sync.
-    const withIds = rows.map((r) => ({ ...r, id: r.id || genChildId() }));
+    const withIds = filled.map((r) => ({ ...r, id: r.id || genChildId() }));
     const profile: MemberProfile = {
       children: withIds.map((r) => ({
         id: r.id,
@@ -147,6 +157,8 @@ export default function KidsSetup({
       <div className="space-y-3">
         {rows.map((r, i) => {
           const age = ageFrom(r.year, r.mon);
+          const flag = tried && !(rows.length > 1 && isBlank(r));
+          const bad = (missing: boolean) => (flag && missing ? ' !border-[#c4836a] !bg-[#fbf1ec]' : '');
           return (
             <div key={i} className="flex flex-wrap items-center gap-2 sm:gap-2.5">
               <input
@@ -154,13 +166,14 @@ export default function KidsSetup({
                 value={r.name}
                 onChange={(e) => update(i, { name: e.target.value })}
                 placeholder="Name"
-                className="basis-full sm:basis-auto sm:flex-1 sm:min-w-[140px] h-11 rounded-xl border border-gray-200 px-3.5 text-[15px] text-ink placeholder:text-gray-400 focus:border-forest focus:outline-none"
+                aria-label="Child's name"
+                className={`basis-full sm:basis-auto sm:flex-1 sm:min-w-[140px] h-11 rounded-xl border border-gray-200 px-3.5 text-[15px] text-ink placeholder:text-gray-400 focus:border-forest focus:outline-none${bad(!r.name.trim())}`}
               />
               <select
                 value={r.mon}
                 onChange={(e) => update(i, { mon: e.target.value })}
                 aria-label="Birth month"
-                className={selectClass}
+                className={selectClass + bad(!r.mon)}
               >
                 <option value="">Month</option>
                 {MONTHS.map(([v, label]) => (
@@ -173,7 +186,7 @@ export default function KidsSetup({
                 value={r.year}
                 onChange={(e) => update(i, { year: e.target.value })}
                 aria-label="Birth year"
-                className={selectClass}
+                className={selectClass + bad(!r.year)}
               >
                 <option value="">Year</option>
                 {YEARS.map((y) => (
@@ -261,6 +274,12 @@ export default function KidsSetup({
         </div>
       )}
 
+      {tried && !valid && (
+        <p role="alert" className="mt-6 text-[14px] text-[#a5583f]">
+          Add a name, birth month and birth year for each child, then tap the button again.
+        </p>
+      )}
+
       <div className="flex items-center justify-end gap-4 mt-8">
         {onCancel && (
           <button type="button" onClick={onCancel} className="text-[14px] text-gray-500 hover:text-ink">
@@ -270,9 +289,9 @@ export default function KidsSetup({
         <button
           type="button"
           onClick={finish}
-          disabled={!valid || saving || justSaved}
+          disabled={saving || justSaved}
           className={`inline-flex items-center gap-2 text-white text-[15px] font-medium px-7 py-2.5 rounded-full transition-colors disabled:cursor-default ${
-            justSaved ? 'bg-forest-dark' : 'bg-forest hover:bg-forest-dark disabled:opacity-40'
+            justSaved ? 'bg-forest-dark' : valid ? 'bg-forest hover:bg-forest-dark' : 'bg-forest/50 hover:bg-forest/60'
           }`}
         >
           {justSaved && (

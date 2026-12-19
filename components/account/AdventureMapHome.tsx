@@ -18,6 +18,7 @@
  * FORM: illustrated trail map + collection. Same per-kid data; only the world changed.
  */
 
+import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { loadProfile, childAge, DEMO_KIDS, type Child } from '@/lib/member-profile';
@@ -214,6 +215,7 @@ export default function AdventureMapHome({
   const [avatars, setAvatars] = useState<Record<string, KidAvatar | null>>({});
   const [packByKid, setPackByKid] = useState<Record<string, EarnedGear[]>>({});
   const [editKids, setEditKids] = useState(false);
+  const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [detail, setDetail] = useState<GearDetail | null>(null);
   const [finds, setFinds] = useState<NewFind[] | null>(null);
@@ -302,7 +304,9 @@ export default function AdventureMapHome({
 
   if (!ready) return null;
   if (children.length === 0) {
-    return <KidsSetup onDone={() => load()} onSkip={() => load()} />;
+    // Skip has to actually leave: re-running load() just re-showed this form
+    // with no kids, trapping a new member here. The library works without kids.
+    return <KidsSetup onDone={() => load()} onSkip={() => router.push('/account')} />;
   }
 
   const i = Math.min(sel, children.length - 1);
