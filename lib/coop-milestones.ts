@@ -28,7 +28,10 @@ export async function runCoopMilestones({ dryRun = false }: { dryRun?: boolean }
   const reached: { code: string; coop: string; families: number; used: number }[] = [];
 
   for (const p of codes.data) {
-    const coop = p.metadata?.coop || p.code;
+    // Only real co-op codes earn milestones; the holiday pass shares the
+    // coupon but has no organizer to reward.
+    if (!p.metadata?.coop) continue;
+    const coop = p.metadata.coop;
     for (const m of MILESTONES) {
       if (p.times_redeemed < m.families) continue;
       const kind = `coop_milestone:${p.code}:${m.families}`;

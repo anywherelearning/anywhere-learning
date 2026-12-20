@@ -127,12 +127,25 @@ export async function createMembershipCheckout(opts: {
   // Home education program codes (lib/program-offer.ts) arrive the same way
   // and apply the same way, but are 20% off whichever yearly price is current,
   // so they don't force the founder price.
-  let coopPromo: { id: string; code: string; kind: 'coop' | 'program' } | null = null;
+  // A co-op-coupon code can also carry `trial_days` and `label` metadata at
+  // Stripe (the Dec 2026 holiday pass: 14 days free, named "Holiday pass" on
+  // the Stripe page instead of "co-op price"). See scripts/create-holiday-pass.ts.
+  let coopPromo: { id: string; code: string; kind: 'coop' | 'program'; trialDays?: number; label?: string } | null = null;
   if (opts.coopCode && !applyBlackFriday && !applyMapOffer && plan === 'annual') {
     try {
       const found = await stripe.promotionCodes.list({ code: opts.coopCode, active: true, limit: 1 });
       const p = found.data[0];
-      if (p && p.coupon.id === COOP_OFFER.couponId) coopPromo = { id: p.id, code: p.code, kind: 'coop' };
+      if (p && p.coupon.id === COOP_OFFER.couponId) {
+        const days = Number(p.metadata?.trial_days);
+        const label = (p.metadata?.label || '').trim();
+        coopPromo = {
+          id: p.id,
+          code: p.code,
+          kind: 'coop',
+          ...(Number.isInteger(days) && days >= TRIAL_DAYS && days <= 30 && { trialDays: days }),
+          ...(label && { label }),
+        };
+      }
       else if (p && p.coupon.id === PROGRAM_OFFER.couponId) coopPromo = { id: p.id, code: p.code, kind: 'program' };
     } catch (err) {
       console.error('[membership-checkout] co-op code lookup failed:', err);
@@ -178,11 +191,16 @@ export async function createMembershipCheckout(opts: {
   // email come first; the reminder is real: customer.subscription.trial_will_end
   // fires 3 days before the trial ends and the webhook sends the email.
   const afterTrial = offerFounderRate ? 'your founder rate, locked in for life' : 'the regular price';
-  const trialOpener = `$0 today. Free for ${TRIAL_DAYS} days, and we email you 3 days before your trial ends. Cancel anytime before then and pay nothing.`;
+  const trialDays = coopPromo?.trialDays ?? TRIAL_DAYS;
+  const trialOpener = `$0 today. Free for ${trialDays} days, and we email you 3 days before your trial ends. Cancel anytime before then and pay nothing.`;
   const submitMessage = coopPromo?.kind === 'program'
     ? applyTrial
       ? `${trialOpener} After the trial: ${PROGRAM_OFFER.percentOff}% off your first year (code ${coopPromo.code}), then ${afterTrial}.`
       : `Code ${coopPromo.code}: ${PROGRAM_OFFER.percentOff}% off your first year, then ${afterTrial}.`
+    : coopPromo?.label
+    ? applyTrial
+      ? `${coopPromo.label}: ${trialOpener} After the trial: your ${coopPromo.label.toLowerCase()} price for the first year, then your founder rate, locked in for life.`
+      : `${coopPromo.label}: your ${coopPromo.label.toLowerCase()} price for the first year, then your founder rate, locked in for life.`
     : coopPromo
     ? applyTrial
       ? `${trialOpener} After the trial: your co-op price for the first year (code ${coopPromo.code}), then your founder rate, locked in for life.`
@@ -244,7 +262,7 @@ export async function createMembershipCheckout(opts: {
     // trials are the whole point. Stripe charges the card at trial end.
     payment_method_collection: 'always',
     subscription_data: {
-      ...(applyTrial && { trial_period_days: TRIAL_DAYS }),
+      ...(applyTrial && { trial_period_days: trialDays }),
       metadata: {
         tier: 'member',
         plan,

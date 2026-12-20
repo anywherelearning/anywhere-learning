@@ -78,6 +78,11 @@ export default function MembershipWelcome({
   const trialEnd = trialEndsAt ? new Date(trialEndsAt) : null;
   const headsUp = trialEnd ? new Date(trialEnd.getTime() - 3 * 24 * 60 * 60 * 1000) : null;
   const trialStart = new Date(); // rendered at send time = signup day
+  // Most trials are 7 days; promo codes like the holiday pass can carry a
+  // longer one, so read the length off the real trial end.
+  const trialDays = trialEnd
+    ? Math.max(1, Math.round((trialEnd.getTime() - trialStart.getTime()) / (24 * 60 * 60 * 1000)))
+    : 7;
 
   const manageUrl = `${baseUrl}/account/settings`;
 
@@ -104,7 +109,7 @@ export default function MembershipWelcome({
                           <Img src={LOGO_CREAM} alt="Anywhere Learning" width="38" style={{ display: 'block', width: '38px', height: 'auto' }} />
                         </td>
                         <td style={{ verticalAlign: 'middle', textAlign: 'right' as const }}>
-                          <span style={badge}>{isTrial ? 'DAY 1 / 7' : "YOU'RE IN"}</span>
+                          <span style={badge}>{isTrial ? `DAY 1 / ${trialDays}` : "YOU'RE IN"}</span>
                         </td>
                       </tr>
                     </tbody>
@@ -112,7 +117,7 @@ export default function MembershipWelcome({
                   <div style={h1}>Hi {name}, I&apos;m so glad you&apos;re here.</div>
                   <div style={subline}>
                     {isTrial
-                      ? 'Your 7-day free trial is open. Nothing was charged today.'
+                      ? `Your ${trialDays}-day free trial is open. Nothing was charged today.`
                       : 'Your membership is open. Every guide is waiting for you.'}
                   </div>
                 </td>
@@ -268,7 +273,7 @@ export default function MembershipWelcome({
                             >
                               <tbody>
                                 <TrialRow label="TODAY" first>
-                                  <strong style={strongInk}>$0 charged.</strong> For 7 days,
+                                  <strong style={strongInk}>$0 charged.</strong> For {trialDays} days,
                                   read every guide in your browser, on any device, as much as you
                                   like. Want to save guides as PDFs? Start your membership anytime.
                                 </TrialRow>
@@ -344,7 +349,7 @@ export default function MembershipWelcome({
                   <Text style={legal}>
                     {isTrial && trialEnd ? (
                       <>
-                        You&apos;re receiving this note because you started a 7-day free trial
+                        You&apos;re receiving this note because you started a {trialDays}-day free trial
                         of Anywhere Learning with this email address on {longDate(trialStart)}.
                         Your card on file was not charged today. Unless you cancel, your
                         membership begins on {longDate(trialEnd)} and renews each {per} at {price}{' '}

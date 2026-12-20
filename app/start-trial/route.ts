@@ -87,7 +87,19 @@ export async function GET(req: NextRequest) {
     plan === 'annual' && !offer
       ? sanitizeCoopCode(req.nextUrl.searchParams.get('code') || req.cookies.get(COOP_CODE_COOKIE)?.value)
       : null;
+  // A partner link straight to /start-trial (no page visit first) never runs
+  // AttributionCookie, so take ?source= here and mirror it into the same
+  // cookie, so the Kit `from-` tag survives the sign-up round trip.
+  const sourceParam = sanitizeSource(req.nextUrl.searchParams.get('source') || '');
   const withOffer = (res: NextResponse) => {
+    if (sourceParam) {
+      res.cookies.set(SOURCE_COOKIE, sourceParam, {
+        maxAge: 30 * 24 * 60 * 60,
+        path: '/',
+        sameSite: 'lax',
+        secure: origin.startsWith('https'),
+      });
+    }
     if (coopCode) {
       res.cookies.set(COOP_CODE_COOKIE, coopCode, {
         maxAge: 30 * 24 * 60 * 60,
@@ -183,6 +195,7 @@ async function redirectToCheckout(
       // `from-` tag. The source cookie is set site-wide by AttributionCookie.
       if (clerkEmail) {
         const source =
+          sanitizeSource(req.nextUrl.searchParams.get('source') || '') ||
           sanitizeSource(decodeURIComponent(req.cookies.get(SOURCE_COOKIE)?.value || '')) ||
           'organic';
         const email = clerkEmail;
