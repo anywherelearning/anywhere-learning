@@ -31,6 +31,8 @@ export interface AccessContext {
   /** Stripe Price ID of the granting subscription — lets callers tell the
    *  monthly plan from annual (e.g. plan-correct upgrade price labels). */
   stripePriceId: string | null;
+  /** The granting Stripe subscription, set for trials (offer price lookup). */
+  stripeSubscriptionId?: string | null;
 }
 
 /** Resolve tier + trial context for a signed-in Clerk user. */
@@ -58,6 +60,7 @@ export async function getAccessContextForClerkId(clerkId: string): Promise<Acces
         status: subscriptions.status,
         periodEnd: subscriptions.currentPeriodEnd,
         stripePriceId: subscriptions.stripePriceId,
+        stripeSubscriptionId: subscriptions.stripeSubscriptionId,
       })
       .from(subscriptions)
       .where(
@@ -80,6 +83,7 @@ export async function getAccessContextForClerkId(clerkId: string): Promise<Acces
           userId: u.userId,
           trialEndsAt: sub.periodEnd,
           stripePriceId: sub.stripePriceId,
+          stripeSubscriptionId: sub.stripeSubscriptionId,
         };
       }
       return {

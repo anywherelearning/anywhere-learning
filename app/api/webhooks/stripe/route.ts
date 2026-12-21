@@ -38,11 +38,10 @@ import { eq, and, ne, gt, desc } from 'drizzle-orm';
 import { EXIT_REASON_FRESH_MS, exitReasonLabel } from '@/lib/exit-reasons';
 import { subscribeAndTag, applyAndRemoveTags } from '@/lib/convertkit';
 import { metaMatchFromMetadata, sendMetaEvent } from '@/lib/meta-capi';
-import { FALL_OFFER, FALL_OFFER_PRICE_USD } from '@/lib/fall-offer';
 import { COOP_OFFER } from '@/lib/coop-offer';
+import { HOLIDAY_PASS, isHolidayPassCode } from '@/lib/holiday-pass';
+import { offerFirstYearPrice } from '@/lib/offer-price';
 import { PROGRAM_OFFER } from '@/lib/program-offer';
-import { BLACK_FRIDAY_OFFER, BLACK_FRIDAY_PRICE_USD } from '@/lib/black-friday';
-import { FOUNDER_PRICE_USD, POST_FOUNDER_PRICE_USD } from '@/lib/membership';
 import {
   sendMembershipWelcomeEmail,
   sendAbandonedCheckoutMembershipEmail,
@@ -59,7 +58,6 @@ import { grantAccess } from '@/lib/access-grants';
 import { handleProgramPurchase, handleProgramRefund, isProgramMetadata, PROGRAM_REPLACED_TRIAL } from '@/lib/program-purchase';
 import { GIFT_MONTHS, deliveryMoment } from '@/lib/gift';
 import {
-  OWNER_OFFER,
   MAP_FILES,
   makeDownloadToken,
   downloadUrl,
@@ -67,19 +65,6 @@ import {
   ownerOfferEndsAt,
 } from '@/lib/skills-map';
 import type Stripe from 'stripe';
-
-/** Discounted first-year price for offer subscriptions ('fall' and 'bf' $79, 'map' and 'program' 20% off), for emails. */
-function offerFirstYearPrice(offer: string | undefined, isFounder: boolean): string | undefined {
-  if (offer === FALL_OFFER.slug) return `$${FALL_OFFER_PRICE_USD}`;
-  if (offer === BLACK_FRIDAY_OFFER.slug) return `$${BLACK_FRIDAY_PRICE_USD}`;
-  if (offer === COOP_OFFER.slug) return `$${COOP_OFFER.priceUsd}`;
-  if (offer === OWNER_OFFER.slug || offer === PROGRAM_OFFER.slug) {
-    const base = isFounder ? FOUNDER_PRICE_USD : POST_FOUNDER_PRICE_USD;
-    const pct = offer === PROGRAM_OFFER.slug ? PROGRAM_OFFER.percentOff : OWNER_OFFER.percentOff;
-    return `$${(Math.round(base * (100 - pct)) / 100).toFixed(2)}`;
-  }
-  return undefined;
-}
 
 /**
  * The reason this person picked on the in-site cancel page, if they did so
@@ -841,13 +826,34 @@ async function handleCheckoutExpired(session: Stripe.Checkout.Session) {
     // creation. Sessions created before the monthly plan existed have no
     // plan key and correctly fall back to annual.
     const plan = session.metadata?.plan === 'monthly' ? ('monthly' as const) : ('annual' as const);
+    // The offer that was in their cart, so the email quotes the price they
+    // saw. Co-op codes carry the founder price even after the phase closes.
+    // The holiday pass is the exception: once its 48 hours are over the price
+    // is gone, so the email drops it and links to a normal trial. While it's
+    // open, link to /holiday, which always opens a fresh checkout with it.
+    const base = process.env.NEXT_PUBLIC_URL || 'https://anywherelearning.co';
+    const isHolidayPass = session.metadata?.coop_code === HOLIDAY_PASS.code;
+    const holidayOpen = isHolidayPassCode(session.metadata?.coop_code);
+    const offer = isHolidayPass && !holidayOpen ? undefined : session.metadata?.offer;
+    const isFounder = founderStillOpen || offer === COOP_OFFER.slug;
     await sendAbandonedCheckoutMembershipEmail({
       to: email,
       firstName,
-      isFounderPhase: founderStillOpen,
-      resumeUrl: recoveryUrl,
+      isFounderPhase: isFounder,
+      resumeUrl: isHolidayPass
+        ? holidayOpen
+          ? `${base}/holiday`
+          : `${base}/start-trial?plan=annual`
+        : recoveryUrl,
       spotsLeft,
       plan,
+      firstYearPrice: plan === 'annual' ? offerFirstYearPrice(offer, isFounder) : undefined,
+      ...(holidayOpen && {
+        holidayPass: {
+          // $0 checkouts are trials; a repeat trialer pays at checkout.
+          freeDays: session.amount_total === 0 ? HOLIDAY_PASS.trialDays : undefined,
+        },
+      }),
     });
     console.log(`[webhook] sent abandoned-checkout email to ${email}`);
     // Record the send so retries/other expired sessions for this address stay

@@ -54,6 +54,7 @@ export async function GET(req: NextRequest) {
     .select({
       userId: subscriptions.userId,
       trialEnd: subscriptions.currentPeriodEnd,
+      startedAt: subscriptions.createdAt,
       clerkId: users.clerkId,
       email: users.email,
     })
@@ -172,6 +173,8 @@ export async function GET(req: NextRequest) {
         fromTrail: pick.fromTrail,
         kids: kidsPhrase(kids),
         trialEndDate: row.trialEnd.toISOString(),
+        // 14-day trials (holiday pass) reach this window around day 9 or 10.
+        lateInTrial: now - row.startedAt.getTime() > 5 * DAY,
         guideUrl,
         nextUrl,
       });

@@ -3,6 +3,7 @@ import { getFallbackProducts } from '@/lib/fallback-products';
 import { CATEGORY_LABELS } from '@/lib/categories';
 import { downloadCapForPlan, IS_FOUNDER_PHASE, MEMBERSHIP_PRICE_YEAR, MONTHLY_PLAN_PRICE_MONTH } from '@/lib/membership';
 import { planForPriceId } from '@/lib/stripe-prices';
+import { trialPriceLabel } from '@/lib/offer-price';
 import { getDownloadAllowanceForClerkId } from '@/lib/activity-events';
 import AccountDashboard, { type DashboardActivity } from './AccountDashboard';
 
@@ -36,6 +37,8 @@ interface TierState {
   trialEndsAt: Date | null;
   /** Stripe Price ID of the granting subscription (null in previews). */
   stripePriceId: string | null;
+  /** Trial-only: used to look up an offer price. */
+  stripeSubscriptionId?: string | null;
 }
 
 async function detectTier(searchParams: { tier?: string }): Promise<TierState> {
@@ -67,6 +70,7 @@ async function detectTier(searchParams: { tier?: string }): Promise<TierState> {
         tier: access.tier,
         trialEndsAt: access.trialEndsAt,
         stripePriceId: access.stripePriceId,
+        stripeSubscriptionId: access.stripeSubscriptionId,
       };
     }
   } catch {
@@ -82,7 +86,7 @@ export default async function AccountPage({
   searchParams: Promise<{ tier?: string; name?: string; reason?: string }>;
 }) {
   const sp = await searchParams;
-  const { tier, trialEndsAt, stripePriceId } = await detectTier(sp);
+  const { tier, trialEndsAt, stripePriceId, stripeSubscriptionId } = await detectTier(sp);
 
   // Guests (signed in, no active membership) are no longer bounced here: the
   // account layout renders the soft-paywall teaser over every member page,
@@ -174,7 +178,7 @@ export default async function AccountPage({
               priceLabel:
                 planForPriceId(stripePriceId) === 'monthly'
                   ? MONTHLY_PLAN_PRICE_MONTH
-                  : MEMBERSHIP_PRICE_YEAR,
+                  : await trialPriceLabel(stripeSubscriptionId ?? null, MEMBERSHIP_PRICE_YEAR),
             }
           : null
       }

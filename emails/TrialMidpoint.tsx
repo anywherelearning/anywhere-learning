@@ -26,6 +26,8 @@ interface Props {
   kids: string;
   /** ISO date the trial converts. */
   trialEndDate: string;
+  /** True on longer trials (holiday pass), where this lands around day 9 or 10. */
+  lateInTrial?: boolean;
   /** One-tap sign-in link that lands on the main guide in the reader. */
   guideUrl: string;
   /** 'doing' only: one-tap sign-in link to the next guide. */
@@ -57,12 +59,16 @@ export function midpointSubject(
   variant: MidpointVariant,
   firstName?: string,
   doneCount = 0,
+  lateInTrial = false,
 ): string {
   const name = firstName ? `, ${firstName}` : '';
   if (variant === 'doing' && doneCount >= 2) {
-    return `${capitalize(countWord(doneCount))} activities in your first few days${name}. Keep it going`;
+    return `${capitalize(countWord(doneCount))} activities ${lateInTrial ? 'done already' : 'in your first few days'}${name}. Keep it going`;
   }
   if (variant === 'doing') return `One down${name}. Here's a good next one`;
+  if (variant === 'browsing' && lateInTrial) {
+    return `A few days left in your trial${name}. Let's get one done this week`;
+  }
   if (variant === 'browsing') return `A few days into your trial${name}. Let's get one done this week`;
   return `Your first activity is already picked${name}`;
 }
@@ -84,6 +90,7 @@ export default function TrialMidpoint({
   fromTrail = false,
   kids,
   trialEndDate,
+  lateInTrial = false,
   guideUrl,
   nextUrl,
 }: Props) {
@@ -108,7 +115,7 @@ export default function TrialMidpoint({
         ? `${guide.name} caught your eye. Here's how to actually make it happen.`
         : `I picked one for you: ${guide.name}.`;
 
-  const badgeText = onARoll ? 'ON A ROLL' : variant === 'doing' ? 'ONE DOWN' : 'A FEW DAYS IN';
+  const badgeText = onARoll ? 'ON A ROLL' : variant === 'doing' ? 'ONE DOWN' : lateInTrial ? 'A FEW DAYS LEFT' : 'A FEW DAYS IN';
 
   const headline = onARoll
     ? `You're on a roll${nameTail}`
@@ -121,10 +128,12 @@ export default function TrialMidpoint({
           : `I picked one for you${nameTail}`;
 
   const sublineText = onARoll
-    ? `${capitalize(countWord(done.length))} activities done together in your first few days.`
+    ? `${capitalize(countWord(done.length))} activities done together ${lateInTrial ? 'already' : 'in your first few days'}.`
     : variant === 'doing'
       ? 'Your first activity is on the map.'
-      : 'A few days into your free trial.';
+      : lateInTrial
+        ? 'A few days left in your free trial.'
+        : 'A few days into your free trial.';
 
   return (
     <Html>
@@ -162,7 +171,7 @@ export default function TrialMidpoint({
                     <>
                       <Text style={p}>
                         Your map says you&apos;ve already done {countWord(done.length)} activities
-                        together: {listNames(done)}. In your first few days.
+                        together: {listNames(done)}.{lateInTrial ? '' : ' In your first few days.'}
                       </Text>
                       <Text style={{ ...p, margin: '14px 0 0' }}>
                         That&apos;s a real rhythm, and it&apos;s exactly how this is meant to work.

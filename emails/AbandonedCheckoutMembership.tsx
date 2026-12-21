@@ -23,6 +23,10 @@ interface Props {
   /** Billing plan of the abandoned checkout. Monthly drops all founder framing
    *  and shows $15/month. Defaults to annual. */
   plan?: 'annual' | 'monthly';
+  /** Discounted first-year price that was in their cart (e.g. '$79'). */
+  firstYearPrice?: string;
+  /** Set while the Dec 2026 holiday pass is open and was in their cart. */
+  holidayPass?: { freeDays?: number };
 }
 
 // Absolute, always-live host for email assets (never localhost).
@@ -46,6 +50,8 @@ export default function AbandonedCheckoutMembership({
   resumeUrl,
   spotsLeft,
   plan,
+  firstYearPrice,
+  holidayPass,
 }: Props) {
   const name = firstName?.trim() || 'there';
   const isMonthly = plan === 'monthly';
@@ -53,8 +59,13 @@ export default function AbandonedCheckoutMembership({
   // phase is, so suppress every founder line to match their cart.
   const founder = isFounderPhase && !isMonthly;
   const showFounderStamp = founder && typeof spotsLeft === 'number' && spotsLeft > 0;
-  const priceLabel = isMonthly ? '$15' : founder ? '$99' : '$129';
-  const subhead = founder
+  const renewalPrice = founder ? '$99' : '$129';
+  const priceLabel = isMonthly ? '$15' : firstYearPrice ?? renewalPrice;
+  const subhead = holidayPass
+    ? 'Your holiday pass is still open for you.'
+    : firstYearPrice
+    ? `Your ${firstYearPrice} first year is still saved for you.`
+    : founder
     ? 'Your founder rate is still saved for you.'
     : 'Your spot is still saved for you.';
 
@@ -132,7 +143,19 @@ export default function AbandonedCheckoutMembership({
                             </tbody>
                           </table>
                           <div style={micro}>
-                            {founder ? (
+                            {firstYearPrice ? (
+                              <>
+                                {holidayPass?.freeDays ? `${holidayPass.freeDays} days free, $0 today. Then ` : ''}
+                                {firstYearPrice} for your first year and {renewalPrice}/year after that
+                                {founder ? ', locked in for life' : ''}.
+                                {holidayPass && (
+                                  <>
+                                    <br />
+                                    The holiday pass closes Wednesday, December 23 at 8 AM Central.
+                                  </>
+                                )}
+                              </>
+                            ) : founder ? (
                               <>
                                 Founder rate held · $99/year, locked in for life.
                                 <br />
@@ -186,9 +209,11 @@ export default function AbandonedCheckoutMembership({
                         <Stat num="New" name="GUIDES ADDED" desc="Through the year, included." />
                         <Stat
                           num={priceLabel}
-                          name={founder ? 'LOCKED IN' : isMonthly ? 'PER MONTH' : 'PER YEAR'}
+                          name={firstYearPrice ? 'FIRST YEAR' : founder ? 'LOCKED IN' : isMonthly ? 'PER MONTH' : 'PER YEAR'}
                           desc={
-                            founder
+                            firstYearPrice
+                              ? `Then ${renewalPrice} a year${founder ? ', locked in for life' : ''}.`
+                            : founder
                               ? 'Founder rate for life. Renews at the same price.'
                               : isMonthly
                                 ? 'Renews monthly. Cancel anytime.'
@@ -254,6 +279,7 @@ export default function AbandonedCheckoutMembership({
                               </tbody>
                             </table>
                             <div style={{ fontSize: '15px', lineHeight: 1.6, color: C_BODY, marginTop: '8px', fontFamily: FONT_BODY }}>
+                              {firstYearPrice ? `After your first year at ${firstYearPrice}, you pay ` : ''}
                               <strong style={{ color: C_INK }}>$99/year</strong>, locked in for as long
                               as you stay a member, the first 100 only. After that, it&apos;s $129 for
                               everyone else. Your spot is still being held.

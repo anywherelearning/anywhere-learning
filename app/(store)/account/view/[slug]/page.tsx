@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { getFallbackProducts } from '@/lib/fallback-products';
 import { IS_FOUNDER_PHASE, MEMBERSHIP_PRICE_YEAR, MONTHLY_PLAN_PRICE_MONTH } from '@/lib/membership';
 import { planForPriceId } from '@/lib/stripe-prices';
+import { trialPriceLabel } from '@/lib/offer-price';
 import GuideReader from '@/components/account/GuideReader';
 import { loadGuideContent } from '@/lib/guide-content';
 
@@ -49,12 +50,14 @@ export default async function ActivityViewPage({
   let tier: 'member' | 'trial' | 'guest' = 'guest';
   let trialEndsAt: string | null = null;
   let isMonthlyPlan = false;
+  let trialSubId: string | null = null;
   try {
     const { getAccessContextForClerkId } = await import('@/lib/access');
     const access = await getAccessContextForClerkId(userId);
     tier = access.tier;
     trialEndsAt = access.trialEndsAt?.toISOString() ?? null;
     isMonthlyPlan = planForPriceId(access.stripePriceId) === 'monthly';
+    if (tier === 'trial') trialSubId = access.stripeSubscriptionId ?? null;
   } catch {
     /* fall through to the guest redirect below */
   }
@@ -64,7 +67,10 @@ export default async function ActivityViewPage({
   const product = getFallbackProducts().find((p) => p.slug === slug);
   const title = product?.name || SKILLS_MAP_TITLES[slug] || 'Activity Guide';
 
-  const guide = await loadGuideContent(slug);
+  const [guide, yearlyLabel] = await Promise.all([
+    loadGuideContent(slug),
+    isMonthlyPlan ? MEMBERSHIP_PRICE_YEAR : trialPriceLabel(trialSubId, MEMBERSHIP_PRICE_YEAR),
+  ]);
 
   return (
     <GuideReader
@@ -73,7 +79,7 @@ export default async function ActivityViewPage({
       title={title}
       tier={tier}
       trialEndsAt={trialEndsAt}
-      priceLabel={isMonthlyPlan ? MONTHLY_PLAN_PRICE_MONTH : MEMBERSHIP_PRICE_YEAR}
+      priceLabel={isMonthlyPlan ? MONTHLY_PLAN_PRICE_MONTH : yearlyLabel}
       isFounder={isMonthlyPlan ? false : IS_FOUNDER_PHASE}
       imageUrl={product?.imageUrl ?? null}
       ageRange={product?.ageRange ?? null}

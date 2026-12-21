@@ -3,6 +3,7 @@ import { currentUser } from '@clerk/nextjs/server';
 import AccountSettings from './AccountSettings';
 import { MEMBERSHIP_PRICE_YEAR, MONTHLY_PLAN_PRICE_MONTH } from '@/lib/membership';
 import { STRIPE_PRICES, planForPriceId } from '@/lib/stripe-prices';
+import { trialPriceLabel } from '@/lib/offer-price';
 import { db } from '@/lib/db';
 import { users, subscriptions } from '@/lib/db/schema';
 import { eq, desc } from 'drizzle-orm';
@@ -178,7 +179,11 @@ export default async function AccountSettingsPage() {
     tier: tierLabel,
     joinedAt: joinedAt ? formatDate(joinedAt) : '—',
     nextRenewalAt: nextRenewalAt ? formatDate(nextRenewalAt) : '—',
-    priceLabel: isMonthlyPlan ? MONTHLY_PLAN_PRICE_MONTH : MEMBERSHIP_PRICE_YEAR,
+    priceLabel: isMonthlyPlan
+      ? MONTHLY_PLAN_PRICE_MONTH
+      : isTrialing
+        ? await trialPriceLabel(stripeSubscriptionId, MEMBERSHIP_PRICE_YEAR)
+        : MEMBERSHIP_PRICE_YEAR,
     paymentLast4: paymentLast4 || '—',
     paymentBrand: paymentBrand || '—',
     status: statusLabel,

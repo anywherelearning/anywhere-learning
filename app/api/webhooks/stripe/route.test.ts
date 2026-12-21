@@ -292,6 +292,39 @@ describe('Stripe webhook checkout.session.expired', () => {
     });
   });
 
+  function holidayEvent() {
+    return fakeEvent('checkout.session.expired', {
+      id: 'cs_expired_holiday',
+      mode: 'subscription',
+      amount_total: 0,
+      customer_details: { email: 'holiday@example.com', name: 'Test' },
+      metadata: { kind: 'membership', plan: 'annual', offer: 'coop', coop_code: 'HOLIDAYPASS' },
+    });
+  }
+
+  it('quotes the holiday pass price and link while the pass is open', async () => {
+    vi.useFakeTimers({ now: new Date('2026-12-22T12:00:00Z'), toFake: ['Date'] });
+    const { sendAbandonedCheckoutMembershipEmail } = await import('@/lib/resend');
+    mockConstructEvent.mockReturnValue(holidayEvent());
+    await POST(makeRequest('body'));
+    vi.useRealTimers();
+    const sent = vi.mocked(sendAbandonedCheckoutMembershipEmail).mock.calls[0][0];
+    expect(sent).toMatchObject({ firstYearPrice: '$79', isFounderPhase: true, holidayPass: { freeDays: 14 } });
+    expect(sent.resumeUrl).toMatch(/\/holiday$/);
+  });
+
+  it('drops the holiday pass price once the pass has closed', async () => {
+    vi.useFakeTimers({ now: new Date('2026-12-23T15:00:00Z'), toFake: ['Date'] });
+    const { sendAbandonedCheckoutMembershipEmail } = await import('@/lib/resend');
+    mockConstructEvent.mockReturnValue(holidayEvent());
+    await POST(makeRequest('body'));
+    vi.useRealTimers();
+    const sent = vi.mocked(sendAbandonedCheckoutMembershipEmail).mock.calls[0][0];
+    expect(sent.firstYearPrice).toBeUndefined();
+    expect(sent.holidayPass).toBeUndefined();
+    expect(sent.resumeUrl).toMatch(/start-trial\?plan=annual$/);
+  });
+
   it('skips the email when one was already sent within the throttle window', async () => {
     const { sendAbandonedCheckoutMembershipEmail } = await import('@/lib/resend');
     // 1st select (member lookup) → none; 2nd select (throttle) → a recent send.

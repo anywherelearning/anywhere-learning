@@ -456,7 +456,8 @@ function TrialUpgradeCard({ member }: { member: Member }) {
   const [error, setError] = useState<string | null>(null);
 
   const startsLabel = member.nextRenewalAt;
-  const priceNumber = member.priceLabel.split('/')[0];
+  // The first amount in the label is today's charge (offers read "$79 for your first year, then $99/year").
+  const priceNumber = member.priceLabel.split(/[/ ]/)[0];
   const ending = member.cancelAtPeriodEnd;
 
   async function handleSubscribe() {

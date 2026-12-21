@@ -62,7 +62,8 @@ export default function TrialCapModal({
   const endLabel = trialEndsAt
     ? new Date(trialEndsAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })
     : null;
-  const priceNumber = priceLabel.split('/')[0];
+  // "$99/year" or "$79 for your first year, then $99/year": the first amount is today's charge.
+  const priceNumber = priceLabel.split(/[/ ]/)[0];
   // The label already encodes the plan ("$99/year" vs "$15/month"), so the
   // billing-cadence fine print can key off it without extra plumbing.
   const isMonthlyPlan = priceLabel.includes('/month');

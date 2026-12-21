@@ -134,6 +134,8 @@ export async function sendAbandonedCheckoutMembershipEmail({
   resumeUrl,
   spotsLeft,
   plan,
+  firstYearPrice,
+  holidayPass,
 }: {
   to: string;
   firstName?: string;
@@ -143,13 +145,17 @@ export async function sendAbandonedCheckoutMembershipEmail({
   spotsLeft?: number;
   /** Billing plan of the abandoned checkout. Defaults to 'annual'. */
   plan?: 'annual' | 'monthly';
+  /** Discounted first-year price that was in their cart (e.g. '$79'). */
+  firstYearPrice?: string;
+  /** Set while the holiday pass is open and was in their cart. */
+  holidayPass?: { freeDays?: number };
 }) {
   return getResend().emails.send({
     from: FROM,
     replyTo: REPLY_TO,
     to,
     subject: 'I held your spot at Anywhere Learning',
-    react: AbandonedCheckoutMembership({ firstName, isFounderPhase, resumeUrl, spotsLeft, plan }),
+    react: AbandonedCheckoutMembership({ firstName, isFounderPhase, resumeUrl, spotsLeft, plan, firstYearPrice, holidayPass }),
   });
 }
 
@@ -164,6 +170,7 @@ export async function sendTrialMidpointEmail({
   fromTrail,
   kids,
   trialEndDate,
+  lateInTrial,
   guideUrl,
   nextUrl,
 }: {
@@ -177,6 +184,8 @@ export async function sendTrialMidpointEmail({
   kids: string;
   /** ISO date the trial converts. */
   trialEndDate: string;
+  /** True on longer trials, where this lands well past the first few days. */
+  lateInTrial?: boolean;
   guideUrl: string;
   nextUrl?: string;
 }) {
@@ -184,8 +193,8 @@ export async function sendTrialMidpointEmail({
     from: FROM,
     replyTo: REPLY_TO,
     to,
-    subject: midpointSubject(variant, firstName, done?.length ?? 0),
-    react: TrialMidpoint({ firstName, variant, guide, next, done, fromTrail, kids, trialEndDate, guideUrl, nextUrl }),
+    subject: midpointSubject(variant, firstName, done?.length ?? 0, lateInTrial),
+    react: TrialMidpoint({ firstName, variant, guide, next, done, fromTrail, kids, trialEndDate, lateInTrial, guideUrl, nextUrl }),
   });
 }
 
