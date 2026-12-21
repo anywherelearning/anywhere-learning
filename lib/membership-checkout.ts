@@ -24,6 +24,7 @@ import {
 import { BLACK_FRIDAY_OFFER, isBlackFridayActive } from '@/lib/black-friday';
 import { metaMatchToMetadata, type MetaUserData } from '@/lib/meta-capi';
 import { OWNER_OFFER, OWNER_OFFER_HOURS } from '@/lib/skills-map';
+import { HOLIDAY_PASS } from '@/lib/holiday-pass';
 import { COOP_OFFER } from '@/lib/coop-offer';
 import { PROGRAM_OFFER } from '@/lib/program-offer';
 import { db } from '@/lib/db';
@@ -279,7 +280,7 @@ export async function createMembershipCheckout(opts: {
         ...metaMatchToMetadata(opts.meta),
       },
     },
-    success_url: `${origin}/checkout/success?tier=member${applyTrial ? '&trial=1' : ''}${plan === 'monthly' ? '&plan=monthly' : ''}&session_id={CHECKOUT_SESSION_ID}`,
+    success_url: `${origin}/checkout/success?tier=member${applyTrial ? '&trial=1' : ''}${plan === 'monthly' ? '&plan=monthly' : ''}${applyTrial && coopPromo?.code === HOLIDAY_PASS.code ? '&pass=holiday' : ''}&session_id={CHECKOUT_SESSION_ID}`,
     // Black Friday buyers came from the offer page, so send them back there.
     cancel_url: applyBlackFriday ? `${origin}/black-friday?cancelled=1` : `${origin}/?cancelled=1#membership`,
     // Note: Stripe's `after_expiration.recovery` is NOT supported in

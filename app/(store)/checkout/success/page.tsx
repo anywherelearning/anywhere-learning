@@ -7,10 +7,12 @@ import SandboxTierCookie from '@/components/checkout/SandboxTierCookie';
 import SessionReadyLink from '@/components/checkout/SessionReadyLink';
 import {
   MEMBERSHIP_PRICE_FORMATTED,
+  FOUNDER_PRICE_USD,
   TRIAL_DAYS,
   MONTHLY_PRICE_USD,
   MONTHLY_PLAN_PRICE_MONTH,
 } from '@/lib/membership';
+import { HOLIDAY_PASS } from '@/lib/holiday-pass';
 import { getMembership } from '@/lib/membership-runtime';
 import { stripe } from '@/lib/stripe';
 import { getClerk } from '@/lib/member-provision';
@@ -37,6 +39,8 @@ interface PageProps {
     trial?: string;
     /** 'monthly' when the buyer picked the $15/month plan (annual otherwise). */
     plan?: string;
+    /** 'holiday' when the trial came from the holiday pass (14 days, $79 first year). */
+    pass?: string;
   }>;
 }
 
@@ -92,9 +96,12 @@ export default async function CheckoutSuccessPage({ searchParams }: PageProps) {
   const sp = await searchParams;
   const { isTrial, isMonthly, firstName, email, order } = await resolveContext(sp);
 
-  // The page renders moments after checkout completes, so "now + TRIAL_DAYS"
+  const holidayPass = isTrial && !isMonthly && sp.pass === 'holiday';
+  const trialDays = holidayPass ? HOLIDAY_PASS.trialDays : TRIAL_DAYS;
+
+  // The page renders moments after checkout completes, so "now + trialDays"
   // matches the Stripe trial end to the day without a session lookup.
-  const trialEndLabel = new Date(Date.now() + TRIAL_DAYS * 24 * 60 * 60 * 1000).toLocaleDateString(
+  const trialEndLabel = new Date(Date.now() + trialDays * 24 * 60 * 60 * 1000).toLocaleDateString(
     'en-US',
     { month: 'long', day: 'numeric' },
   );
@@ -107,8 +114,12 @@ export default async function CheckoutSuccessPage({ searchParams }: PageProps) {
   // Plan-aware framing: monthly buyers are outside the founder system, so
   // every "locked in for life" line is suppressed and the price reads
   // "$15/month" instead of the annual rate.
-  const founder = m.isFounderPhase && !isMonthly;
-  const priceLine = isMonthly ? MONTHLY_PLAN_PRICE_MONTH : m.priceYear;
+  const founder = (m.isFounderPhase || holidayPass) && !isMonthly;
+  const priceLine = isMonthly
+    ? MONTHLY_PLAN_PRICE_MONTH
+    : holidayPass
+      ? `$${HOLIDAY_PASS.priceUsd} for the first year, then $${FOUNDER_PRICE_USD}/year`
+      : m.priceYear;
 
   const content = {
         flourish: "You're in.",
@@ -118,7 +129,7 @@ export default async function CheckoutSuccessPage({ searchParams }: PageProps) {
         h1Greeting: firstName ? `You're in, ${firstName}.` : "You're in.",
         h1Suffix: 'Welcome to the family.',
         lead: isTrial
-          ? `Your ${TRIAL_DAYS}-day free trial is live and you weren't charged a cent today. Open and read every guide in your browser, as many as you like. Your membership starts ${trialEndLabel} at ${priceLine}${founder ? ', your founder rate, locked in for life' : ''}, when downloads unlock, or subscribe sooner anytime to start saving guides.`
+          ? `Your ${trialDays}-day free trial is live and you weren't charged a cent today. Open and read every guide in your browser, as many as you like. Your membership starts ${trialEndLabel} at ${priceLine}${founder ? ', your founder rate, locked in for life' : ''}, when downloads unlock, or subscribe sooner anytime to start saving guides.`
           : founder
             ? `Your founding member rate (${priceLine}, locked in for life) is active. Full library access is yours starting now. Below is everything you need to get started.`
             : `Your membership (${priceLine}) is active. Full library access is yours starting now. Below is everything you need to get started.`,
@@ -137,10 +148,12 @@ export default async function CheckoutSuccessPage({ searchParams }: PageProps) {
                 : 'Anywhere Learning Annual Membership',
               price: '$0.00 today',
               note: isMonthly
-                ? `Free for ${TRIAL_DAYS} days · Then $${MONTHLY_PRICE_USD}.00/month`
+                ? `Free for ${trialDays} days · Then $${MONTHLY_PRICE_USD}.00/month`
+                : holidayPass
+                  ? `Free for ${trialDays} days · Then $${HOLIDAY_PASS.priceUsd} for the first year, $${FOUNDER_PRICE_USD}/year after that, locked in for life`
                 : founder
-                  ? `Free for ${TRIAL_DAYS} days · Then ${MEMBERSHIP_PRICE_FORMATTED}/year, locked in for life`
-                  : `Free for ${TRIAL_DAYS} days · Then ${MEMBERSHIP_PRICE_FORMATTED}/year`,
+                  ? `Free for ${trialDays} days · Then ${MEMBERSHIP_PRICE_FORMATTED}/year, locked in for life`
+                  : `Free for ${trialDays} days · Then ${MEMBERSHIP_PRICE_FORMATTED}/year`,
               inboxItems: [
                 'A welcome note from Amelie (within an hour)',
                 `A heads-up email 3 days before your trial ends on ${trialEndLabel}`,

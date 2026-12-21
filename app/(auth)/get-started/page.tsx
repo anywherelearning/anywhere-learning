@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { MONTHLY_PLAN_PRICE_MONTH, TRIAL_DAYS } from '@/lib/membership';
+import { FOUNDER_PRICE_USD, MONTHLY_PLAN_PRICE_MONTH, TRIAL_DAYS } from '@/lib/membership';
+import { HOLIDAY_PASS, isHolidayPassCode } from '@/lib/holiday-pass';
 import { getMembership } from '@/lib/membership-runtime';
 
 /**
@@ -57,13 +58,19 @@ export default async function GetStartedPage({
     /* Clerk not configured */
   }
 
+  // The holiday pass carries a longer trial than the usual one.
+  const holidayPass = plan === 'annual' && !offer && isHolidayPassCode(code);
+  const trialDays = holidayPass ? HOLIDAY_PASS.trialDays : TRIAL_DAYS;
+
   const m = await getMembership();
   const priceLine =
     plan === 'monthly'
       ? MONTHLY_PLAN_PRICE_MONTH
-      : offer || code
-        ? 'your offer price for the first year'
-        : `${m.priceYear}${m.isFounderPhase ? ', your founder rate, locked in for life' : ''}`;
+      : holidayPass
+        ? `$${HOLIDAY_PASS.priceUsd} for the first year and $${FOUNDER_PRICE_USD}/year after that, your founder rate, locked in for life`
+        : offer || code
+          ? 'your offer price for the first year'
+          : `${m.priceYear}${m.isFounderPhase ? ', your founder rate, locked in for life' : ''}`;
   const error = sp.error ? ERRORS[sp.error] || ERRORS.unavailable : null;
   const signInHref = `/sign-in?redirect_url=${encodeURIComponent(`/start-trial?${query}`)}`;
 
@@ -75,20 +82,20 @@ export default async function GetStartedPage({
           <div className="max-lg:text-center max-lg:order-2">
             <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-forest-dark inline-flex items-center gap-2.5">
               <span className="w-[22px] h-px bg-forest inline-block" />
-              Start your free trial · Step 1 of 2
+              {holidayPass ? 'Your holiday pass' : 'Start your free trial'} · Step 1 of 2
             </p>
             <h2 className="mt-3 font-display text-[clamp(1.8rem,3.6vw,2.5rem)] leading-[1.08] tracking-tight text-balance">
               Two quick steps, and the library is{' '}
               <em className="not-italic italic text-forest">yours to explore.</em>
             </h2>
             <p className="mt-4 max-w-[440px] max-lg:mx-auto font-body text-[16.5px] leading-[1.6] text-gray-600">
-              {`Your email is all we need here. On the next step you add a card to start your ${TRIAL_DAYS}-day free trial: $0 today, then ${priceLine}. We email you 3 days before your trial ends, and you can cancel anytime from your account.`}
+              {`Your email is all we need here. On the next step you add a card to start your ${trialDays}-day free trial: $0 today, then ${priceLine}. We email you 3 days before your trial ends, and you can cancel anytime from your account.`}
             </p>
             <ul className="mt-7 max-w-[420px] max-lg:mx-auto flex flex-col gap-2.5 text-left max-lg:text-center">
               {[
                 'Step 1: your email (you are here)',
                 'Step 2: add your card, $0 charged today',
-                `Then your library opens, 120+ activities, yours for ${TRIAL_DAYS} days`,
+                `Then your library opens, 120+ activities, yours for ${trialDays} days`,
               ].map((item) => (
                 <li key={item} className="flex max-lg:justify-center items-start gap-2.5 text-[14.5px] text-gray-600">
                   <span className="flex-none mt-0.5 w-4 h-4 rounded-full bg-[#E6EBDF] text-forest-dark grid place-items-center text-[10px] font-bold" aria-hidden="true">
@@ -152,7 +159,7 @@ export default async function GetStartedPage({
                   <span aria-hidden="true">&rarr;</span>
                 </button>
                 <p className="mt-3 text-center text-[13px] text-gray-500">
-                  $0 today. We use your email for your account and trial reminders.
+                  {holidayPass ? `${trialDays} days free, $0 today.` : "$0 today."} We use your email for your account and trial reminders.
                 </p>
               </form>
 

@@ -7,17 +7,13 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server';
-
-const CODE = 'HOLIDAYPASS';
-const SOURCE = 'partner-elise';
-/** Same moment as the Stripe code's expiry: Wed Dec 23 2026, 8 AM UTC-6. */
-const ENDS_AT = new Date('2026-12-23T14:00:00Z');
+import { HOLIDAY_PASS } from '@/lib/holiday-pass';
 
 export async function GET(req: NextRequest) {
   const origin = (process.env.NEXT_PUBLIC_URL || req.nextUrl.origin).replace(/\/$/, '');
   const target =
-    Date.now() < ENDS_AT.getTime()
-      ? `/start-trial?plan=annual&code=${CODE}&source=${SOURCE}`
-      : `/?source=${SOURCE}#membership`;
+    Date.now() < HOLIDAY_PASS.endsAt.getTime()
+      ? `/start-trial?plan=annual&code=${HOLIDAY_PASS.code}&source=${HOLIDAY_PASS.source}`
+      : `/?source=${HOLIDAY_PASS.source}#membership`;
   return NextResponse.redirect(`${origin}${target}`, 303);
 }
