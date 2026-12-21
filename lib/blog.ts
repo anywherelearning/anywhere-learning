@@ -2416,7 +2416,7 @@ const posts: BlogPost[] = [
       { type: 'paragraph', text: 'My parents take games seriously. Cards after dinner became a nightly thing, and the competitiveness was real. The kids played more strategic games in that month than they had all year. Patience, planning, losing gracefully, winning without gloating. You can\u2019t teach those things with a lecture. You teach them across a table with people you love.' },
       { type: 'image', src: '/images/grandparents-trip-hike.jpeg', alt: 'Family hiking through a Costa Rica jungle, kids balancing on a fallen tree while Papi et Mamie pose below', caption: 'Jungle hiking in Costa Rica. Kids on the fallen tree, Papi et Mamie below.' },
       { type: 'heading', level: 3, text: 'Bird spotting with Mamie' },
-      { type: 'paragraph', text: 'My mom is a bird photography enthusiast; she\u2019s got a better camera and more patience than most professionals. She had the kids identifying toucans, macaws, and hummingbirds within days. She\u2019d share facts about migration patterns, how beaks are adapted for different foods, why certain birds only live in certain places. The kids started keeping a bird count. That\u2019s real biology, sparked by a grandmother who genuinely loves what she\u2019s sharing.' },
+      { type: 'paragraph', text: 'My mom is a bird photography enthusiast; she\u2019s got a better camera and more patience than most professionals. She had the kids identifying toucans, macaws, and hummingbirds within days. She\u2019d share facts about migration patterns, how beaks are adapted for different foods, why certain birds only live in certain places. The kids started keeping a bird count. That\u2019s real biology, sparked by a grandmother who genuinely loves what she\u2019s sharing. It\u2019s also why [photography](/blog/photography-for-kids) is part of our art curriculum this year.' },
       { type: 'heading', level: 3, text: 'Conversations over dinner' },
       { type: 'paragraph', text: 'This was the biggest one. My parents see the world differently than we do, not better or worse, just different. They grew up in a fully francophone Quebec. My kids are growing up bilingual, on the opposite side of the country. Those two realities bump into each other in the most interesting ways over dinner. Different opinions on independence, on risk, on what kids should know at what age. The kids got to hear adults they love and respect disagree thoughtfully with each other. That\u2019s a skill most adults don\u2019t even have.' },
 
@@ -6290,7 +6290,7 @@ const posts: BlogPost[] = [
       { type: 'paragraph', text: 'This post walks through how to start a nature journal with your kid this week, the three-prompt framework that keeps it scientifically grounded, and the real talk on how to actually maintain the habit beyond the first week of enthusiasm. (For the bigger picture of why this matters, our [nature-based learning guide](/guides/nature-based-learning) covers the research.)' },
 
       { type: 'heading', level: 2, text: 'What nature journaling actually is' },
-      { type: 'paragraph', text: 'A nature journal is a personal record of what a child notices outdoors. It can include drawings, written observations, questions, lists, measurements, pressed leaves, taped-in feathers, sketches of animal tracks, and weather notes. There is no single right format. Most journals end up being a hybrid of drawing and writing because that combination forces the observer to look more carefully than either alone.' },
+      { type: 'paragraph', text: 'A nature journal is a personal record of what a child notices outdoors. It can include drawings, written observations, questions, lists, measurements, pressed leaves, taped-in feathers, sketches of animal tracks, and weather notes. There is no single right format. Most journals end up being a hybrid of drawing and writing because that combination forces the observer to look more carefully than either alone. Photos can go in too, and a few simple [photography projects](/blog/photography-for-kids) teach the same kind of careful looking.' },
       { type: 'paragraph', text: 'What it is not: a craft project, a homework assignment, or an art portfolio. The moment a parent starts evaluating the drawings, journaling dies. The point is observation, not artistic output.' },
 
       { type: 'heading', level: 2, text: 'Why nature journaling builds real skills' },
@@ -6779,7 +6779,7 @@ const posts: BlogPost[] = [
         'House finch. Small, brown with streaky chests, males have red heads and chests. Eats seed at feeders constantly.',
         'Downy woodpecker. Small, black and white, with males having a tiny red patch on the back of their head. Drills on tree bark and metal poles.',
       ] },
-      { type: 'paragraph', text: 'Print this list, or better, have your kid quiz themselves with Merlin\'s photo gallery. Once they know these 10, they can identify the bird in the backyard about 70% of the time, which is the threshold where it starts to feel like a real skill.' },
+      { type: 'paragraph', text: 'Print this list, or better, have your kid quiz themselves with Merlin\'s photo gallery. Once they know these 10, they can identify the bird in the backyard about 70% of the time, which is the threshold where it starts to feel like a real skill. If they want to photograph the birds as well, these [photography projects for kids](/blog/photography-for-kids) include one for getting a sharp bird picture.' },
 
       { type: 'heading', level: 2, text: 'How to actually identify a bird' },
       { type: 'paragraph', text: 'Identifying a bird is not memorizing 900 species. It is asking a few questions in a specific order. Teach your kid to look for these in this sequence:' },
@@ -9825,7 +9825,7 @@ const posts: BlogPost[] = [
       { type: 'paragraph', text: 'An interview is speaking, listening and thinking on your feet at the same time. Writing good questions is the real skill: "Did you like it?" gets one word, while "What surprised you the most?" gets a story. The ads are persuasive writing in disguise: a product, an audience and a short time to convince them. And editing it all into one movie means planning the order, cutting what doesn’t work and making it flow, which is why [making videos](/blog/kids-making-videos-learning) is such good learning.' },
 
       { type: 'heading', level: 2, text: 'And this year: a camera' },
-      { type: 'paragraph', text: 'This winter, the kids started photography lessons, and we bought them a digital camera. They are learning to use it properly and to make a great photo, not just take one. A photo journal with one picture a day and a line about why they took it might be the next project on this list.' },
+      { type: 'paragraph', text: 'This winter, the kids started photography lessons, and we bought them a digital camera. They are learning to use it properly and to make a great photo, not just take one (here are the [photography projects for kids](/blog/photography-for-kids) we’re using). A photo journal with one picture a day and a line about why they took it might be the next project on this list.' },
 
       { type: 'heading', level: 2, text: 'How to make a travel journal project work' },
       { type: 'list', ordered: false, items: [
@@ -9986,6 +9986,120 @@ const posts: BlogPost[] = [
       ]},
     ],
     relatedSlugs: ['shark-tank-for-kids', 'allowance-vs-commission', 'financial-literacy-for-kids-by-age', 'teach-kids-about-money', 'community-impact-projects-for-kids', 'plan-a-party-math-kids'],
+  },
+  {
+    slug: 'photography-for-kids',
+    title: 'Photography for Kids: 10 Projects That Teach Them to See',
+    excerpt: 'Ten photography projects for kids ages 6 to 14 that work with a phone or any camera, what to teach before the settings, and what we’re learning as a family with one camera this winter.',
+    metaDescription: 'Photography for kids ages 6 to 14: 10 projects for a phone or any camera, what to teach first, how to fix blurry photos, and what to try at each age.',
+    hook: 'My kids kept asking for my phone to take photos. This year we got a real camera, and we’re learning together.',
+    category: 'creativity-maker',
+    pillarSlug: 'creativity-maker-activities',
+    publishedAt: '2026-12-21',
+    keywords: ['photography for kids', 'photography projects for kids', 'teach kids photography', 'photography activities for kids', 'camera for kids', 'rule of thirds for kids', 'photography lessons for kids', 'photo scavenger hunt for kids'],
+    readTimeMinutes: 9,
+    author: amelie,
+    recommendedProduct: 'mini-movie',
+    heroImage: '/images/photography-for-kids-hero.jpeg',
+    heroImageAlt: 'A person in a straw hat seen from behind, paddling a small wooden boat across bright blue water',
+    content: [
+      { type: 'summary', text: 'Photography for kids works best as a series of small projects with one thing to try each time. Learning to see comes first: one clear subject, a clean background, good light and a different angle. The camera settings can wait. Any phone or simple camera will do, and a lot of the learning happens afterwards, when a kid looks through their pictures, picks the best one and explains why.' },
+
+      { type: 'paragraph', text: 'Last winter, while we were traveling, my kids always wanted to take photos with my phone. Then my parents joined us in Costa Rica. My mom has a real camera and loves taking pictures, and the kids took pictures with her, [especially of the birds](/blog/grandparents-join-worldschool-trip).' },
+      { type: 'paragraph', text: 'So this year I bought a camera, and photography is now part of our art curriculum. I’m not a photographer, so we’re learning together. With the help of Claude, the AI, we put together a 16-lesson course around our camera and the places we’re staying this winter in Central America, and we work through it with one camera for all of us.' },
+      { type: 'paragraph', text: 'My kids took every photo in this post with that camera this winter. Here’s what we’re learning, and ten projects you can do with any camera or phone.' },
+
+      { type: 'heading', level: 2, text: 'Phone or camera?' },
+      { type: 'paragraph', text: 'A phone is fine to start. The projects below work with whatever you have, and an old phone with the notifications turned off makes a good first camera.' },
+      { type: 'paragraph', text: 'A separate camera has one real advantage: there’s nothing else on it. A kid who goes out with a camera is only taking photos.' },
+      { type: 'paragraph', text: 'Ours is a Nikon Coolpix P950, and I would buy it again. Its zoom is huge, so the kids can get close to a bird on a wire or to the moon. It’s also big and more camera than a beginner needs, so please don’t think you need one like it to begin.' },
+      { type: 'image', src: '/images/photography-kids-moon.jpeg', alt: 'A full golden moon with its craters and dark patches clearly visible against a black sky', caption: 'My son’s photo of the moon. This is what a big zoom is for.' },
+
+      { type: 'heading', level: 2, text: 'Teach them to see first' },
+      { type: 'paragraph', text: 'The best thing about our course is the order. The first lessons keep the camera on automatic, and the only job is deciding where to stand and what goes in the picture. These four ideas are enough for the first few weeks.' },
+      { type: 'list', ordered: true, items: [
+        'One clear subject. Before pressing the button, they finish this sentence: "This is a photo of..." If they can’t finish it, the person looking at the photo won’t know either.',
+        'Closer. Take the photo, take three big steps forward and take it again. Compare the two.',
+        'A clean background. Check the edges of the picture first. Is there a pole growing out of someone’s head?',
+        'A different height. Most of us take every photo standing up. Try one lying on the ground and one from the top of the stairs.',
+      ]},
+      { type: 'image', src: '/images/photography-kids-flower.jpeg', alt: 'A pale pink flower and three buds on a thin stem against a plain grey-blue background', caption: 'My son’s flower. There’s one subject and nothing behind it, so your eye goes straight to it.' },
+
+      { type: 'heading', level: 3, text: 'The rule of thirds, for kids' },
+      { type: 'paragraph', text: 'Imagine a tic-tac-toe board drawn over the picture. Instead of putting the subject in the middle square, put it on one of the lines, or where two lines cross. Most phones and cameras can show that grid on the screen.' },
+      { type: 'paragraph', text: 'It’s one of the main things the kids have learned so far, and once you know it, you see it everywhere. Look at my son’s photo of the boat at the top of this page, then at my daughter’s bird below. Neither one is in the middle.' },
+      { type: 'image', src: '/images/photography-kids-bird.jpeg', alt: 'A small bird with a yellow chest and a white stripe over its eye, perched on a wire at the right of the picture with dark green leaves behind', caption: 'My daughter’s photo. The bird is on the right and looking left, so there’s space in front of it. Cover the left half with your hand and see how the picture changes.' },
+
+      { type: 'heading', level: 2, text: '10 photography projects for kids' },
+
+      { type: 'heading', level: 3, text: '1. Good photo, bad photo' },
+      { type: 'paragraph', text: 'Choose a scene and take it twice: once as badly as you can on purpose, and once as well as you can. Making the bad one is the fun part, and to do it they have to know what makes a photo good, so ask them afterwards what they changed.' },
+
+      { type: 'heading', level: 3, text: '2. One object, ten ways' },
+      { type: 'paragraph', text: 'Pick one ordinary thing, like a spoon, a shoe or an orange, and take ten photos of it that are all different. The first few are easy. After that, the obvious ideas run out and they have to start really looking.' },
+
+      { type: 'heading', level: 3, text: '3. Fifteen shots each' },
+      { type: 'paragraph', text: 'Give each person 15 photos for the whole outing, then pass the camera on. It’s how our course handles sharing one camera, and it does something else too: when you only have 15, you think before you press the button.' },
+
+      { type: 'heading', level: 3, text: '4. Same spot, three times' },
+      { type: 'paragraph', text: 'Choose one place and photograph it in the morning, at noon and just before sunset, standing in the same spot each time. Put the three side by side. Where did the shadows go? Which one has the warmest colours? It’s an art project and a science lesson about the sun at the same time.' },
+
+      { type: 'heading', level: 3, text: '5. The texture hunt' },
+      { type: 'paragraph', text: 'My daughter is drawn to textures. Look for bark, rope, peeling paint, fruit skin or a wool sweater, and get close enough that the texture fills the whole picture. For an extra challenge, find a pattern with one thing that breaks it.' },
+      { type: 'image', src: '/images/photography-kids-cacao.jpeg', alt: 'Rough red, brown and orange cacao pods seen from above, arranged in a circle around a pile of cacao beans', caption: 'My daughter’s photo of cacao pods and beans, taken from above. The ridges and the colours fill the whole picture.' },
+
+      { type: 'heading', level: 3, text: '6. Shoot through something' },
+      { type: 'paragraph', text: 'This is another one of my daughter’s favourites. She likes to create effects by shooting through a hole. Try a gap in a fence, a cardboard tube, a leaf with a hole in it or the handle of a mug. What’s close to the lens goes blurry and makes a frame around the subject.' },
+
+      { type: 'heading', level: 3, text: '7. One sharp bird' },
+      { type: 'paragraph', text: 'My son goes for birds and close-ups. The goal here is a single picture of a bird, or any animal, that’s really sharp. It takes patience, because you have to go slowly, wait and accept that most tries won’t work. It goes well with [bird watching](/blog/bird-watching-with-kids), because once they have the photo, they can look up what it is.' },
+
+      { type: 'heading', level: 3, text: '8. Freeze it or blur it' },
+      { type: 'paragraph', text: 'Photograph water from a tap, a ball in the air or someone jumping. If your camera lets you choose the shutter speed, try 1/1000 of a second, then 1/30. The first freezes the movement and the second blurs it. It’s a very good reason to care which fraction is bigger.' },
+
+      { type: 'heading', level: 3, text: '9. A story in five photos' },
+      { type: 'paragraph', text: 'Tell a story with five pictures and no words: a wide one to show where we are, one of who or what it’s about, two close-ups of details, and one where something happens. Then show it to someone who wasn’t there and ask them to tell the story back. If they get lost, which photo was missing?' },
+      { type: 'product-callout', slug: 'mini-movie', pinned: true, context: 'If your kid likes telling a story with pictures, Mini Movie is the next step. They plan it shot by shot with wide, medium and close-up shots, film it or make it in stop-motion, and hold a premiere.' },
+
+      { type: 'heading', level: 3, text: '10. The exhibition' },
+      { type: 'paragraph', text: 'Each kid picks their ten best photos, then narrows it down to five. They give each one a title and write a sentence on why it works. Then you hang them up or show them on a screen and invite people to look.' },
+      { type: 'paragraph', text: 'Everyone who comes gives two stars and a wish: two things that work, and one thing to try next time. If they want real prints, let them compare sizes and prices and work out what the show will cost.' },
+
+      { type: 'heading', level: 2, text: 'Picking the best one is part of the lesson' },
+      { type: 'paragraph', text: 'In our course, every outing ends the same way. Each person chooses their three best photos and says why in one sentence. It takes about ten minutes.' },
+      { type: 'paragraph', text: '"Because I like it" is a fine first answer. You can follow it with "What do you see first?" and "What would you change if we went back?" If your kid likes numbers, let them keep score. Three keepers out of 60 photos is 5 percent. Try it again next month and see if it moves.' },
+
+      { type: 'heading', level: 2, text: 'What’s still hard for us: getting it sharp' },
+      { type: 'paragraph', text: 'We still find it hard to get a good focus. It’s easy to think a photo is fine on the little screen, and then see it bigger and notice it’s blurry. If that happens at your house too, these are the things to work on.' },
+      { type: 'list', ordered: false, items: [
+        'Press the button halfway and wait for the camera to focus, then press it the rest of the way.',
+        'Hold still. Lean on a wall, tuck your elbows in, or rest the camera on something.',
+        'Zoom less, or walk closer. The more you zoom, the more every little wobble shows.',
+        'Use a faster shutter speed if your camera lets you, especially when you’re zoomed in or the subject is moving.',
+        'Take several. One of them is often sharper than the rest.',
+      ]},
+
+      { type: 'heading', level: 2, text: 'What to try at each age' },
+      { type: 'paragraph', text: 'Ages 6 to 8. Keep the camera on automatic and give them one idea per outing. Good photo, bad photo, one object ten ways and the texture hunt are good first projects. Put the strap around their neck and let them hold the camera themselves.' },
+      { type: 'paragraph', text: 'Ages 9 to 11. Add the choosing and the writing. The five-photo story, the 15-shot limit and the rule of thirds all work well at this age, and they can keep a notebook with their three picks from each outing.' },
+      { type: 'paragraph', text: 'Ages 12 to 14. Give them more control. They can learn what shutter speed does, try to get one sharp bird, and run the exhibition from choosing the photos to pricing the prints.' },
+
+      { type: 'heading', level: 2, text: 'Two rules before they go out' },
+      { type: 'paragraph', text: 'Ask before you take a photo of someone, and accept a no with a smile. This matters even more when you’re traveling, where many people would rather not be in a visitor’s pictures. If someone is far away or seen from behind, so that nobody could recognize them, it’s a different kind of picture, and it’s still worth talking about.' },
+      { type: 'paragraph', text: 'Ask a parent before posting anything online. A friend’s face, a house number or a school sign should stay off the internet.' },
+      { type: 'paragraph', text: 'If your kid wants to do something with all those photos, they fit right into a [travel journal](/blog/travel-journal-ideas-for-kids) or a [nature journal](/blog/nature-journaling-for-kids).' },
+      { type: 'paragraph', text: 'If you want projects like these ready to go, with steps, examples and levels for different ages, that is what the Anywhere Learning membership is for: 120+ real-world activities for ages 6 to 14, including a mini movie, a mini magazine and a tour of your own town.' },
+
+      { type: 'faq', items: [
+        { question: 'What age can a child start photography?', answer: 'Around 6, with help. Keep the camera on automatic and give them one simple idea per outing, like getting closer or finding a texture. By 9 or 10, many kids can use light, angles and the rule of thirds on purpose.' },
+        { question: 'What is the best first camera for a kid?', answer: 'The one you already have. An old phone or a simple digital camera is enough to learn how to choose a subject, get closer and use light. If they are still excited about it after a few months, that is a good time to look at a better camera.' },
+        { question: 'How do I teach my child photography if I am not a photographer?', answer: 'Learn it together. Start with one clear subject, three steps closer, a clean background and a different height. After each outing, everyone picks their three best photos and says why. You can learn camera settings later, one at a time.' },
+        { question: 'What are easy photography projects for kids?', answer: 'Taking a good and a bad photo of the same thing, photographing one object ten different ways, hunting for textures, and telling a story in five photos. They all work with a phone and take less than an hour.' },
+        { question: 'Why are my kid’s photos blurry?', answer: 'Usually the camera moved, the subject moved, or the camera focused on the wrong thing. Have them press the button halfway to focus first, lean on something steady, and zoom less. In low light, blur is much more likely, so go outside or stand near a window.' },
+        { question: 'What do kids learn from photography?', answer: 'They learn to look closely, make choices, explain their thinking and tell a story. There is math in the shutter speeds and the grid, science in the light, and writing in the titles and captions.' },
+      ]},
+    ],
+    relatedSlugs: ['travel-journal-ideas-for-kids', 'kids-making-videos-learning', 'raise-creative-kids', 'bird-watching-with-kids', 'nature-journaling-for-kids', 'grandparents-join-worldschool-trip'],
   },
   {
 
