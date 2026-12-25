@@ -8,8 +8,7 @@ import { addToWeek, weekSlugs } from '@/lib/week';
 import type { Effort } from '@/lib/activity-effort';
 import { CategoryIcon, FOCI, TIMES, hexToRgba, minsLabel } from '@/lib/activity-visuals';
 import { childAge, type Child } from '@/lib/member-profile';
-import { avatarFor } from '@/lib/kid-roadmap';
-import { ExplorerHead } from '@/components/account/ExplorerAvatar';
+import LearningMatch from '@/components/account/LearningMatch';
 
 function childLabel(c: Child, i: number) {
   return c.name.trim() || `Child ${i + 1}`;
@@ -19,19 +18,22 @@ export default function PlannerModal({
   activities,
   children,
   initialKids,
+  initialMode = 'browse',
   onClose,
   onSeeWeek,
 }: {
   activities: PlanActivity[];
   children: Child[];
   initialKids?: number[];
+  initialMode?: 'browse' | 'learning';
   onClose: () => void;
   onSeeWeek: () => void;
 }) {
   const [phase, setPhase] = useState<'ask' | 'results'>('ask');
-  const [answerKids, setAnswerKids] = useState<number[]>(
-    initialKids && initialKids.length ? initialKids : children.map((_, i) => i),
-  );
+  // Two ways in: by time and mood, or by the concept a kid is working on.
+  const [mode, setMode] = useState<'browse' | 'learning'>(initialMode);
+  // Always opened from a kid's own pop-up, so we never ask who it's for.
+  const answerKids = initialKids?.length ? initialKids : children.map((_, i) => i);
   const [time, setTime] = useState<Effort>('Quick');
   const [focus, setFocus] = useState<string>('screen');
   const [hero, setHero] = useState<PlanActivity | null>(null);
@@ -46,16 +48,6 @@ export default function PlannerModal({
   }, [activities]);
 
   const focusOpt = FOCI.find((f) => f.id === focus)!;
-  const multi = children.length > 1;
-
-  function toggleKid(i: number) {
-    setAnswerKids((prev) => {
-      const has = prev.includes(i);
-      let next = has ? prev.filter((x) => x !== i) : [...prev, i];
-      if (next.length === 0) next = [i];
-      return next;
-    });
-  }
 
   function compute() {
     const ages = answerKids
@@ -98,6 +90,8 @@ export default function PlannerModal({
     setAdded((prev) => new Set(prev).add(a.slug));
   }
 
+  const kidIds = answerKids.map((i) => children[i]?.id ?? childLabel(children[i], i));
+  const kidAges = answerKids.map((i) => childAge(children[i])).filter((a): a is number => a != null);
   const kidNames = answerKids.map((i) => childLabel(children[i], i));
   const forLabel =
     kidNames.length === 1
@@ -140,7 +134,7 @@ export default function PlannerModal({
           {/* header */}
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: 14, marginBottom: 14 }}>
             <div>
-              <div style={eyebrow}>Add to their own list</div>
+              <div style={eyebrow}>For {forLabel}</div>
               <h2 style={display(28)}>
                 {phase === 'results' ? "Here's where we'd start" : "Let's find a good fit"}
               </h2>
@@ -152,47 +146,49 @@ export default function PlannerModal({
 
           {phase === 'ask' ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 15 }}>
-              {multi && (
-                <div>
-                  <div style={qLabel}>Who is it for?</div>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 9 }}>
-                    {children.map((c, i) => {
-                      const sel = answerKids.includes(i);
-                      return (
-                        <button
-                          key={i}
-                          onClick={() => toggleKid(i)}
-                          style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: 8,
-                            padding: '8px 14px 8px 8px',
-                            borderRadius: 9999,
-                            cursor: 'pointer',
-                            fontSize: 14,
-                            fontWeight: 600,
-                            transition: 'all 160ms cubic-bezier(0.22,1,0.36,1)',
-                            background: sel ? 'rgba(88,129,87,0.09)' : '#fffdf9',
-                            color: sel ? '#2f4a2e' : '#54524b',
-                            border: `1.5px solid ${sel ? '#588157' : 'rgba(61,92,59,0.16)'}`,
-                          }}
-                        >
-                          {(() => {
-                            const av = avatarFor(c.id ?? childLabel(c, i));
-                            return av ? (
-                              <span style={{ ...avatar(i), background: '#eef1e9', overflow: 'hidden' }}><ExplorerHead avatar={av} size={28} /></span>
-                            ) : (
-                              <span style={avatar(i)}>{childLabel(c, i).charAt(0)}</span>
-                            );
-                          })()}
-                          {childLabel(c, i)}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
+              <div style={{ display: 'flex', gap: 4, padding: 4, borderRadius: 14, background: '#f0eadd' }}>
+                {([
+                  ['browse', 'By time and mood'],
+                  ['learning', "Match what they're learning"],
+                ] as const).map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={mode === id}
+                    onClick={() => setMode(id)}
+                    style={{
+                      flex: id === 'learning' ? 1.35 : 1,
+                      padding: '10px 8px',
+                      borderRadius: 11,
+                      border: 'none',
+                      cursor: 'pointer',
+                      fontSize: 13.5,
+                      fontWeight: 600,
+                      lineHeight: 1.25,
+                      background: mode === id ? '#fffdf9' : 'transparent',
+                      color: mode === id ? '#2f4a2e' : '#6b675d',
+                      boxShadow: mode === id ? '0 2px 6px -2px rgba(70,55,30,0.35)' : 'none',
+                    }}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
 
+              {mode === 'learning' ? (
+                <LearningMatch
+                  key={kidIds.join()}
+                  activities={activities}
+                  kidIds={kidIds}
+                  ages={kidAges}
+                  forLabel={forLabel}
+                  added={added}
+                  onAdd={add}
+                  onClose={onClose}
+                  onSeeWeek={onSeeWeek}
+                />
+              ) : (
+              <>
               <div>
                 <div style={qLabel}>How much time do you have?</div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
@@ -264,6 +260,8 @@ export default function PlannerModal({
                 Show me a few ideas
                 <Stroke d="M5 12h14M13 6l6 6-6 6" size={17} sw={1.8} />
               </button>
+              </>
+              )}
             </div>
           ) : (
             <div className="al-fade" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -401,21 +399,6 @@ export default function PlannerModal({
     </div>
   );
 
-  function avatar(i: number): React.CSSProperties {
-    const colors = ['#C97B5C', '#588157', '#B6748A', '#6b8e6b', '#8b7355', '#b5803e'];
-    return {
-      width: 28,
-      height: 28,
-      borderRadius: '50%',
-      display: 'inline-flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      fontSize: 13,
-      fontWeight: 700,
-      color: '#faf9f6',
-      background: colors[i % colors.length],
-    };
-  }
 }
 
 function AddButton({

@@ -4,15 +4,22 @@
  * The reader's "We did it!" button. Logs the activity as finished for the
  * family (or one kid, when there are several and the parent picks), exactly
  * like reaching a stop on the Home trail: a completion per kid, the activity
- * cleared from any trail queue, and the Library's done mark.
+ * cleared from any trail queue, and the Library's done mark. Then it offers a
+ * photo and the next stop, so finishing one leads somewhere.
  */
 
-import { useEffect, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import AfterDone from '@/components/account/AfterDone';
 import { loadProfile, type Child } from '@/lib/member-profile';
 import { recordCompletion } from '@/lib/completions';
-import { removeItem, FAMILY_TARGET } from '@/lib/week';
+import { loadWeek, removeItem, FAMILY_TARGET } from '@/lib/week';
 import { markDone } from '@/lib/account-status';
+import { nextStop, type StopActivity } from '@/lib/next-stop';
+import { clearPassed } from '@/lib/plan-engine';
+
+/** The activities the trail can choose from, given once by GuideReader. */
+export const TrailActivities = createContext<StopActivity[]>([]);
 
 function childLabel(c: Child, i: number) {
   return c.name?.trim() || `Child ${i + 1}`;
@@ -21,7 +28,8 @@ function childLabel(c: Child, i: number) {
 export default function WeDidIt({ slug }: { slug: string }) {
   const [kids, setKids] = useState<{ id: string; name: string }[]>([]);
   const [open, setOpen] = useState(false);
-  const [done, setDone] = useState<string | null>(null);
+  const [done, setDone] = useState<{ label: string; kidIds: string[]; next: StopActivity | null } | null>(null);
+  const activities = useContext(TrailActivities);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -40,13 +48,19 @@ export default function WeDidIt({ slug }: { slug: string }) {
     removeItem(slug, FAMILY_TARGET);
     markDone(slug);
     setOpen(false);
-    setDone(label);
+    const children = loadProfile()?.children ?? [];
+    const at = Math.max(0, children.findIndex((c, i) => (c.id ?? childLabel(c, i)) === who[0]?.id));
+    const stop = () => nextStop({ children, kidId: who[0]?.id ?? '', kid: children[at], items: loadWeek(), activities });
+    clearPassed(stop().scope); // same as Home: earlier swap-aways can come back
+    const nextSlug = stop().slug;
+    setDone({ label, kidIds: who.map((k) => k.id), next: activities.find((a) => a.slug === nextSlug) ?? null });
   }
 
   if (done) {
     return (
-      <div className="rd-done" role="status">
-        <strong>✓ Done{done ? `, ${done}` : ''}!</strong>
+      <div className="rd-done" style={{ gridColumn: '1 / -1', gap: 10 }}>
+        <strong role="status">✓ Done{done.label ? `, ${done.label}` : ''}!</strong>
+        <AfterDone slug={slug} kidIds={done.kidIds} next={done.next} />
         <Link href="/account/home">See it on the trail →</Link>
       </div>
     );

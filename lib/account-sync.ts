@@ -24,6 +24,8 @@ const KEYS = {
   customSkills: 'al_custom_skills_v1',
   recordCover: 'al_record_cover_v1',
   photoFrames: 'al_photo_frames_v1',
+  // What each kid is working on ("Match what they're learning" in the planner)
+  learningMatch: 'al_learning_match_v1',
 } as const;
 
 export type AccountState = Partial<Record<keyof typeof KEYS, unknown>>;

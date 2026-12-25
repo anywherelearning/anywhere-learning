@@ -4,6 +4,9 @@ import { useState, useMemo, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import TrialCapModal from '@/components/account/TrialCapModal';
 import AddToWeekButton from '@/components/account/AddToWeekButton';
+import { recommendOrder } from '@/lib/recommend';
+import { loadLearning } from '@/lib/learning-match';
+import { childAge, loadProfile } from '@/lib/member-profile';
 import FirstRunRedirect from '@/components/account/FirstRunRedirect';
 import HeroScene from '@/components/account/HeroScene';
 import { TERRITORIES, territoriesForSlug } from '@/lib/roadmap';
@@ -125,7 +128,10 @@ function loadState(): PersistedState {
 function saveState(state: PersistedState) {
   if (typeof window === 'undefined') return;
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    // Keep whatever else lives under this key (lib/account-status saves the
+    // "done" marks here), so saving one for later never wipes them.
+    const rest = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...rest, ...state }));
     notifyLocalChanged();
   } catch {
     /* ignore quota errors */
@@ -141,6 +147,7 @@ export default function AccountDashboard({
   downloadCap,
 }: Props) {
   const [doneSet, setDoneSet] = useState<Set<string>>(new Set()); // completed on the trail
+  const [fit, setFit] = useState<{ names: string[]; ages: number[]; learning: string[] }>({ names: [], ages: [], learning: [] });
   const [pinned, setPinned] = useState<Record<string, boolean>>({});
   const [savedAdded, setSavedAdded] = useState<string | null>(null); // "added to trail" flash
   const [capModalOpen, setCapModalOpen] = useState(!!initialCapModal);
@@ -170,7 +177,15 @@ export default function AccountDashboard({
     setPinned(s.pinned);
     // "Done" mirrors the trail: an activity the family completed shows as done
     // here. Read-only — you finish activities on the trail, not in the library.
-    setDoneSet(new Set(completionLog().map((l) => l.slug)));
+    const done = new Set(completionLog().map((l) => l.slug));
+    setDoneSet(done);
+    const kids = loadProfile()?.children ?? [];
+    const learning = loadLearning();
+    setFit({
+      names: kids.map((k) => k.name.trim()).filter(Boolean),
+      ages: kids.map((k) => childAge(k)).filter((a): a is number => a != null),
+      learning: Object.values(learning.byKid).map((k) => k.concept),
+    });
   }, []);
 
   // Persist pins — but skip the initial render so we don't overwrite stored
@@ -210,10 +225,16 @@ export default function AccountDashboard({
     return activities.filter((a) => pinned[a.slug]).slice(0, 6);
   }, [activities, pinned]);
 
+  // "Recommended" is picked for this family (lib/recommend).
+  const recommended = useMemo(
+    () => recommendOrder(activities, { ages: fit.ages, done: doneSet, learning: fit.learning }),
+    [activities, fit, doneSet],
+  );
+
   // Filtered list
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    let list = activities.filter((a) => {
+    let list = (sort === 'recommended' ? recommended : activities).filter((a) => {
       if (q && !a.title.toLowerCase().includes(q) && !a.excerpt.toLowerCase().includes(q)) {
         return false;
       }
@@ -236,7 +257,7 @@ export default function AccountDashboard({
       list = [...list].reverse();
     }
     return list;
-  }, [activities, query, trackFilter, ageFilter, statusFilter, sort, doneSet, pinned]);
+  }, [activities, recommended, query, trackFilter, ageFilter, statusFilter, sort, doneSet, pinned]);
 
   // Reset to page 1 whenever the filtered set changes (filters, sort, search).
   useEffect(() => {
@@ -513,6 +534,11 @@ export default function AccountDashboard({
               {filtered.length === 0
                 ? 'No activities match'
                 : `Showing ${(currentPage - 1) * PAGE_SIZE + 1}–${Math.min(currentPage * PAGE_SIZE, filtered.length)} of ${filtered.length}`}
+              {sort === 'recommended' && fit.ages.length > 0 && filtered.length > 0 && (
+                <span className="block text-[12.5px] text-forest-dark">
+                  Best next ones first{fit.names.length ? ` for ${new Intl.ListFormat('en-US').format(fit.names)}` : ''}: ages, what you&apos;ve done{fit.learning.length > 0 ? ", what they're learning" : ''}
+                </span>
+              )}
             </p>
             <select
               value={sort}
@@ -632,12 +658,22 @@ export default function AccountDashboard({
                         target="_blank"
                         rel="noopener noreferrer"
                         prefetch={false}
-                        className="inline-flex items-center gap-1.5 bg-forest text-cream font-body font-semibold text-[13px] py-2 px-4 rounded-[10px] no-underline hover:bg-forest-dark transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 bg-forest text-cream font-body font-semibold text-[13px] py-2 px-3 sm:px-4 rounded-[10px] no-underline hover:bg-forest-dark transition-colors whitespace-nowrap"
                         aria-label={`Open ${a.title}`}
                       >
                         Open <span aria-hidden="true">&rarr;</span>
                       </Link>
                       {effortFor(a.slug) && <AddToWeekButton slug={a.slug} title={a.title} variant="text" />}
+                      <button
+                        type="button"
+                        onClick={() => togglePin(a.slug)}
+                        aria-pressed={isPinned}
+                        aria-label={isPinned ? `Remove ${a.title} from Saved` : `Save ${a.title} for later`}
+                        className={`tap inline-flex items-center gap-1 bg-transparent border-0 p-0 cursor-pointer font-body font-semibold text-[12.5px] whitespace-nowrap transition-colors ${isPinned ? 'text-[#8a6420]' : 'text-gray-500 hover:text-forest-dark'}`}
+                      >
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill={isPinned ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth={isPinned ? '1' : '1.8'} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 2l2 6 6 1-5 4 2 7-5-4-5 4 2-7-5-4 6-1z" /></svg>
+                        {isPinned ? 'Saved' : <span>Save<span className="hidden sm:inline"> for later</span></span>}
+                      </button>
                       <div className="flex items-center gap-1">
                         <a
                           href={downloadHref}
@@ -648,16 +684,6 @@ export default function AccountDashboard({
                         >
                           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" /></svg>
                         </a>
-                        <button
-                          type="button"
-                          onClick={() => togglePin(a.slug)}
-                          aria-label={isPinned ? `Remove ${a.title} from Saved` : `Save ${a.title} for later`}
-                          aria-pressed={isPinned}
-                          title={isPinned ? 'Saved, click to remove' : 'Save for later'}
-                          className={`w-8 h-8 rounded-lg grid place-items-center cursor-pointer border-0 bg-transparent transition-colors hover:bg-[rgba(58,44,23,0.06)] ${isPinned ? 'text-[#b8862f]' : 'text-gray-500 hover:text-forest-dark'}`}
-                        >
-                          <svg width="15" height="15" viewBox="0 0 24 24" fill={isPinned ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth={isPinned ? '1' : '1.7'} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 2l2 6 6 1-5 4 2 7-5-4-5 4 2-7-5-4 6-1z" /></svg>
-                        </button>
                       </div>
                     </div>
                   </div>
@@ -765,7 +791,7 @@ export default function AccountDashboard({
         .lib-row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px 14px;padding:16px;align-items:start;transition:background .15s}
         .lib-row:hover{background:rgba(88,129,87,.04)}
         .lib-cover{width:64px}
-        .lib-actions{grid-column:1 / -1;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+        .lib-actions{grid-column:1 / -1;display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap}
         @media (min-width:640px){
           .lib-row{grid-template-columns:76px minmax(0,1fr) auto;gap:18px;padding:16px 18px;align-items:center}
           .lib-cover{width:76px}

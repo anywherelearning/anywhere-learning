@@ -19,6 +19,7 @@
     "db:create-school-invoices": "npx tsx scripts/create-school-invoices-table.ts",
     "db:create-program-enrollments": "npx tsx scripts/create-program-enrollments-table.ts",
     "stats:downloads": "npx tsx scripts/download-stats.ts",
+    "stats:learning": "npx tsx scripts/learning-match-stats.ts",
     "ads:report": "npx tsx scripts/meta-ads-report.ts",
     "stripe:sync": "node --env-file=.env.local node_modules/.bin/tsx scripts/create-stripe-products.ts",
     "blob:upload-free-guide": "node --env-file=.env.local node_modules/.bin/tsx scripts/upload-free-guide.ts",

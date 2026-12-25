@@ -8,6 +8,7 @@
 import { getFallbackProducts } from './fallback-products';
 import { CATEGORY_LABELS } from './categories';
 import { EFFORT_BY_SLUG } from './activity-effort';
+import { memberExcerpt } from './member-copy';
 import { parseAgeRange, type PlanActivity } from './weekly-plan';
 
 // Per-category accent colors (mirrors the dashboard / shop TRACKS map).
@@ -33,7 +34,7 @@ export function getPlanActivities(): PlanActivity[] {
     out.push({
       slug: p.slug,
       title: p.name,
-      excerpt: p.shortDescription,
+      excerpt: memberExcerpt(p.shortDescription),
       description: p.description,
       imageUrl: p.imageUrl ?? null,
       category: p.category,

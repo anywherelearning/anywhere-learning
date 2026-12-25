@@ -9,11 +9,23 @@
 import { useEffect, useState } from 'react';
 import PdfViewer from '@/components/account/PdfViewer';
 import StepReader from '@/components/account/StepReader';
+import { TrailActivities } from '@/components/account/ReaderActions';
 import type { GuideContent } from '@/lib/guide-content';
+import type { StopActivity } from '@/lib/next-stop';
 
-type Props = React.ComponentProps<typeof PdfViewer> & { guide: GuideContent | null };
+type Props = React.ComponentProps<typeof PdfViewer> & { guide: GuideContent | null; trailActivities?: StopActivity[] };
 
-export default function GuideReader({ guide, ...pdfProps }: Props) {
+const NONE: StopActivity[] = [];
+
+export default function GuideReader({ trailActivities, ...props }: Props) {
+  return (
+    <TrailActivities.Provider value={trailActivities ?? NONE}>
+      <Reader {...props} />
+    </TrailActivities.Provider>
+  );
+}
+
+function Reader({ guide, ...pdfProps }: Omit<Props, 'trailActivities'>) {
   const [mode, setMode] = useState<'steps' | 'pdf' | null>(guide ? null : 'pdf');
 
   useEffect(() => {

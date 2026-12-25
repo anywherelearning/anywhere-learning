@@ -5,7 +5,8 @@
  * Vercel Blob URL — the in-app viewer fetches from here and renders pages to
  * canvas. Authorization mirrors the download endpoint's view rules:
  *   member/trial → any activity, guest/signed-out → 403/401 JSON (this
- *   endpoint is XHR-only).
+ *   endpoint is XHR-only). A trial past its daily openings gets a 429; the
+ *   viewer page shows the friendly version before it ever gets here.
  *
  * A determined user can still capture bytes from the network tab; the goal
  * is removing the one-click "download" button the native PDF viewer offers,
@@ -16,7 +17,7 @@ import { NextRequest, NextResponse, after } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { getAccessContextForClerkId } from '@/lib/access';
 import { getActivityBlobUrl } from '@/lib/activity-blob-urls';
-import { logActivityEvent } from '@/lib/activity-events';
+import { getTrialViewAllowance, logActivityEvent } from '@/lib/activity-events';
 import { relaxedLimiter, checkRateLimit } from '@/lib/rate-limit';
 
 export async function GET(
@@ -49,7 +50,11 @@ export async function GET(
     return NextResponse.json({ error: 'Activity not found' }, { status: 404 });
   }
 
-  // One row per reader open. Views are never capped; this is for the stats
+  if (access.tier === 'trial' && !(await getTrialViewAllowance(access.userId, slug)).allowed) {
+    return NextResponse.json({ error: 'Daily trial limit reached' }, { status: 429 });
+  }
+
+  // One row per reader open. Member views are never capped; this is for the stats
   // (what people actually read) and so a bulk-download run shows up next to
   // normal use in scripts/download-stats.ts.
   const ipAddress = req.headers.get('x-forwarded-for');
@@ -105,6 +110,10 @@ export async function POST(
     return NextResponse.json({ error: 'Membership required' }, { status: 403 });
   }
   if (!getActivityBlobUrl(slug)) return NextResponse.json({ error: 'Activity not found' }, { status: 404 });
+
+  if (access.tier === 'trial' && !(await getTrialViewAllowance(access.userId, slug)).allowed) {
+    return NextResponse.json({ error: 'Daily trial limit reached' }, { status: 429 });
+  }
 
   const ipAddress = req.headers.get('x-forwarded-for');
   const { userId, tier } = access;

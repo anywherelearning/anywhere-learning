@@ -158,8 +158,8 @@ export default function TrialCapModal({
           Downloads come with <span style={{ color: '#588157' }}>membership.</span>
         </h2>
         <p className="mt-3 font-body text-[14.5px] leading-[1.6] text-gray-600">
-          During your free trial you can open and read every guide in your browser, as
-          much as you like. To save guides as PDFs, start your membership, it&apos;s the
+          During your free trial you can open and read any guide in
+          your browser. To save guides as PDFs, start your membership, it&apos;s the
           same {priceLabel}{isFounder ? ' founder rate' : ''} that begins
           {endLabel ? ` on ${endLabel}` : ' when your trial ends'} anyway.
           {isMonthlyPlan &&

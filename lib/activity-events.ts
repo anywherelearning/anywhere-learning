@@ -6,7 +6,8 @@
  * cap reads the same table: a member may download DOWNLOAD_CAP_PER_WINDOW
  * distinct guides (MONTHLY_DOWNLOAD_CAP_PER_WINDOW on the monthly plan) in any
  * rolling DOWNLOAD_CAP_WINDOW_DAYS window. Viewing is
- * never capped, and re-downloading a guide already taken inside the window is
+ * never capped for members (trials: TRIAL_DAILY_GUIDE_CAP different guides a
+ * day), and re-downloading a guide already taken inside the window is
  * free (it does not use another slot).
  *
  * Fails OPEN: if the database is unreachable the download is allowed. A
@@ -17,7 +18,7 @@
 import { and, eq, gt, sql } from 'drizzle-orm';
 import { db } from '@/lib/db';
 import { activityEvents, users } from '@/lib/db/schema';
-import { DOWNLOAD_CAP_PER_WINDOW, DOWNLOAD_CAP_WINDOW_DAYS } from '@/lib/membership';
+import { DOWNLOAD_CAP_PER_WINDOW, DOWNLOAD_CAP_WINDOW_DAYS, TRIAL_DAILY_GUIDE_CAP } from '@/lib/membership';
 
 export type ActivityEventKind = 'view' | 'download';
 
@@ -107,6 +108,48 @@ export async function getDownloadAllowance(
       alreadyDownloaded: false,
       resetsAt: null,
     };
+  }
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export interface TrialViewAllowance {
+  allowed: boolean;
+  /** When the oldest opening leaves the 24-hour window. */
+  resetsAt: Date | null;
+}
+
+/** Pure decision for the trial's daily openings. `rows` is one entry per guide
+ *  opened in the last 24 hours, with its earliest opening in that window. */
+export function computeTrialViewAllowance(rows: WindowRow[], slug: string): TrialViewAllowance {
+  // The Skills Map is one free reference in three formats, never counted.
+  const guides = rows.filter((r) => !r.slug.startsWith('skills-map'));
+  const open = slug.startsWith('skills-map') || guides.some((r) => r.slug === slug) || guides.length < TRIAL_DAILY_GUIDE_CAP;
+  if (open) return { allowed: true, resetsAt: null };
+  return { allowed: false, resetsAt: new Date(Math.min(...guides.map((r) => r.firstAt.getTime())) + DAY_MS) };
+}
+
+/** May this trial member open this guide now? Fails open like the download cap. */
+export async function getTrialViewAllowance(userId: string, slug: string): Promise<TrialViewAllowance> {
+  try {
+    const rows = await db
+      .select({
+        slug: activityEvents.slug,
+        firstAt: sql<Date>`min(${activityEvents.createdAt})`.mapWith((v) => new Date(v)),
+      })
+      .from(activityEvents)
+      .where(
+        and(
+          eq(activityEvents.userId, userId),
+          eq(activityEvents.kind, 'view'),
+          gt(activityEvents.createdAt, new Date(Date.now() - DAY_MS)),
+        ),
+      )
+      .groupBy(activityEvents.slug);
+    return computeTrialViewAllowance(rows, slug);
+  } catch (err) {
+    console.error('[activity-events] getTrialViewAllowance failed, allowing:', err);
+    return { allowed: true, resetsAt: null };
   }
 }
 

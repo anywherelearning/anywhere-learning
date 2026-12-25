@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { memberExcerpt } from '@/lib/member-copy';
 import { getFallbackProducts } from '@/lib/fallback-products';
 import { CATEGORY_LABELS } from '@/lib/categories';
 import { downloadCapForPlan, IS_FOUNDER_PHASE, MEMBERSHIP_PRICE_YEAR, MONTHLY_PLAN_PRICE_MONTH } from '@/lib/membership';
@@ -126,7 +127,7 @@ export default async function AccountPage({
       return {
         slug: p.slug,
         title: p.name,
-        excerpt: p.shortDescription,
+        excerpt: memberExcerpt(p.shortDescription),
         category: p.category,
         categoryLabel: CATEGORY_LABELS[p.category] || p.category,
         trackColor: theme.color,

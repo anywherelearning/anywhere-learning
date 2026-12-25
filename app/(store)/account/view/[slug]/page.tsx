@@ -4,8 +4,10 @@ import { getFallbackProducts } from '@/lib/fallback-products';
 import { IS_FOUNDER_PHASE, MEMBERSHIP_PRICE_YEAR, MONTHLY_PLAN_PRICE_MONTH } from '@/lib/membership';
 import { planForPriceId } from '@/lib/stripe-prices';
 import { trialPriceLabel } from '@/lib/offer-price';
+import TrialDayLimit from '@/components/account/TrialDayLimit';
 import GuideReader from '@/components/account/GuideReader';
 import { loadGuideContent } from '@/lib/guide-content';
+import { getPlanActivities } from '@/lib/plan-activities';
 
 export const metadata: Metadata = {
   title: 'Activity Guide',
@@ -51,6 +53,7 @@ export default async function ActivityViewPage({
   let trialEndsAt: string | null = null;
   let isMonthlyPlan = false;
   let trialSubId: string | null = null;
+  let trialLimit: { resetsAt: Date | null } | null = null;
   try {
     const { getAccessContextForClerkId } = await import('@/lib/access');
     const access = await getAccessContextForClerkId(userId);
@@ -58,11 +61,18 @@ export default async function ActivityViewPage({
     trialEndsAt = access.trialEndsAt?.toISOString() ?? null;
     isMonthlyPlan = planForPriceId(access.stripePriceId) === 'monthly';
     if (tier === 'trial') trialSubId = access.stripeSubscriptionId ?? null;
+    if (tier === 'trial' && access.userId) {
+      const { getTrialViewAllowance } = await import('@/lib/activity-events');
+      const allowance = await getTrialViewAllowance(access.userId, slug);
+      if (!allowance.allowed) trialLimit = allowance;
+    }
   } catch {
     /* fall through to the guest redirect below */
   }
 
   if (tier === 'guest') redirect('/#membership');
+
+  if (trialLimit) return <TrialDayLimit resetsAt={trialLimit.resetsAt} />;
 
   const product = getFallbackProducts().find((p) => p.slug === slug);
   const title = product?.name || SKILLS_MAP_TITLES[slug] || 'Activity Guide';
@@ -72,9 +82,15 @@ export default async function ActivityViewPage({
     isMonthlyPlan ? MEMBERSHIP_PRICE_YEAR : trialPriceLabel(trialSubId, MEMBERSHIP_PRICE_YEAR),
   ]);
 
+  // Just enough for "We did it!" to name the next stop on the trail.
+  const trailActivities = getPlanActivities().map(({ slug, title, imageUrl, category, ageMin, ageMax, effort }) => ({
+    slug, title, imageUrl, category, ageMin, ageMax, effort,
+  }));
+
   return (
     <GuideReader
       guide={guide}
+      trailActivities={trailActivities}
       slug={slug}
       title={title}
       tier={tier}

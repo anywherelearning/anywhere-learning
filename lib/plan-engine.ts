@@ -26,7 +26,18 @@ export interface NextPick {
   slug: string;
   territorySlug: string;
   territoryName: string;
+  /** One of the easy first activities (see STARTERS), not the rotation's pick. */
+  starter?: boolean;
 }
+
+/**
+ * The first stops for a new family: under an hour, hands-on, next to nothing to
+ * get ready. The plain rotation opened on Media & Info Check, a screen activity,
+ * and most new families stopped there (Dec 2026 audit). After STARTER_COUNT
+ * finished activities the least-covered-first rotation takes over.
+ */
+export const STARTERS = ['directions-challenge', 'camouflage-challenge', 'two-minute-story', 'land-art-challenges', 'outdoor-movement-challenge-cards'];
+export const STARTER_COUNT = 3;
 
 /** Which Skills Map territory a given activity slug belongs to (first match). */
 export function territoryOf(slug: string): { slug: string; name: string } | null {
@@ -51,7 +62,7 @@ export function nextForKid(opts: {
   passed: Set<string>;
   skips: Record<string, number>;
   nudge?: string | null;
-  activities: PlanActivity[];
+  activities: Pick<PlanActivity, 'slug' | 'category' | 'ageMin' | 'ageMax' | 'effort'>[];
   /** Family prefs: only rotate through these territories (default all). */
   enabledTerritories?: Set<string>;
   /** Family prefs: only pick these effort lengths (default all). */
@@ -61,8 +72,8 @@ export function nextForKid(opts: {
   const { age } = opts;
   const excludeDone = opts.recentDone ?? opts.doneSlugs;
   const doneAt = opts.doneAt;
-  const ageOK = (a: PlanActivity) => age == null || (age >= a.ageMin && age <= a.ageMax);
-  const effortOK = (a: PlanActivity) => !opts.enabledEfforts || opts.enabledEfforts.has(a.effort);
+  const ageOK = (a: { ageMin: number; ageMax: number }) => age == null || (age >= a.ageMin && age <= a.ageMax);
+  const effortOK = (a: { effort: Effort }) => !opts.enabledEfforts || opts.enabledEfforts.has(a.effort);
   // Eligible = right age/effort and not skipped. Recency is applied separately.
   const eligible = (slug: string) => {
     if (opts.passed.has(slug)) return false;
@@ -101,6 +112,17 @@ export function nextForKid(opts: {
   if (opts.nudge) {
     const n = ranked.find((x) => x.t.slug === opts.nudge && x.fresh);
     if (n) return pick(n);
+  }
+  // A family just starting out gets an easy one first. Skipping its area or
+  // asking for a different one moves on to the next starter, then the rotation.
+  if (opts.doneSlugs.size < STARTER_COUNT) {
+    for (const slug of STARTERS) {
+      if (excludeDone.has(slug) || !eligible(slug)) continue;
+      const home = territoryOf(slug);
+      if (!home || (opts.skips[home.slug] ?? 0) > 0) continue;
+      if (opts.enabledTerritories && !opts.enabledTerritories.has(home.slug)) continue;
+      return { slug, territorySlug: home.slug, territoryName: home.name, starter: true };
+    }
   }
   // Areas that still have something new come first; only once every area is
   // fully explored does the trail bring back the oldest finished activities.

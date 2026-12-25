@@ -129,7 +129,7 @@ export default async function CheckoutSuccessPage({ searchParams }: PageProps) {
         h1Greeting: firstName ? `You're in, ${firstName}.` : "You're in.",
         h1Suffix: 'Welcome to the family.',
         lead: isTrial
-          ? `Your ${trialDays}-day free trial is live and you weren't charged a cent today. Open and read every guide in your browser, as many as you like. Your membership starts ${trialEndLabel} at ${priceLine}${founder ? ', your founder rate, locked in for life' : ''}, when downloads unlock, or subscribe sooner anytime to start saving guides.`
+          ? `Your ${trialDays}-day free trial is live and you weren't charged a cent today. Open and read any guide in your browser. Your membership starts ${trialEndLabel} at ${priceLine}${founder ? ', your founder rate, locked in for life' : ''}, when downloads unlock, or subscribe sooner anytime to start saving guides.`
           : founder
             ? `Your founding member rate (${priceLine}, locked in for life) is active. Full library access is yours starting now. Below is everything you need to get started.`
             : `Your membership (${priceLine}) is active. Full library access is yours starting now. Below is everything you need to get started.`,

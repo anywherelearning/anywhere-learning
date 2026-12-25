@@ -31,7 +31,6 @@ const DEFAULT_TIME_EST: Record<Effort, { days: number; hours: number }> = {
   Project: { days: 3, hours: 6 },
 };
 const TIME_OVERRIDE_KEY = 'al_time_override_v1';
-const PHOTOS_KEY = 'al_work_photos_v1';
 const CUSTOM_SKILLS_KEY = 'al_custom_skills_v1';
 
 // Every activity's skills: the OCR-derived canonical set when we have it, else
@@ -75,40 +74,6 @@ function loadOverrides(): Record<string, { days: number; hours: number }> {
   }
 }
 
-function loadPhotos(): Record<string, string[]> {
-  if (typeof window === 'undefined') return {};
-  try {
-    return JSON.parse(localStorage.getItem(PHOTOS_KEY) || '{}');
-  } catch {
-    return {};
-  }
-}
-/** Downscale an uploaded image to keep localStorage small; returns a JPEG data URL. */
-function resizeImage(file: File, max = 700): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const img = new Image();
-      img.onload = () => {
-        const scale = Math.min(1, max / Math.max(img.width, img.height));
-        const w = Math.round(img.width * scale);
-        const h = Math.round(img.height * scale);
-        const canvas = document.createElement('canvas');
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return reject(new Error('no canvas'));
-        ctx.drawImage(img, 0, 0, w, h);
-        resolve(canvas.toDataURL('image/jpeg', 0.62));
-      };
-      img.onerror = reject;
-      img.src = reader.result as string;
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
-
 /** First one or two sentences of a description, for a concise portfolio line. */
 function briefly(text: string): string {
   const parts = text.match(/[^.!?]+[.!?]+/g) ?? [text];
@@ -117,6 +82,9 @@ function briefly(text: string): string {
   return out;
 }
 import type { PlanActivity } from '@/lib/weekly-plan';
+import { PHOTOS_KEY, loadPhotos, resizeImage } from '@/lib/work-photos';
+import { nextStop } from '@/lib/next-stop';
+import { loadWeek } from '@/lib/week';
 import { useEffect } from 'react';
 
 function childLabel(c: Child, i: number) {
@@ -402,6 +370,10 @@ export default function LearningRecord({
       return next;
     });
   }
+  // Nothing finished yet: show what an entry looks like and where to start,
+  // instead of a page of zeros.
+  const firstTime = !preview && !completionLog().some((c) => c.child === kidId);
+  const upNextSlug = firstTime ? nextStop({ children, kidId, kid, items: loadWeek(), activities }).slug : undefined;
   const genDate = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
   const cats = [...catUniverse.entries()]
     .map(([slug, meta]) => ({ slug, ...meta, n: record.catCount[slug] ?? 0 }))
@@ -499,7 +471,7 @@ export default function LearningRecord({
               <button key={c.id ?? i} type="button" onClick={() => setKidIdx(i)} aria-pressed={i === kidIdx} style={chip(i === kidIdx)}>{childLabel(c, i)}</button>
             ))}
             {/* Time range — one dropdown with presets + a custom range */}
-            <div ref={rangeRef} style={{ position: 'relative', marginLeft: children.length > 1 ? 6 : 0 }}>
+            <div ref={rangeRef} style={{ position: 'relative', marginLeft: children.length > 1 ? 6 : 0, display: firstTime ? 'none' : undefined }}>
               <button
                 type="button"
                 onClick={() => setRangeOpen((o) => !o)}
@@ -536,11 +508,12 @@ export default function LearningRecord({
                 </div>
               )}
             </div>
-            <button type="button" onClick={() => setPrintOpen(true)} className="hover:brightness-95" style={{ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 18px', borderRadius: 999, fontSize: 14, fontWeight: 700, color: '#faf9f6', background: '#588157', border: 'none', cursor: 'pointer', whiteSpace: 'nowrap' }}>
+            <button type="button" onClick={() => setPrintOpen(true)} className="hover:brightness-95" style={{ marginLeft: 'auto', display: firstTime ? 'none' : 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 18px', borderRadius: 999, fontSize: 14, fontWeight: 700, color: '#faf9f6', background: '#588157', border: 'none', cursor: 'pointer', whiteSpace: 'nowrap' }}>
               <PrintIcon /> Print the portfolio
             </button>
           </div>
 
+          {firstTime ? <FirstTime kidName={kidName} example={bySlug.get('directions-challenge')} next={upNextSlug ? bySlug.get(upNextSlug) : undefined} /> : (<>
           {/* stat tiles */}
           <div className="lr-stats">
             {stats.map((m, i) => (
@@ -570,7 +543,7 @@ export default function LearningRecord({
           <h2 style={{ ...plate, fontSize: 'clamp(24px,3.4vw,32px)', margin: '44px 0 16px' }}>What {kidName} did</h2>
           {record.rows.length === 0 ? (
             <p style={{ fontSize: 14.5, color: 'var(--am-muted)', margin: 0, padding: '22px 20px', background: '#fffdf8', borderRadius: 14, boxShadow: PAPER, lineHeight: 1.55 }}>
-              Nothing here yet{range !== 'all' ? ' for these dates' : ''}. When {kidName} finishes an activity, mark it done in the Library and it shows up here with the date.
+              Nothing here yet{range !== 'all' ? ' for these dates' : ''}. When {kidName} finishes an activity, tap "We did it!" on the trail or in the guide and it shows up here with the date.
             </p>
           ) : (
             <>
@@ -707,6 +680,7 @@ export default function LearningRecord({
               )}
             </>
           )}
+          </>)}
 
           <p style={{ fontSize: 12, color: 'var(--am-muted)', lineHeight: 1.55, margin: '44px 0 0', maxWidth: '80ch' }}>
             The printed portfolio is designed to support common homeschool portfolio requirements (a dated log of educational activities and progress across skill areas). Requirements vary by state; check your state&apos;s rules and, where required, have a qualified evaluator review it.
@@ -993,6 +967,54 @@ function chip(sel: boolean): React.CSSProperties {
     border: `1.5px solid ${sel ? '#588157' : 'rgba(61,92,59,0.2)'}`,
   };
 }
+/** The Record before anything is finished: one sample entry and the way in. */
+function FirstTime({ kidName, example, next }: { kidName: string; example?: PlanActivity; next?: PlanActivity }) {
+  return (
+    <section className="lr-first">
+      <style>{`
+        .lr-first{display:grid;gap:clamp(24px,4vw,48px);align-items:center}
+        @media (min-width:760px){.lr-first{grid-template-columns:minmax(0,1fr) minmax(0,340px)}}
+        .lr-first ol{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+        .lr-first li{display:flex;gap:12px;font-size:15px;line-height:1.5;color:var(--am-ink)}
+        .lr-first li span{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#e6ecdf;color:#3d5c3b;font-size:13px;font-weight:700}
+        .lr-first-cta{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:12px 20px;border-radius:12px;background:#588157;color:#faf9f6;font-size:15px;font-weight:700;text-decoration:none}
+        .lr-first-cta:hover{background:#3d5c3b}
+      `}</style>
+      <div>
+        <h2 style={{ ...plate, fontSize: 'clamp(24px,3.4vw,32px)', lineHeight: 1.1, margin: 0 }}>{kidName}&apos;s first entry is one activity away.</h2>
+        <ol>
+          <li><span>1</span>Do an activity together.</li>
+          <li><span>2</span>Tap &quot;We did it!&quot; on the trail or in the guide. The date, the time it took and the skills fill in on their own.</li>
+          <li><span>3</span>Add a photo of the work if you like, and print the whole record whenever you need it.</li>
+        </ol>
+        <a href="/account/home" className="lr-first-cta">
+          {next ? `Next stop: ${next.title}` : 'Go to the trail'} <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+      {example && (
+        <figure style={{ margin: 0 }}>
+          <figcaption style={{ ...mono, fontSize: 11, fontWeight: 700, color: 'var(--am-trail)', marginBottom: 10 }}>Example entry</figcaption>
+          <div style={{ background: '#fffdf8', borderRadius: 14, boxShadow: PAPER, transform: 'rotate(-0.6deg)', overflow: 'hidden' }}>
+            {example.imageUrl && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <span style={{ position: 'relative', display: 'block', aspectRatio: '4 / 3', overflow: 'hidden' }}><img src={example.imageUrl} alt="" style={{ position: 'absolute', width: '155%', maxWidth: 'none', left: '-27.5%', top: '-87%' }} /></span>
+            )}
+            <div style={{ padding: '14px 16px 16px' }}>
+              <h3 style={{ fontSize: 15, fontWeight: 700, margin: 0 }}>{example.title}</h3>
+              <div style={{ fontSize: 12.5, color: 'var(--am-muted)', marginTop: 4 }}>The date you did it · about {Math.round(DEFAULT_TIME_EST[example.effort].hours * 60)} minutes</div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginTop: 10 }}>
+                {baseSkills(example.slug).slice(0, 5).map((s) => (
+                  <span key={s} style={{ fontSize: 11.5, fontWeight: 600, color: '#3d5c3b', background: '#e6ecdf', padding: '3px 9px', borderRadius: 999 }}>{s}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </figure>
+      )}
+    </section>
+  );
+}
+
 const photoX: React.CSSProperties = { position: 'absolute', top: 8, right: 8, width: 24, height: 24, borderRadius: '50%', border: 'none', background: 'rgba(0,0,0,0.55)', color: '#fff', cursor: 'pointer', fontSize: 15, lineHeight: '22px', padding: 0 };
 const preparedInput: React.CSSProperties = { fontSize: 13.5, padding: '9px 11px', borderRadius: 9, border: '1px solid rgba(61,92,59,0.2)', background: '#fffdf9', color: '#2b2a26', width: '100%', minWidth: 0 };
 const dateRow: React.CSSProperties = { display: 'flex', alignItems: 'center', gap: 8 };

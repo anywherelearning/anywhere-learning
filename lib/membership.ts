@@ -75,7 +75,7 @@ export type MembershipPlan = 'annual' | 'monthly';
 
 // ─── DOWNLOAD CAP ───────────────────────────────────────────
 // Members may download this many DISTINCT guides per rolling window. Viewing
-// in the in-app reader is never capped, and re-downloading a guide already
+// in the in-app reader is never capped for members, and re-downloading a guide already
 // taken inside the window is free. 20 is about five a week, still far above
 // real use (no member has saved more than 3 in a month as of Oct 30 2026),
 // while capping a pay-then-refund grab at a sixth of the library. Enforced server-side in
@@ -88,6 +88,14 @@ export const DOWNLOAD_CAP_WINDOW_DAYS = 30;
 // trial upgraded, 10 guides saved, cancelled the same day). Reading stays
 // unlimited on both plans; the gap is the reason to switch to yearly.
 export const MONTHLY_DOWNLOAD_CAP_PER_WINDOW = 5;
+
+// ─── TRIAL DAILY OPENINGS ───────────────────────────────────
+// A free trial may open this many DIFFERENT guides in any 24 hours (opening one
+// again is free). It only stops bulk copying: one trial opened 92 guides in a
+// day in Dec 2026 and cancelled, while the busiest real family opened 20.
+// Paying members have no limit. Enforced in app/api/view/activity/[slug] and
+// app/(store)/account/view/[slug] via lib/activity-events.
+export const TRIAL_DAILY_GUIDE_CAP = 25;
 
 /** Distinct-guide download cap for a plan. Grants and annual get the full cap. */
 export function downloadCapForPlan(plan: MembershipPlan): number {

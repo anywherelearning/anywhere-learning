@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import LegalLayout, { type LegalSection } from '@/components/legal/LegalLayout';
-import { DOWNLOAD_CAP_PER_WINDOW, DOWNLOAD_CAP_WINDOW_DAYS, MONTHLY_DOWNLOAD_CAP_PER_WINDOW } from '@/lib/membership';
+import { DOWNLOAD_CAP_PER_WINDOW, DOWNLOAD_CAP_WINDOW_DAYS, MONTHLY_DOWNLOAD_CAP_PER_WINDOW, TRIAL_DAILY_GUIDE_CAP } from '@/lib/membership';
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
@@ -53,7 +53,7 @@ const sections: LegalSection[] = [
         <p className="mb-3.5">When you join the Anywhere Learning membership, you agree to the following:</p>
         <ol className="list-decimal pl-6 space-y-2.5 marker:text-[#C97B5C] marker:font-display marker:italic">
           <li>
-            <strong className="text-ink font-semibold">Free trial.</strong>{' '}New members start with a <Em>7-day free trial.</Em>{' '}A payment card is required to start, but you are charged $0 during the trial. During the trial you can open and read every guide in your browser. Downloading guides as PDFs is a membership benefit and is not available during the trial; you can start your membership anytime to unlock downloads. Unless you cancel before the trial ends, your membership starts automatically and your card is charged the rate for the plan you chose (yearly or monthly). We email you 3 days before your trial ends. Cancel anytime during the trial from your account settings: you keep reading access through the end of your 7 days and you will not be charged. One free trial per customer.
+            <strong className="text-ink font-semibold">Free trial.</strong>{' '}New members start with a <Em>7-day free trial.</Em>{' '}A payment card is required to start, but you are charged $0 during the trial. During the trial you can open and read any guide in your browser, up to {TRIAL_DAILY_GUIDE_CAP}{' '}different guides a day. Downloading guides as PDFs is a membership benefit and is not available during the trial; you can start your membership anytime to unlock downloads. Unless you cancel before the trial ends, your membership starts automatically and your card is charged the rate for the plan you chose (yearly or monthly). We email you 3 days before your trial ends. Cancel anytime during the trial from your account settings: you keep reading access through the end of your 7 days and you will not be charged. One free trial per customer.
           </li>
           <li>
             <strong className="text-ink font-semibold">Billing.</strong>{' '}The membership is available on two plans. The <Em>yearly plan</Em>{' '}is charged once per year, and the <Em>monthly plan</Em>{' '}is charged $15 once per month, in each case starting the day your free trial ends (or the day you join, if no trial applies).

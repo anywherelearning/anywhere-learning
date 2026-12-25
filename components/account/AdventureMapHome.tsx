@@ -21,7 +21,7 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { loadProfile, childAge, DEMO_KIDS, type Child } from '@/lib/member-profile';
+import { loadProfile, DEMO_KIDS, type Child } from '@/lib/member-profile';
 import { loadWeek, removeItem, FAMILY_TARGET, type WeekItem } from '@/lib/week';
 import { markDone as markDoneStatus } from '@/lib/account-status';
 import { recordCompletion, completionLog } from '@/lib/completions';
@@ -31,10 +31,11 @@ import { ExplorerFigure, ExplorerHead } from '@/components/account/ExplorerAvata
 import ExplorerBuilder from '@/components/account/ExplorerBuilder';
 import KidsSetup from '@/components/account/KidsSetup';
 import PlannerModal from '@/components/account/PlannerModal';
-import { avatarFor, saveAvatar, nudgeFor, walkMode, type KidAvatar } from '@/lib/kid-roadmap';
+import { avatarFor, saveAvatar, nudgeFor, type KidAvatar } from '@/lib/kid-roadmap';
 import { activeQuest, earnedMedals, writeChallenge, clearChallenge, type MonthChallengeEntry } from '@/lib/month-challenge';
-import { nextForKid, territoryOf, engineFor, skipTerritory, passActivity, clearPassed } from '@/lib/plan-engine';
-import { loadPrefs } from '@/lib/plan-prefs';
+import { territoryOf, skipTerritory, passActivity, clearPassed } from '@/lib/plan-engine';
+import { nextStop } from '@/lib/next-stop';
+import AfterDone from '@/components/account/AfterDone';
 import { hexToRgba, minsLabel } from '@/lib/activity-visuals';
 import { areaMetaForSlug, TERRITORIES } from '@/lib/roadmap';
 import type { PlanActivity } from '@/lib/weekly-plan';
@@ -161,14 +162,9 @@ function blurbFor(a?: PlanActivity): string {
   if (!src) return '';
   const m = src.match(/^.*?[.!?](\s|$)/);
   const sentence = (m ? m[0] : src).trim();
-  // Fits two lines on the card? Keep the whole sentence.
-  if (sentence.length <= 104) return sentence;
-  // Too long: end it early at the last clause (comma) or word before ~100 chars,
-  // then close cleanly with a period — never trailing "…".
-  const cut = sentence.slice(0, 100);
-  const comma = cut.lastIndexOf(',');
-  const end = comma > 55 ? comma : cut.lastIndexOf(' ');
-  return sentence.slice(0, end > 0 ? end : 100).replace(/[\s,;:—-]+$/, '') + '.';
+  // Fits the card's three lines? Keep the whole sentence; otherwise use the
+  // short description, which always reads as a complete line. Never cut one.
+  return sentence.length <= 150 ? sentence : a?.excerpt ?? sentence;
 }
 
 // ── monthly-challenge keepsake medal (earned by finishing a family challenge) ──
@@ -224,6 +220,7 @@ export default function AdventureMapHome({
   const [menuView, setMenuView] = useState<'main' | 'backpack' | 'builder' | 'plan'>('main');
   const [planOpen, setPlanOpen] = useState(false); // the "Add activities" picker
   const [planForKid, setPlanForKid] = useState<number | undefined>(undefined);
+  const [planMode, setPlanMode] = useState<'browse' | 'learning'>('browse');
   const [doneKeys, setDoneKeys] = useState<Set<string>>(new Set()); // in-flight "Done" veils
   const [quest, setQuest] = useState<MonthChallengeEntry | null>(null); // this month's accepted challenge
   const [medals, setMedals] = useState<MonthChallengeEntry[]>([]); // finished monthly challenges
@@ -319,10 +316,13 @@ export default function AdventureMapHome({
   // The next stop on the shared trail is always the Skills Map engine's pick;
   // a kid's own added activities are extra (gear only), tracked separately.
   void rev; // engine reads localStorage; rev forces recompute after skip/swap
-  const prefs = loadPrefs();
-  const enabledTerritories = new Set(prefs.territories);
-  const enabledEfforts = new Set(prefs.efforts);
-  const family = preview ? true : (walkMode() ?? 'family') === 'family'; // one shared trail (default) vs per-kid
+  const allLogs = preview ? DEMO_LOG : completionLog();
+  // The MAIN trail is always the "together" activity the engine picks: a kid's
+  // own added activities never hijack it; they only earn that kid extra gear.
+  // A "whole family" pick added from the Library queues onto the shared trail as
+  // a manual next-stop that overrides the engine until it's completed.
+  const stop = nextStop({ children, kidId: cid, kid: c, items, activities, demoLog: preview ? DEMO_LOG : undefined });
+  const { family, scope: engineScope, doneSlugs, enabledTerritories, familyPick, enginePick, slug: nextSlug } = stop;
   const sideBySide = family && children.length > 1;
   const familyName = (() => {
     const ns = children.map((kd, ki) => childLabel(kd, ki));
@@ -330,32 +330,6 @@ export default function AdventureMapHome({
     if (ns.length === 2) return `${ns[0]} & ${ns[1]}`;
     return `${ns.slice(0, -1).join(', ')} & ${ns[ns.length - 1]}`;
   })();
-  const engineScope = family ? 'family' : cid;
-  const allLogs = preview ? DEMO_LOG : completionLog();
-  // family: the shared trail's engine sees the whole family's history (so a
-  // solo activity by one kid won't be offered to everyone); individual: just
-  // this kid. doneSlugs (lifetime) ranks territory coverage; recentDone (last
-  // year) is what's actually excluded, so activities resurface after a year.
-  const scopedLogs = family ? allLogs : allLogs.filter((l) => l.child === cid);
-  const doneSlugs = new Set(scopedLogs.map((l) => l.slug));
-  const yearCutoff = Date.now() - 365 * 86400000;
-  const recentDone = new Set(scopedLogs.filter((l) => Date.parse(l.at) >= yearCutoff).map((l) => l.slug));
-  const doneAt = new Map<string, number>();
-  scopedLogs.forEach((l) => {
-    const t = Date.parse(l.at);
-    if (!Number.isNaN(t) && t > (doneAt.get(l.slug) ?? 0)) doneAt.set(l.slug, t);
-  });
-  // family: fit the youngest kid so everyone can join; individual: this kid
-  const familyAges = children.map((kd) => childAge(kd)).filter((a): a is number => a != null);
-  const engineAge = family ? (familyAges.length ? Math.min(...familyAges) : null) : childAge(c);
-  const eng = engineFor(engineScope);
-  // The MAIN trail is always the "together" activity the engine picks — a kid's
-  // own added activities never hijack it; they only earn that kid extra gear.
-  // A "whole family" pick added from the Library queues onto the shared trail as
-  // a manual next-stop that overrides the engine until it's completed.
-  const familyPick = family ? items.find((it) => it.child === FAMILY_TARGET && bySlug.has(it.slug)) : undefined;
-  const enginePick = nextForKid({ age: engineAge, doneSlugs, recentDone, doneAt, passed: eng.passed, skips: eng.skips, nudge: nudgeFor(engineScope), activities, enabledTerritories, enabledEfforts });
-  const nextSlug = familyPick?.slug ?? enginePick?.slug;
   const nextAct = nextSlug ? bySlug.get(nextSlug) : undefined;
   const nextTerritorySlug = familyPick ? territoryOf(familyPick.slug)?.slug : enginePick?.territorySlug;
   const isEnginePick = !familyPick && !!enginePick;
@@ -366,6 +340,7 @@ export default function AdventureMapHome({
     if (familyPick) return 'You added this one from the Library';
     const terr = TERRITORIES.find((t) => t.slug === nextTerritorySlug);
     if (!terr) return null;
+    if (enginePick?.starter) return doneSlugs.size === 0 ? 'A good first one: quick, and almost nothing to get ready' : 'Another quick one, almost nothing to get ready';
     if (nudgeFor(engineScope) === terr.slug) return `You pointed the trail toward ${terr.name}`;
     // Only claim "least explored" when it's true. The engine also weighs skips,
     // so after "Skip this area" the next pick often isn't the least-done area.
@@ -412,6 +387,9 @@ export default function AdventureMapHome({
   const px = (x: number) => `${mox + x * ms}px`;
   const py = (y: number) => `${moy + y * ms}px`;
   const k = total % PER_LEG;
+  // Keep every explorer on the map: near an edge, slide the group back in.
+  const groupHalf = ((family && children.length > 1 ? 118 + (children.length - 1) * 100 - children.length * 16 : 118) * ms) / 2 + 12;
+  const tokenLeft = `${Math.max(groupHalf, Math.min(mapSize.w - groupHalf, mox + legPoints[k][0] * ms))}px`;
   const trailFinds = pack.slice(Math.max(0, pack.length - k));
   const tokenPt = legPoints[k];
 
@@ -463,8 +441,9 @@ export default function AdventureMapHome({
   }
 
   // ─── plan management, folded into the explorer pop-up (no separate page) ───
-  function openPlanner(kidIndex: number) {
+  function openPlanner(kidIndex: number, mode: 'browse' | 'learning' = 'browse') {
     setPlanForKid(kidIndex);
+    setPlanMode(mode);
     setPlanOpen(true);
   }
   function closePlanner() {
@@ -509,6 +488,23 @@ export default function AdventureMapHome({
     setRev((r) => r + 1);
   }
 
+  // On the sky on a computer; under the next stop on a phone, where the map is short.
+  function basecampChip(extra: string) {
+    if (!basecamp || preview) return null;
+    return (
+      <a className={`am-basecamp am-rise ${extra}`} href="/account/this-month#basecamp">
+        <span className="am-quest-flag" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round"><path d="M3 20h18M6 20l6-12 6 12M12 8V4" /></svg>
+        </span>
+        <span style={{ minWidth: 0, flex: 1 }}>
+          <span className="am-quest-kicker">Next Basecamp · Live with Amelie</span>
+          <span className="am-quest-title">{basecamp.dayLabel} · {basecamp.timeLabel}</span>
+        </span>
+        <span aria-hidden="true" style={{ flexShrink: 0, fontWeight: 700 }}>&rarr;</span>
+      </a>
+    );
+  }
+
   function openMenu(_e: React.MouseEvent, kidId: string, ki: number, name: string) {
     setSel(ki);
     setMenuView('main');
@@ -542,6 +538,7 @@ export default function AdventureMapHome({
         .am-link{font-family:var(--font-catalog),monospace;font-size:12px;color:var(--am-muted);text-decoration:none}
         .am-quest{display:flex;align-items:center;gap:11px;margin:0 6px 12px;padding:10px 15px;border-radius:15px;color:#fff;background:linear-gradient(145deg,#d9ac52,#c0873f 60%,#a86f2c);box-shadow:0 18px 36px -22px rgba(150,100,25,.75)}
         .am-basecamp{display:flex;align-items:center;gap:11px;margin:0 6px 12px;padding:10px 15px;border-radius:15px;color:#F6F1E4;text-decoration:none;background:linear-gradient(145deg,#2F5D4A,#1C3B2E);box-shadow:0 18px 36px -22px rgba(28,59,46,.75);transition:transform .15s}
+        .am-basecamp-below{display:none}
         .am-basecamp:hover{transform:translateY(-1px)}
         .am-basecamp .am-quest-kicker{color:#E8C99A}
         .am-quest-flag{flex-shrink:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.22)}
@@ -560,7 +557,7 @@ export default function AdventureMapHome({
         .am-link:hover{color:var(--am-flag)}
         .am-frame{position:relative;overflow:hidden}
         .am-map{position:relative;width:100%;height:max(520px,calc(100vh - 55px))}
-        @media (max-width:760px){.am-map{height:calc(100vw * 1.52)}.am-hud{max-width:calc(100% - 28px)}.am-hud .am-h1{font-size:30px}}
+        @media (max-width:760px){.am-map{height:calc(100vw * 1.2 + var(--chips,0) * 62px)}.am-hud .am-basecamp{display:none}.am-basecamp-below{display:flex!important;margin:0!important;border-radius:0!important;box-shadow:none!important}.am-hud{max-width:calc(100% - 28px)}.am-hud .am-h1{font-size:30px}}
         .am-svg{position:absolute;inset:0;width:100%;height:100%}
         .am-grain{position:absolute;inset:0;width:100%;height:100%;opacity:.10;mix-blend-mode:soft-light;pointer-events:none}
         .am-vignette{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 140px rgba(50,40,20,.16)}
@@ -592,7 +589,7 @@ export default function AdventureMapHome({
         .am-next-glow{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(208,104,74,.5),transparent 68%);animation:amGlow 2.2s ease-in-out infinite}
         .am-next-dot{position:relative;width:24px;height:24px;border-radius:50%;background:var(--am-flag);border:3px solid #fff;box-shadow:0 6px 14px -5px rgba(50,40,20,.6)}
         .am-signpost{position:absolute;right:18px;top:18px;z-index:6;width:min(350px,66%);border-radius:18px;overflow:hidden}
-        @media (max-width:760px){.am-signpost{position:static;width:auto;margin:0;border-radius:0;border:none;border-top:1px solid rgba(255,255,255,.5)}.am-tabs{max-width:100%}}
+        @media (max-width:760px){.am-signpost{position:static;width:auto;margin:0;border-radius:0;border:none;border-top:1px solid rgba(255,255,255,.5)}.am-tabs{max-width:100%}.am-sign-body h2{min-height:0!important}}
         .am-sign-head{padding:10px 16px;font-family:var(--font-catalog),monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--am-trail);display:flex;justify-content:space-between;align-items:center}
         .am-sign-body{padding:2px 18px 18px}
         .am-territory{font-family:var(--font-catalog),monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--am-gold);margin-bottom:5px}
@@ -612,6 +609,12 @@ export default function AdventureMapHome({
         .am-sign-cover:hover{transform:rotate(0) scale(1.04)}
         .am-sign-cover img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
         .am-why{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:12px;font-weight:600;color:#3d5c3b;background:rgba(88,129,87,.12);border-radius:8px;padding:6px 9px}
+        .am-learning{margin-top:14px;padding-top:13px;border-top:1px dashed rgba(50,40,20,.2)}
+        .am-learning-h{font-family:var(--font-plate),sans-serif;font-size:15.5px;font-weight:700;line-height:1.2;color:var(--am-ink)}
+        .am-learning p{font-size:12.5px;line-height:1.45;color:var(--am-muted);margin:4px 0 9px}
+        .am-learning-kids{display:flex;flex-wrap:wrap;gap:7px}
+        .am-learning-kids button{flex:1 1 auto;min-height:40px;padding:8px 12px;border-radius:11px;border:1.5px solid rgba(88,129,87,.45);background:#fffdf8;color:#3d5c3b;font-size:13px;font-weight:700;cursor:pointer;transition:background .15s}
+        .am-learning-kids button:hover{background:#e6ecdf}
         .am-btn-ghost{background:rgba(255,255,255,.4);color:var(--am-ink);border:1px solid rgba(50,40,20,.16)}
         /* backpack */
         .am-pack{margin-top:16px;border-radius:22px;padding:clamp(18px,2.4vw,26px);background:rgba(247,242,232,.7);border:1px solid rgba(255,255,255,.6);box-shadow:0 24px 60px -40px rgba(50,40,20,.5)}
@@ -643,7 +646,7 @@ export default function AdventureMapHome({
         .am-detail{position:relative;width:min(360px,100%);text-align:center;background:var(--am-paper);border-radius:22px;padding:32px 26px 26px;box-shadow:0 50px 110px -34px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.6);animation:amRise .3s cubic-bezier(.22,1,.36,1) both}
         .am-detail .am-close{position:absolute;top:14px;right:14px}
         .am-detail-ico{width:118px;height:118px;margin:0 auto 14px}
-        .am-finds{position:relative;width:min(400px,100%);text-align:center;background:var(--am-paper);border-radius:22px;padding:30px 22px 22px;box-shadow:0 50px 110px -34px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.6);animation:amRise .3s cubic-bezier(.22,1,.36,1) both}
+        .am-finds{position:relative;width:min(400px,100%);max-height:88vh;overflow:auto;text-align:center;background:var(--am-paper);border-radius:22px;padding:30px 22px 22px;box-shadow:0 50px 110px -34px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.6);animation:amRise .3s cubic-bezier(.22,1,.36,1) both}
         .am-finds .am-close{position:absolute;top:14px;right:14px}
         .am-finds-sub{font-size:13px;color:var(--am-muted);margin:8px 0 16px;line-height:1.5}
         .am-finds-sub strong{color:var(--am-ink)}
@@ -741,7 +744,7 @@ export default function AdventureMapHome({
 
       <div className="am-wrap">
         <div className="am-frame">
-          <div className="am-map" ref={setMapEl} style={{ ...(region.vars as React.CSSProperties), ['--ms' as string]: ms || 1 }}>
+          <div className="am-map" ref={setMapEl} style={{ ...(region.vars as React.CSSProperties), ['--ms' as string]: ms || 1, ['--chips' as string]: (quest ? 1 : 0) + (medals.length ? 1 : 0) }}>
             <svg className="am-svg" viewBox={`0 0 ${VW} ${VH}`} preserveAspectRatio="xMidYMax slice" aria-hidden="true" dangerouslySetInnerHTML={{ __html: mapSceneSVG(leg, layout, k) }} />
             <div className="am-vignette" />
 
@@ -779,18 +782,7 @@ export default function AdventureMapHome({
                   </span>
                 </div>
               )}
-              {basecamp && !preview && (
-                <a className="am-basecamp am-rise" href="/account/this-month#basecamp">
-                  <span className="am-quest-flag" aria-hidden="true">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round"><path d="M3 20h18M6 20l6-12 6 12M12 8V4" /></svg>
-                  </span>
-                  <span style={{ minWidth: 0, flex: 1 }}>
-                    <span className="am-quest-kicker">Next Basecamp · Live with Amelie</span>
-                    <span className="am-quest-title">{basecamp.dayLabel} · {basecamp.timeLabel}</span>
-                  </span>
-                  <span aria-hidden="true" style={{ flexShrink: 0, fontWeight: 700 }}>&rarr;</span>
-                </a>
-              )}
+              {basecampChip('')}
               {medals.length > 0 && (
                 <div className="am-medals am-rise">
                   <span className="am-medals-label">Monthly challenges</span>
@@ -823,7 +815,7 @@ export default function AdventureMapHome({
                 );
               })}
 
-              <span className="am-pin am-pin-me" style={{ left: px(tokenPt[0]), top: py(tokenPt[1]) }}>
+              <span className="am-pin am-pin-me" style={{ left: tokenLeft, top: py(tokenPt[1]) }}>
                 <span className="am-here am-glass">You are here</span>
                 {family && children.length > 1 ? (
                   <div className="am-family-row">
@@ -891,7 +883,7 @@ export default function AdventureMapHome({
                     </div>
                   )}
                   {blurbFor(nextAct) && (
-                    <p style={{ fontSize: 12.5, color: 'var(--am-muted)', margin: '6px 0 13px', lineHeight: 1.45, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', minHeight: '2.9em' }}>{blurbFor(nextAct)}</p>
+                    <p style={{ fontSize: 12.5, color: 'var(--am-muted)', margin: '6px 0 13px', lineHeight: 1.45, display: '-webkit-box', WebkitLineClamp: 4, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{blurbFor(nextAct)}</p>
                   )}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                     <Link href={`/api/download/activity/${nextSlug}?view=1`} target="_blank" rel="noopener noreferrer" prefetch={false} className="am-btn am-btn-primary">Open the guide →</Link>
@@ -915,8 +907,22 @@ export default function AdventureMapHome({
                   <Link href="/account" className="am-btn am-btn-primary">Browse the Library →</Link>
                 </>
               )}
+              {!preview && (
+                <div className="am-learning">
+                  <div className="am-learning-h">What are they learning right now?</div>
+                  <p>Fractions, telling time, persuasive writing? Pick it and get an activity that uses it.</p>
+                  <div className="am-learning-kids">
+                    {children.map((kd, ki) => (
+                      <button key={kd.id ?? ki} type="button" onClick={() => { setSel(ki); openPlanner(ki, 'learning'); }}>
+                        {children.length > 1 ? `Match for ${childLabel(kd, ki)}` : 'Find a match'} <span aria-hidden="true">&rarr;</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
+          {basecampChip('am-basecamp-below')}
         </div>
 
         {/* EXPLORER POP-UP — big avatar + options; the backpack opens inside it */}
@@ -959,7 +965,11 @@ export default function AdventureMapHome({
                     </button>
                     <button className="am-option" onClick={() => setMenuView('plan')}>
                       <span className="am-option-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18l-5-5 5-5M4 13h11a5 5 0 0 1 5 5v1" /></svg></span>
-                      <span className="am-option-tx"><strong>Doing on their own</strong>{soloItems.length > 0 && <span className="am-option-count">{soloItems.length}</span>}</span>
+                      <span className="am-option-tx"><strong>{label}&apos;s activities</strong>{soloItems.length > 0 && <span className="am-option-count">{soloItems.length}</span>}</span>
+                    </button>
+                    <button className="am-option" onClick={() => { setMenuView('plan'); openPlanner(i, 'learning'); }}>
+                      <span className="am-option-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 21H20v-3" /></svg></span>
+                      <span className="am-option-tx"><strong>Find an activity for {label}</strong></span>
                     </button>
                     {medals.length > 0 && (
                       <div className="am-modal-medals">
@@ -1149,7 +1159,10 @@ export default function AdventureMapHome({
                   </div>
                 ))}
               </div>
-              <button className="am-btn am-btn-primary" style={{ marginTop: 16 }} onClick={() => setFinds(null)}>Nice!</button>
+              <div style={{ marginTop: 14 }}>
+                <AfterDone key={finds[0].gear.at} slug={finds[0].gear.slug} kidIds={finds.map((f) => f.kidId)} next={nextAct ?? null} newTab />
+              </div>
+              <button className="am-btn am-btn-ghost" style={{ marginTop: 10 }} onClick={() => setFinds(null)}>Back to the trail</button>
             </div>
           </div>
         )}
@@ -1161,6 +1174,7 @@ export default function AdventureMapHome({
           activities={activities}
           children={children}
           initialKids={planForKid != null ? [planForKid] : undefined}
+          initialMode={planMode}
           onClose={closePlanner}
           onSeeWeek={closePlanner}
         />
