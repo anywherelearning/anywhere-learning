@@ -5,8 +5,9 @@
  * page. On screen it's a scrapbook (stat tiles, the 12 skill-area tiles, a card
  * per finished activity with a big work-photo slot). Printing swaps in a plain
  * document version (cover, totals, coverage bars, a dated log table), set up
- * from the "Print the portfolio" dialog. Everything comes from the family's real completed activities, so the
- * parent never fills anything in. Designed to support US portfolio
+ * from the "Print the portfolio" dialog. Finished activities land here on their
+ * own. Parents can fix a date, add a note, or add learning from outside the
+ * library (lib/record-entries). Designed to support US portfolio
  * requirements (a dated log of activities and progress per skill area) — see
  * the coverage audit + PA/NY rules. Framed as "supports your state's
  * requirements", not guaranteed compliance.
@@ -14,7 +15,9 @@
 
 import { useMemo, useState, useRef } from 'react';
 import { childAge, loadProfile, DEMO_KIDS, type Child } from '@/lib/member-profile';
-import { completionLog } from '@/lib/completions';
+import { completionLog, moveCompletion } from '@/lib/completions';
+import { dayOf, entryKey, isOwn, loadNotes, loadOwn, moveKey, ownSlug, saveNotes, saveOwn, timeForDay, type OwnEntry } from '@/lib/record-entries';
+import RecordEntryDialog, { type EntryDraft } from '@/components/account/RecordEntryDialog';
 import { productDescriptions } from '@/lib/product-descriptions';
 import { getProductSkills } from '@/lib/skills';
 import { type Effort } from '@/lib/activity-effort';
@@ -203,6 +206,11 @@ export default function LearningRecord({
   const [printOpen, setPrintOpen] = useState(false);
   // how each work photo sits in its frame (drag + zoom), keyed per photo
   const [frames, setFrames] = useState<Record<string, PhotoFrame>>({});
+  const [notes, setNotes] = useState<Record<string, string>>({});
+  const [own, setOwn] = useState<OwnEntry[]>([]);
+  const [logVersion, setLogVersion] = useState(0); // bumped when a date changes
+  // the open entry dialog: 'new' for outside learning, else the entry being edited
+  const [editing, setEditing] = useState<'new' | { slug: string; child: string; at: string } | null>(null);
   const [framing, setFraming] = useState<{ key: string; url: string; title: string } | null>(null);
 
   function saveFrame(fk: string, f: PhotoFrame | null) {
@@ -303,6 +311,8 @@ export default function LearningRecord({
     setPhotos(loadPhotos());
     setCustomSkills(loadCustomSkills());
     setOverrides(loadOverrides());
+    setNotes(loadNotes());
+    setOwn(loadOwn());
     try { setFrames(JSON.parse(localStorage.getItem(FRAMES_KEY) || '{}')); } catch { /* ignore */ }
     try { setCovers(JSON.parse(localStorage.getItem(COVER_KEY) || '{}')); } catch { /* ignore */ }
     setReady(true);
@@ -331,24 +341,33 @@ export default function LearningRecord({
   useEffect(() => { setShown(PAGE_SIZE); }, [kidId, range, customFrom, customTo]);
 
   const record = useMemo(() => {
-    const rows = completionLog()
+    const ownBySlug = new Map(own.map((o) => [ownSlug(o.id), o]));
+    const log: { slug: string; child: string; at: string }[] = preview
+      ? []
+      : [...completionLog(), ...own.map((o) => ({ slug: ownSlug(o.id), child: o.child, at: o.at }))];
+    const rows = log
       .filter((c) => c.child === kidId)
       .filter((c) => {
         const t = Date.parse(c.at);
         return t >= bounds.start && t <= bounds.end;
       })
-      .map((c) => ({ ...c, a: bySlug.get(c.slug) }))
+      .map((c) => {
+        const mine = ownBySlug.get(c.slug);
+        return { ...c, a: mine ? ownActivity(mine) : bySlug.get(c.slug), own: mine, areas: mine ? mine.areas : territoriesForSlug(c.slug) };
+      })
       .filter((r): r is typeof r & { a: PlanActivity } => Boolean(r.a))
       .sort((x, y) => y.at.localeCompare(x.at)); // newest first
 
     // completions per Skills-Map area (an activity builds several, so it counts
     // toward each area it develops)
     const catCount: Record<string, number> = {};
-    for (const r of rows) for (const terr of territoriesForSlug(r.a.slug)) catCount[terr] = (catCount[terr] ?? 0) + 1;
+    for (const r of rows) for (const terr of r.areas) catCount[terr] = (catCount[terr] ?? 0) + 1;
     const covered = Object.keys(catCount).length;
 
     return { rows, catCount, covered };
-  }, [kidId, bySlug, bounds.start, bounds.end]);
+    // logVersion: completionLog() reads storage, so a date change needs a nudge
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [kidId, bySlug, bounds.start, bounds.end, own, logVersion, preview]);
 
   if (!ready) return null;
 
@@ -372,7 +391,7 @@ export default function LearningRecord({
   }
   // Nothing finished yet: show what an entry looks like and where to start,
   // instead of a page of zeros.
-  const firstTime = !preview && !completionLog().some((c) => c.child === kidId);
+  const firstTime = !preview && !completionLog().some((c) => c.child === kidId) && !own.some((o) => o.child === kidId);
   const upNextSlug = firstTime ? nextStop({ children, kidId, kid, items: loadWeek(), activities }).slug : undefined;
   const genDate = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
   const cats = [...catUniverse.entries()]
@@ -382,14 +401,14 @@ export default function LearningRecord({
 
   // Per-row time: a manual override for that activity if set, else the effort
   // estimate. Editing one row flows straight into the totals.
-  const rowKey = (r: { slug: string; child: string; at: string }) => `${r.slug}__${r.child}__${r.at}`;
-  const rowEst = (r: { slug: string; child: string; at: string; a: PlanActivity }) =>
-    overrides[rowKey(r)] ?? DEFAULT_TIME_EST[r.a.effort];
+  const rowKey = entryKey;
+  const rowEst = (r: { slug: string; child: string; at: string; a: PlanActivity; own?: OwnEntry }) =>
+    overrides[rowKey(r)] ?? (r.own ? { days: 1, hours: r.own.hours } : DEFAULT_TIME_EST[r.a.effort]);
   const timeLabel = (e: { days: number; hours: number }) => {
     const hrs = e.hours < 1 ? `${Math.round(e.hours * 60)} min` : `${e.hours} ${e.hours === 1 ? 'hr' : 'hrs'}`;
     return `≈ ${hrs}${e.days > 1 ? ` · ${e.days} days` : ''}`;
   };
-  const areasOf = (slug: string) => territoriesForSlug(slug).map((s) => ({ slug: s, ...catUniverse.get(s)! })).filter((t) => t.label);
+  const areasOf = (slugs: string[]) => slugs.map((s) => ({ slug: s, ...catUniverse.get(s)! })).filter((t) => t.label);
 
   const estTotals = record.rows.reduce(
     (acc, r) => {
@@ -408,6 +427,105 @@ export default function LearningRecord({
     { n: `≈ ${roundHrs}`, l: 'Hours (estimated)' },
   ];
   const coverLine = [cover.preparedBy && `Prepared by ${cover.preparedBy}`, cover.grade && `Grade ${cover.grade}`, cover.schoolYear && `School year ${cover.schoolYear}`].filter(Boolean).join(' · ');
+
+  const kidIds = children.map((c, i) => c.id ?? childLabel(c, i));
+  const kidLabel = (id: string) => childLabel(children[kidIds.indexOf(id)], kidIds.indexOf(id));
+
+  function openDraft(): { draft: EntryDraft; together: string[] } {
+    if (editing === 'new' || !editing) {
+      return { draft: { day: dayOf(new Date()), note: '', title: '', hours: 1, areas: [], kids: [kidId] }, together: [] };
+    }
+    const mine = own.find((o) => ownSlug(o.id) === editing.slug);
+    // Same activity logged for a sibling the same day: usually one afternoon.
+    const together = mine ? [] : [...new Set(completionLog()
+      .filter((c) => c.slug === editing.slug && c.child !== editing.child && dayOf(c.at) === dayOf(editing.at) && kidIds.includes(c.child))
+      .map((c) => c.child))];
+    return {
+      draft: { day: dayOf(editing.at), note: notes[entryKey(editing)] ?? '', title: mine?.title ?? '', hours: mine?.hours ?? 1, areas: mine?.areas ?? [], kids: [editing.child] },
+      together,
+    };
+  }
+
+  /** Returns an error to show, or null when it saved. */
+  function saveEntry(d: EntryDraft, alsoKids: string[]): string | null {
+    if (!editing) return null;
+    const full = 'This browser has no room left. Removing a few photos will help.';
+    const nextNotes = { ...notes };
+    const putNote = (k: string, text: string) => { if (text.trim()) nextNotes[k] = text.trim(); else delete nextNotes[k]; };
+
+    if (editing === 'new') {
+      const at = timeForDay(d.day);
+      if (!at) return 'Pick a day that has already happened.';
+      const stamp = Date.now().toString(36);
+      const added = d.kids.map((child, i) => ({ id: `${stamp}${i}`, child, title: d.title.trim(), at, hours: d.hours, areas: d.areas }));
+      const list = [...own, ...added];
+      if (!saveOwn(list)) return full;
+      for (const o of added) putNote(entryKey({ slug: ownSlug(o.id), child: o.child, at }), d.note);
+      setOwn(list);
+      saveNotes(nextNotes); setNotes(nextNotes);
+      setEditing(null);
+      return null;
+    }
+
+    const moved = d.day !== dayOf(editing.at);
+    const to = moved ? timeForDay(d.day) : editing.at;
+    if (!to) return 'Pick a day that has already happened.';
+    let movedNotes = nextNotes;
+    let movedTimes = overrides;
+    const move = (from: { slug: string; child: string; at: string }, at: string) => {
+      const next = entryKey({ ...from, at });
+      movedNotes = moveKey(movedNotes, entryKey(from), next);
+      movedTimes = moveKey(movedTimes, entryKey(from), next);
+      return next;
+    };
+
+    let key = entryKey(editing);
+    const mine = own.find((o) => ownSlug(o.id) === editing.slug);
+    if (mine) {
+      const list = own.map((o) => (o === mine ? { ...o, title: d.title.trim(), at: to, hours: d.hours, areas: d.areas } : o));
+      if (!saveOwn(list)) return full;
+      setOwn(list);
+      key = move(editing, to);
+      // The hours were just set here, so they win over an older time edit.
+      if (d.hours !== mine.hours && key in movedTimes) { movedTimes = { ...movedTimes }; delete movedTimes[key]; }
+    } else if (moved) {
+      const old = dayOf(editing.at);
+      const siblings = completionLog().filter((c) => c.slug === editing.slug && alsoKids.includes(c.child) && dayOf(c.at) === old);
+      for (const c of [editing, ...siblings]) {
+        const at = moveCompletion(c.slug, c.child, c.at, to);
+        if (!at) continue;
+        const k = move(c, at);
+        if (c === editing) key = k;
+      }
+      setLogVersion((v) => v + 1);
+    }
+    movedNotes = { ...movedNotes };
+    if (d.note.trim()) movedNotes[key] = d.note.trim(); else delete movedNotes[key];
+    if (!saveNotes(movedNotes)) return full;
+    setNotes(movedNotes);
+    if (movedTimes !== overrides) {
+      setOverrides(movedTimes);
+      try { localStorage.setItem(TIME_OVERRIDE_KEY, JSON.stringify(movedTimes)); notifyLocalChanged(); } catch { /* ignore */ }
+    }
+    setEditing(null);
+    return null;
+  }
+
+  /** Only outside learning can be deleted here; its note and photos go too. */
+  function deleteOwn() {
+    if (!editing || editing === 'new') return;
+    const pkey = `${editing.slug}__${editing.child}`;
+    const list = own.filter((o) => ownSlug(o.id) !== editing.slug);
+    saveOwn(list); setOwn(list);
+    const n = { ...notes }; delete n[entryKey(editing)];
+    saveNotes(n); setNotes(n);
+    setPhotos((prev) => {
+      const next = { ...prev }; delete next[pkey];
+      try { localStorage.setItem(PHOTOS_KEY, JSON.stringify(next)); } catch { /* ignore */ }
+      return next;
+    });
+    setEditing(null);
+  }
 
   function doPrint() {
     setPrintOpen(false);
@@ -459,7 +577,7 @@ export default function LearningRecord({
               {range === 'all' ? `${kidName}'s learning so far` : range === 'year' ? `${kidName}'s year so far` : `${kidName}'s learning`}
             </h1>
             <p style={{ fontSize: 16.5, color: 'var(--am-muted)', margin: '12px 0 0', maxWidth: '52ch', lineHeight: 1.55 }}>
-              Everything {kidName} finishes lands here on its own. Add a photo of the work, then print it as a portfolio whenever you need one.
+              Everything {kidName} finishes lands here on its own. Add photos, notes and learning from anywhere else, then print it as a portfolio whenever you need one.
             </p>
           </div>
         </header>
@@ -513,7 +631,7 @@ export default function LearningRecord({
             </button>
           </div>
 
-          {firstTime ? <FirstTime kidName={kidName} example={bySlug.get('directions-challenge')} next={upNextSlug ? bySlug.get(upNextSlug) : undefined} /> : (<>
+          {firstTime ? <FirstTime kidName={kidName} example={bySlug.get('directions-challenge')} next={upNextSlug ? bySlug.get(upNextSlug) : undefined} onAdd={() => setEditing('new')} /> : (<>
           {/* stat tiles */}
           <div className="lr-stats">
             {stats.map((m, i) => (
@@ -540,7 +658,12 @@ export default function LearningRecord({
           </div>
 
           {/* activity cards */}
-          <h2 style={{ ...plate, fontSize: 'clamp(24px,3.4vw,32px)', margin: '44px 0 16px' }}>What {kidName} did</h2>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px 16px', margin: '44px 0 16px' }}>
+            <h2 style={{ ...plate, fontSize: 'clamp(24px,3.4vw,32px)', margin: 0 }}>What {kidName} did</h2>
+            {!preview && (
+              <button type="button" onClick={() => setEditing('new')} style={{ ...chip(false), padding: '9px 16px', fontSize: 13.5 }}>+ Add other learning</button>
+            )}
+          </div>
           {record.rows.length === 0 ? (
             <p style={{ fontSize: 14.5, color: 'var(--am-muted)', margin: 0, padding: '22px 20px', background: '#fffdf8', borderRadius: 14, boxShadow: PAPER, lineHeight: 1.55 }}>
               Nothing here yet{range !== 'all' ? ' for these dates' : ''}. When {kidName} finishes an activity, tap "We did it!" on the trail or in the guide and it shows up here with the date.
@@ -578,21 +701,26 @@ export default function LearningRecord({
                             <input type="file" accept="image/*" style={{ display: 'none' }} onChange={(e) => { const f = e.target.files?.[0]; if (f) addPhoto(pkey, f); e.currentTarget.value = ''; }} />
                           </label>
                         )}
-                        <span style={{ position: 'absolute', top: 10, left: 10, background: '#fffdf8', ...mono, fontSize: 10, fontWeight: 700, padding: '4px 8px', borderRadius: 6, letterSpacing: '0.06em', color: 'var(--am-ink)' }}>
+                        <button type="button" onClick={() => setEditing({ slug: r.slug, child: r.child, at: r.at })} aria-label={`Done ${fmtDate(r.at)}. Change the date`} title="Change the date" className="tap" style={{ position: 'absolute', top: 10, left: 10, display: 'inline-flex', alignItems: 'center', gap: 6, border: 'none', cursor: 'pointer', background: '#fffdf8', ...mono, fontSize: 11, fontWeight: 700, padding: '5px 9px', borderRadius: 6, letterSpacing: '0.06em', color: 'var(--am-ink)' }}>
                           {new Date(r.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
-                        </span>
-                        <span style={{ position: 'absolute', right: 10, bottom: -18, width: 46, aspectRatio: '4 / 5', borderRadius: 5, border: '3px solid #fffdf8', boxShadow: PAPER, overflow: 'hidden', background: r.a.trackColor + '22' }}>
+                          <PencilIcon />
+                        </button>
+                        {!r.own && <span style={{ position: 'absolute', right: 10, bottom: -18, width: 46, aspectRatio: '4 / 5', borderRadius: 5, border: '3px solid #fffdf8', boxShadow: PAPER, overflow: 'hidden', background: r.a.trackColor + '22' }}>
                           {r.a.imageUrl && (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img src={r.a.imageUrl} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', display: 'block' }} />
                           )}
-                        </span>
+                        </span>}
                       </div>
                       <div style={{ padding: '14px 16px 14px' }}>
-                        <h3 style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.25, paddingRight: 44, margin: 0 }}>{r.a.title}</h3>
+                        <h3 style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.25, paddingRight: r.own ? 0 : 44, margin: 0, overflowWrap: 'anywhere' }}>{r.a.title}</h3>
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginTop: 8 }}>
-                          {areasOf(r.a.slug).map((t) => <span key={t.slug} style={{ fontSize: 11, fontWeight: 600, color: '#fff', background: t.color, padding: '2px 8px', borderRadius: 999 }}>{t.label}</span>)}
+                          {areasOf(r.areas).map((t) => <span key={t.slug} style={{ fontSize: 11, fontWeight: 600, color: '#fff', background: t.color, padding: '2px 8px', borderRadius: 999 }}>{t.label}</span>)}
                         </div>
+
+                        <button type="button" onClick={() => setEditing({ slug: r.slug, child: r.child, at: r.at })} className="tap" style={{ display: 'block', width: '100%', textAlign: 'left', background: 'none', border: 'none', padding: 0, marginTop: 10, cursor: 'pointer', fontFamily: 'inherit', fontSize: 13.5, lineHeight: 1.5, color: notes[key] ? 'var(--am-ink)' : '#4a6f49', fontWeight: notes[key] ? 400 : 600, overflowWrap: 'anywhere' }}>
+                          {notes[key] ?? '+ Add a note'}
+                        </button>
 
                         {/* extra photos, if more than one */}
                         {pics.length > 0 && (
@@ -649,7 +777,7 @@ export default function LearningRecord({
                             className="tap"
                             style={{ marginLeft: 'auto', background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: 12.5, fontWeight: 600, color: '#588157' }}
                           >
-                            Skills ({skills.length + extra.length}) {skillsOpen === key ? '−' : '+'}
+                            {skills.length + extra.length ? `Skills (${skills.length + extra.length})` : 'Add skills'} {skillsOpen === key ? '−' : '+'}
                           </button>
                         </div>
                         {skillsOpen === key && (
@@ -720,9 +848,9 @@ export default function LearningRecord({
 
         <section className="lr-log-section" style={{ marginTop: 22 }}>
           <h2 style={docH2}>Log of activities</h2>
-          <p style={docNote}>Every activity completed, newest first. A contemporaneous log of educational work.</p>
+          <p style={docNote}>Every activity completed, newest first. A dated log of educational work.</p>
           {record.rows.length === 0 ? (
-            <p style={{ fontSize: 12.5, color: '#6f6c63' }}>No activities completed in this range.</p>
+            <p style={{ fontSize: 12.5, color: '#6f6c63' }}>Nothing recorded in this range.</p>
           ) : (
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 11.5 }}>
               <thead>
@@ -742,8 +870,9 @@ export default function LearningRecord({
                       <td style={{ padding: '10px 6px 10px 0', color: '#6f6c63' }}>{fmtDate(r.at)}</td>
                       <td style={{ padding: '10px 6px' }}>
                         <div style={{ fontWeight: 700, fontSize: 12.5 }}>{r.a.title}</div>
-                        <div style={{ color: '#6f6c63', marginTop: 2, lineHeight: 1.45 }}>{briefly(productDescriptions[r.a.slug]?.opening ?? r.a.excerpt)}</div>
-                        <div style={{ marginTop: 4, color: '#3d5c3b' }}><b>Skills:</b> {[...baseSkills(r.a.slug), ...extra].join(', ')}</div>
+                        {!r.own && <div style={{ color: '#6f6c63', marginTop: 2, lineHeight: 1.45 }}>{briefly(productDescriptions[r.a.slug]?.opening ?? r.a.excerpt)}</div>}
+                        {notes[rowKey(r)] && <div style={{ marginTop: 4, lineHeight: 1.45 }}><b>Note:</b> {notes[rowKey(r)]}</div>}
+                        {baseSkills(r.a.slug).length + extra.length > 0 && <div style={{ marginTop: 4, color: '#3d5c3b' }}><b>Skills:</b> {[...baseSkills(r.a.slug), ...extra].join(', ')}</div>}
                         {pics.length > 0 && (
                           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
                             {pics.map((url, pi) => (
@@ -754,7 +883,7 @@ export default function LearningRecord({
                           </div>
                         )}
                       </td>
-                      <td style={{ padding: '10px 6px', color: '#6f6c63' }}>{areasOf(r.a.slug).map((t) => t.label).join(', ') || r.a.categoryLabel}</td>
+                      <td style={{ padding: '10px 6px', color: '#6f6c63' }}>{areasOf(r.areas).map((t) => t.label).join(', ') || r.a.categoryLabel}</td>
                       <td style={{ padding: '10px 0 10px 6px', textAlign: 'right', lineHeight: 1.35 }}>{timeLabel(rowEst(r)).replace(' · ', '\n').split('\n').map((t, ti) => <span key={ti} style={{ display: 'block' }}>{t}</span>)}</td>
                     </tr>
                   );
@@ -765,7 +894,7 @@ export default function LearningRecord({
         </section>
 
         <p style={{ fontSize: 10.5, color: '#6f6c63', lineHeight: 1.5, margin: '20px 0 0', borderTop: '1px solid rgba(61,92,59,0.14)', paddingTop: 10 }}>
-          This record is generated from the family&apos;s completed Anywhere Learning activities. It is designed to support common homeschool portfolio requirements (a dated log of educational activities and progress across skill areas). Requirements vary by state; check your state&apos;s specific rules and, where required, have a qualified evaluator review your portfolio.
+          This record is generated from the family&apos;s completed Anywhere Learning activities and the learning the family added. It is designed to support common homeschool portfolio requirements (a dated log of educational activities and progress across skill areas). Requirements vary by state; check your state&apos;s specific rules and, where required, have a qualified evaluator review your portfolio.
         </p>
       </div>
 
@@ -778,6 +907,25 @@ export default function LearningRecord({
           onClose={() => setFraming(null)}
         />
       )}
+
+      {editing && (() => {
+        const { draft, together } = openDraft();
+        const target = editing === 'new' ? null : editing;
+        const guide = target && !isOwn(target.slug) ? bySlug.get(target.slug) : null;
+        return (
+          <RecordEntryDialog
+            key={target ? entryKey(target) : 'new'}
+            mode={editing === 'new' ? 'new' : guide ? 'guide' : 'own'}
+            guideTitle={guide?.title}
+            initial={draft}
+            kids={kidIds.map((id) => ({ id, name: kidLabel(id) }))}
+            together={together}
+            onSave={saveEntry}
+            onDelete={deleteOwn}
+            onClose={() => setEditing(null)}
+          />
+        );
+      })()}
 
       {printOpen && (
         <PrintSetup
@@ -794,6 +942,14 @@ export default function LearningRecord({
       )}
     </div>
   );
+}
+
+/** Outside learning in the shape the cards and the printout already use. */
+function ownActivity(o: OwnEntry): PlanActivity {
+  return {
+    slug: ownSlug(o.id), title: o.title, excerpt: '', imageUrl: null, category: 'own', categoryLabel: 'Other learning',
+    ageMin: 0, ageMax: 99, effort: 'Quick', trackColor: '#588157', trackDeep: '#3d5c3b',
+  };
 }
 
 /* ── the "set up the printout" dialog ──────────────────────────────────── */
@@ -949,6 +1105,9 @@ function PhotoFramer({ url, title, initial, onSave, onClose }: { url: string; ti
   );
 }
 
+function PencilIcon() {
+  return <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ opacity: 0.6 }}><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>;
+}
 function CropIcon() {
   return <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14" /><path d="M18 22V8a2 2 0 0 0-2-2H2" /></svg>;
 }
@@ -968,7 +1127,7 @@ function chip(sel: boolean): React.CSSProperties {
   };
 }
 /** The Record before anything is finished: one sample entry and the way in. */
-function FirstTime({ kidName, example, next }: { kidName: string; example?: PlanActivity; next?: PlanActivity }) {
+function FirstTime({ kidName, example, next, onAdd }: { kidName: string; example?: PlanActivity; next?: PlanActivity; onAdd: () => void }) {
   return (
     <section className="lr-first">
       <style>{`
@@ -990,6 +1149,10 @@ function FirstTime({ kidName, example, next }: { kidName: string; example?: Plan
         <a href="/account/home" className="lr-first-cta">
           {next ? `Next stop: ${next.title}` : 'Go to the trail'} <span aria-hidden="true">&rarr;</span>
         </a>
+        <p style={{ fontSize: 14, color: 'var(--am-muted)', margin: '16px 0 0', lineHeight: 1.5 }}>
+          Learned something elsewhere, like a museum day or a swimming lesson?{' '}
+          <button type="button" onClick={onAdd} className="tap" style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', font: 'inherit', fontWeight: 600, color: '#3d5c3b', textDecoration: 'underline', textUnderlineOffset: 3 }}>Add it here</button>
+        </p>
       </div>
       {example && (
         <figure style={{ margin: 0 }}>

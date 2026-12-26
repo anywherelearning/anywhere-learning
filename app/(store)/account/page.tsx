@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { memberExcerpt } from '@/lib/member-copy';
 import { getFallbackProducts } from '@/lib/fallback-products';
+import { effortFor } from '@/lib/activity-effort';
+import { guideSearchWords } from '@/lib/guide-search-words';
 import { CATEGORY_LABELS } from '@/lib/categories';
 import { downloadCapForPlan, IS_FOUNDER_PHASE, MEMBERSHIP_PRICE_YEAR, MONTHLY_PLAN_PRICE_MONTH } from '@/lib/membership';
 import { planForPriceId } from '@/lib/stripe-prices';
@@ -120,9 +122,9 @@ export default async function AccountPage({
   // download time (view-only), not at browsing time.
   const tierActivities = allProducts;
 
-  const activities: DashboardActivity[] = [
-    // Skills Map guides live in the hero button now, not the grid.
-    ...tierActivities.map((p) => {
+  // Skills Map guides live in the hero button now, not the grid.
+  const activities: DashboardActivity[] = await Promise.all(
+    tierActivities.map(async (p) => {
       const theme = TRACK_COLORS[p.category] || TRACK_COLORS['real-world-math'];
       return {
         slug: p.slug,
@@ -134,9 +136,11 @@ export default async function AccountPage({
         trackDeep: theme.deep,
         ageRange: p.ageRange || 'Ages 6–14',
         imageUrl: p.imageUrl ?? null,
+        effort: effortFor(p.slug),
+        words: await guideSearchWords(p.slug),
       };
     }),
-  ];
+  );
 
   // A member who hit the download cap gets bounced here by the download
   // endpoint; look up when their oldest download ages out so the banner can

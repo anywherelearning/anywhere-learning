@@ -1,5 +1,6 @@
 import { getPlanActivities } from '@/lib/plan-activities';
 import { getPostBySlug } from '@/lib/blog';
+import type { ChallengeRhythm } from '@/lib/month-challenge';
 import type { MonthActivity, MonthSection, SectionExtras } from '@/components/account/ThisMonthView';
 
 // ─── Add each new month as its own block. Everything below builds itself. ───
@@ -7,9 +8,9 @@ import type { MonthActivity, MonthSection, SectionExtras } from '@/components/ac
 // block for the current month, or the newest one already started. So next
 // month can ship early and waits until its day.
 // `category` values must match a real activity category (lib/categories).
+// `challenge.rhythm`: 'weekly' shows four boxes to tick, 'once' just a button.
 const SEPTEMBER_2026 = {
   month: 'September',
-  // The calendar in the hero is built from this, so it lands on the right weekdays.
   year: 2026,
   intro: 'A fresh focus, a seasonal set, and one family challenge. New every month.',
   skill: {
@@ -92,6 +93,7 @@ const SEPTEMBER_2026 = {
   },
   challenge: {
     title: 'Hand over the morning',
+    rhythm: 'weekly' as ChallengeRhythm,
     // One line for the calendar card; the full text sits under "How it works".
     short: "Mornings belong to the kids. Your job: don't remind them.",
     text:
@@ -101,7 +103,6 @@ const SEPTEMBER_2026 = {
 
 const OCTOBER_2026 = {
   month: 'October',
-  // The calendar in the hero is built from this, so it lands on the right weekdays.
   year: 2026,
   intro: 'A fresh focus, a seasonal set, and one family challenge. New every month.',
   skill: {
@@ -180,6 +181,7 @@ const OCTOBER_2026 = {
   },
   challenge: {
     title: 'Says who?',
+    rhythm: 'weekly' as ChallengeRhythm,
     // One line for the calendar card; the full text sits under "How it works".
     short: 'Anyone can ask "Says who?" about any claim. Then you check.',
     text:
@@ -189,7 +191,6 @@ const OCTOBER_2026 = {
 
 const NOVEMBER_2026 = {
   month: 'November',
-  // The calendar in the hero is built from this, so it lands on the right weekdays.
   year: 2026,
   intro: 'A fresh focus, a seasonal set, and one family challenge. New every month.',
   skill: {
@@ -267,6 +268,7 @@ const NOVEMBER_2026 = {
   },
   challenge: {
     title: 'The give-it-forward month',
+    rhythm: 'weekly' as ChallengeRhythm,
     // One line for the calendar card; the full text sits under "How it works".
     short: 'Every family member does one useful thing for someone else each week.',
     text:
@@ -352,6 +354,7 @@ const DECEMBER_2026 = {
   },
   challenge: {
     title: 'No-store gifts',
+    rhythm: 'once' as ChallengeRhythm,
     short: 'This year every family member makes, does or gives one gift that never came from a store.',
     text:
       "For the month, everyone in the family gives at least one gift that wasn't bought. Something they made, something they cooked, or something they do for the person: a board game, a framed drawing, a jar of cookies, an hour of help, a coupon for a walk together. Plan them early on a list on the fridge so nobody runs out of time. The point isn't saving money. It's a kid who learns that the best gifts take thought and effort, and who gets to watch someone open something they made.",
@@ -430,6 +433,7 @@ const JANUARY_2027 = {
   },
   challenge: {
     title: 'The family money meeting',
+    rhythm: 'weekly' as ChallengeRhythm,
     short: 'Once a week, the whole family sits down for ten minutes to talk about money.',
     text:
       "Once a week this month, hold a ten-minute family money meeting. Pick the same day and time. Look at one real thing together: the grocery receipt, a bill, what's left in someone's savings jar. Let the kids ask anything, and answer honestly at their level. Add one small decision they get to make, like where the family eats out or how to spend a set amount. The point isn't a lecture. It's a kid who grows up thinking money is something you can talk about, plan, and choose.",

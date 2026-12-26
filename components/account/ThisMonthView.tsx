@@ -1,13 +1,12 @@
 'use client';
 
 /**
- * This Month — the member zone's monthly editorial page. The hero is a wall
- * calendar page: the month's family challenge as a streak chart the family
- * ticks off day by day (saved with the challenge in lib/month-challenge, so
- * the Adventure Map home still sees accepted and finished challenges). Below
- * it, each themed set shows three covers fanned like a hand of cards; "See
- * all" opens the full set, and a cover opens the activity card with "Add to
- * a trail". The reading, books and tips sit in one slim strip.
+ * This Month: the member zone's monthly editorial page. Activities come first:
+ * each themed set shows every cover right under its title, and a cover opens
+ * the activity card with "Add to a trail". The reading, books and tips sit in
+ * one slim strip. Then the family challenge, with one box per week when it is
+ * a weekly one (saved in lib/month-challenge, so the Adventure Map home still
+ * sees accepted and finished challenges), and Basecamp.
  *
  * All data is resolved server-side in ../(store)/account/this-month/page.tsx
  * (content in lib/this-month.ts) and passed in as plain props.
@@ -22,7 +21,7 @@ import { areaMetaForSlug } from '@/lib/roadmap';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { addToWeek, weekSlugs, FAMILY_TARGET } from '@/lib/week';
 import { loadProfile, childAge, type Child } from '@/lib/member-profile';
-import { readChallenges, writeChallenge, clearChallenge, type MonthChallengeEntry } from '@/lib/month-challenge';
+import { readChallenges, writeChallenge, clearChallenge, type ChallengeRhythm, type MonthChallengeEntry } from '@/lib/month-challenge';
 import type { Effort } from '@/lib/activity-effort';
 import BasecampCard, { type BasecampCardData } from '@/components/account/BasecampCard';
 
@@ -74,13 +73,11 @@ export type MonthSection = {
 
 export type ThisMonthData = {
   month: string;
-  /** Calendar year of `month`, for the hero calendar's weekdays. */
-  year: number;
   intro: string;
   challengeId: string;
   skill: MonthSection;
   seasonal: MonthSection;
-  challenge: { title: string; short: string; text: string };
+  challenge: { title: string; short: string; text: string; rhythm: ChallengeRhythm };
   /** The next members' live session, or null when none is scheduled. */
   basecamp?: BasecampCardData | null;
 };
@@ -276,173 +273,103 @@ const mono: React.CSSProperties = { fontFamily: 'var(--font-catalog),monospace',
 const plate: React.CSSProperties = { fontFamily: 'var(--font-plate),sans-serif', fontWeight: 800 };
 const PAPER = '0 1px 0 rgba(58,44,23,0.06), 0 18px 36px -22px rgba(58,44,23,0.45)';
 
-/* ── the hero's wall calendar: the family challenge as a streak chart ──── */
-function CalendarLeaf({ id, month, year, title, short, text }: { id: string; month: string; year: number; title: string; short: string; text: string }) {
+/* ── the family challenge ──────────────────────────────────────────────── */
+function ChallengeCard({ id, month, title, short, text, rhythm }: { id: string; month: string } & ThisMonthData['challenge']) {
   const [entry, setEntry] = useState<MonthChallengeEntry | null>(null);
   const [ready, setReady] = useState(false);
-  const [today, setToday] = useState<{ y: number; m: number; d: number } | null>(null);
 
   useEffect(() => {
     setEntry(readChallenges()[id] ?? null);
-    const n = new Date();
-    setToday({ y: n.getFullYear(), m: n.getMonth(), d: n.getDate() });
     setReady(true);
   }, [id]);
 
-  const monthIndex = new Date(`${month} 1, ${year}`).getMonth();
-  const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
-  // Sunday-first grid: how many blank cells before the 1st.
-  const lead = new Date(year, monthIndex, 1).getDay();
-  // Days you can tick: nothing in the future.
-  const lastTickable = !today ? 0
-    : today.y > year || (today.y === year && today.m > monthIndex) ? daysInMonth
-    : today.y === year && today.m === monthIndex ? today.d
-    : 0;
-  const isToday = (d: number) => !!today && today.y === year && today.m === monthIndex && today.d === d;
-
   const status = entry?.status ?? 'idle';
-  const days = new Set(entry?.days ?? []);
-
+  const weeks = new Set(entry?.days ?? []);
   const save = (next: MonthChallengeEntry | null) => {
     setEntry(next);
     if (next) writeChallenge(id, next); else clearChallenge(id);
   };
-  const base = (s: 'accepted' | 'done'): MonthChallengeEntry => ({ status: s, month, title, at: new Date().toISOString(), days: [...days] });
-  const toggleDay = (d: number) => {
-    if (!entry) return;
-    const next = new Set(days);
-    if (next.has(d)) next.delete(d); else next.add(d);
-    save({ ...entry, days: [...next].sort((a, b) => a - b) });
+  const base = (s: 'accepted' | 'done', w: Iterable<number> = weeks): MonthChallengeEntry =>
+    ({ status: s, month, title, at: new Date().toISOString(), days: [...w].sort((x, y) => x - y) });
+  // Ticking a week is a yes: no need to accept first.
+  const toggleWeek = (n: number) => {
+    const next = new Set(weeks);
+    if (next.has(n)) next.delete(n); else next.add(n);
+    save(base('accepted', next));
   };
 
-  const flag = '#d0684a';
-  const live = status !== 'idle';
+  const flag = '#b8492f';
+  const linkBtn: React.CSSProperties = { background: 'none', border: 'none', color: 'var(--am-muted)', fontSize: 13, cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: 3 };
+  const mainBtn: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', gap: 8, background: flag, color: '#fff', fontWeight: 700, fontSize: 14, padding: '11px 20px', borderRadius: 999, border: 'none', cursor: 'pointer' };
   return (
-    <div className="tm-leaf" style={{ position: 'relative', width: '100%', maxWidth: 320, justifySelf: 'center', background: '#fffdf8', borderRadius: 6, boxShadow: '0 30px 60px -30px rgba(58,44,23,0.55)', padding: '30px clamp(16px,3vw,22px) 20px' }}>
-      <span aria-hidden="true" style={{ position: 'absolute', top: -9, left: 22, right: 22, display: 'flex', justifyContent: 'space-between' }}>
-        {Array.from({ length: 11 }).map((_, i) => <span key={i} style={{ width: 8, height: 18, borderRadius: 4, background: '#8d8474', boxShadow: 'inset 0 -3px 0 rgba(0,0,0,0.25)' }} />)}
-      </span>
+    <section id="challenge" className="tm-challenge" style={{ position: 'relative', background: '#fffdf8', borderRadius: 18, boxShadow: PAPER, padding: 'clamp(20px,3vw,30px)', overflow: 'hidden' }}>
       {status === 'done' && <Confetti />}
-
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10 }}>
-        <span style={{ ...mono, display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 11, fontWeight: 700, color: '#b8492f' }}><FlagIcon /> Family challenge</span>
-        {live && <span style={{ ...mono, fontSize: 10.5, color: 'var(--am-muted)', letterSpacing: '0.08em' }}>{days.size} of {daysInMonth}</span>}
+      <div>
+        <span style={{ ...mono, display: 'inline-flex', alignItems: 'center', gap: 7, fontSize: 11.5, fontWeight: 700, color: flag }}><FlagIcon /> Family challenge</span>
+        <h2 style={{ ...plate, fontSize: 'clamp(24px,3.4vw,32px)', letterSpacing: '-0.01em', color: 'var(--am-ink)', margin: '6px 0 6px', lineHeight: 1.08 }}>{title}</h2>
+        <p style={{ fontSize: 15.5, color: 'var(--am-muted)', margin: 0, lineHeight: 1.55, maxWidth: '46ch' }}>{short}</p>
+        <details className="tm-how" style={{ marginTop: 10 }}>
+          <summary style={{ cursor: 'pointer', fontSize: 13.5, fontWeight: 600, color: flag }}>How it works</summary>
+          <p style={{ fontSize: 14, color: 'var(--am-muted)', lineHeight: 1.6, margin: '8px 0 0', maxWidth: '58ch' }}>{text}</p>
+        </details>
       </div>
-      <h2 style={{ ...plate, fontSize: 'clamp(23px,3vw,27px)', letterSpacing: '-0.01em', color: 'var(--am-ink)', margin: '6px 0 4px', lineHeight: 1.05 }}>{title}</h2>
-      <p style={{ fontSize: 13.5, color: 'var(--am-muted)', margin: '0 0 12px', lineHeight: 1.5 }}>
-        {short}{live && status !== 'done' ? ' Tap a day when it happens.' : ''}
-      </p>
-
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gap: 4, opacity: live ? 1 : 0.55, transition: 'opacity .3s' }}>
-        {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => <span key={i} aria-hidden="true" style={{ ...mono, fontSize: 9.5, textAlign: 'center', color: 'var(--am-muted)', letterSpacing: 0 }}>{d}</span>)}
-        {Array.from({ length: lead }).map((_, i) => <span key={`b${i}`} />)}
-        {Array.from({ length: daysInMonth }).map((_, i) => {
-          const d = i + 1;
-          const on = days.has(d);
-          const can = live && status !== 'done' && d <= lastTickable;
-          return (
-            <button
-              key={d}
-              type="button"
-              disabled={!can}
-              onClick={() => toggleDay(d)}
-              aria-pressed={on}
-              aria-label={`${month} ${d}${on ? ', done' : ''}`}
-              className="tm-day"
-              style={{
-                aspectRatio: '1', borderRadius: 6, display: 'grid', placeItems: 'center', padding: 0,
-                fontSize: 11, fontWeight: 600, cursor: can ? 'pointer' : 'default',
-                background: on ? flag : 'rgba(58,44,23,0.05)', color: on ? '#fff' : 'var(--am-muted)',
-                border: isToday(d) && !on ? `2px solid ${flag}` : '1px solid rgba(58,44,23,0.06)',
-              }}
-            >
-              {on ? <CheckIcon /> : d}
-            </button>
-          );
-        })}
-      </div>
-
-      <div style={{ marginTop: 14, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10, minHeight: 42 }}>
-        {!ready ? null : status === 'idle' ? (
-          <button type="button" onClick={() => save(base('accepted'))} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: flag, color: '#fff', fontWeight: 800, fontSize: 14, padding: '11px 20px', borderRadius: 999, border: 'none', cursor: 'pointer', boxShadow: '0 12px 26px -14px rgba(156,58,36,0.8)' }}>
-            Accept this challenge <span aria-hidden="true">&rarr;</span>
-          </button>
-        ) : status === 'accepted' ? (
-          <>
-            <button type="button" onClick={() => save(base('done'))} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: flag, color: '#fff', fontWeight: 800, fontSize: 13.5, padding: '10px 18px', borderRadius: 999, border: 'none', cursor: 'pointer' }}>
-              <MedalIcon small /> We did it
-            </button>
-            <button type="button" onClick={() => save(null)} className="tap" style={{ background: 'none', border: 'none', color: 'var(--am-muted)', fontSize: 12.5, cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: 3 }}>
-              Not this month
-            </button>
-          </>
+      <div style={{ minHeight: 44 }}>
+        {!ready ? null : status === 'done' ? (
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12 }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, ...plate, fontSize: 21, color: flag }}><MedalIcon /> You did it!</span>
+            <button type="button" onClick={() => save(base('accepted'))} className="tap" style={linkBtn}>Undo</button>
+          </div>
         ) : (
           <>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, ...plate, fontSize: 19, color: '#b8492f' }}><MedalIcon /> You did it!</span>
-            <button type="button" onClick={() => save({ ...base('accepted'), days: [...days] })} className="tap" style={{ background: 'none', border: 'none', color: 'var(--am-muted)', fontSize: 12.5, cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: 3 }}>
-              Undo
-            </button>
+            {rhythm === 'weekly' && (
+              <>
+                <p style={{ fontSize: 13.5, color: 'var(--am-muted)', margin: '0 0 8px' }}>Tap a week when it happens.</p>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 8, marginBottom: 14 }}>
+                  {[1, 2, 3, 4].map((n) => {
+                    const on = weeks.has(n);
+                    return (
+                      <button key={n} type="button" onClick={() => toggleWeek(n)} aria-pressed={on} aria-label={`Week ${n}${on ? ', done' : ''}`} className="tm-week"
+                        style={{ height: 62, borderRadius: 12, display: 'grid', placeItems: 'center', alignContent: 'center', gap: 2, cursor: 'pointer', fontSize: 12.5, fontWeight: 600, background: on ? flag : 'rgba(58,44,23,0.05)', color: on ? '#fff' : 'var(--am-ink)', border: '1px solid rgba(58,44,23,0.08)' }}>
+                        <span>Week</span>
+                        <span style={{ ...plate, fontSize: 18, lineHeight: 1, height: 18, display: 'grid', placeItems: 'center' }}>{on ? <CheckIcon /> : n}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </>
+            )}
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12 }}>
+              {status === 'idle' ? (
+                <button type="button" onClick={() => save(base('accepted'))} style={mainBtn}>We&apos;re in <span aria-hidden="true">&rarr;</span></button>
+              ) : (
+                <>
+                  <button type="button" onClick={() => save(base('done'))} style={mainBtn}><MedalIcon small /> We did it!</button>
+                  <button type="button" onClick={() => save(null)} className="tap" style={linkBtn}>Not this month</button>
+                </>
+              )}
+            </div>
+            {status === 'accepted' && <p style={{ fontSize: 13, color: 'var(--am-muted)', margin: '10px 0 0' }}>It&apos;s on your map until the month ends.</p>}
           </>
         )}
       </div>
-
-      <details className="tm-how" style={{ marginTop: 10, borderTop: '1px dashed rgba(58,44,23,0.18)', paddingTop: 10 }}>
-        <summary style={{ cursor: 'pointer', fontSize: 13, fontWeight: 600, color: '#b8492f' }}>How it works</summary>
-        <p style={{ fontSize: 13.5, color: 'var(--am-muted)', lineHeight: 1.6, margin: '8px 0 0' }}>{text}</p>
-      </details>
-    </div>
+    </section>
   );
 }
 
-/* ── three covers fanned like a hand of cards ──────────────────────────── */
-function Fan({ section, onOpen, onAll }: { section: MonthSection; onOpen: (a: MonthActivity) => void; onAll: () => void }) {
-  const { activities, accentDeep } = section;
-  const three = activities.slice(0, 3);
-  // middle card on top
-  const pos = three.length === 3
-    ? [{ left: '6%', top: 26, rot: -8, z: 1 }, { left: '29%', top: 0, rot: 0, z: 3 }, { left: '52%', top: 26, rot: 8, z: 2 }]
-    : three.map((_, i) => ({ left: `${14 + i * 30}%`, top: 12, rot: i ? 5 : -5, z: i + 1 }));
+/* ── the set's covers, all of them, ready to open ──────────────────────── */
+function Covers({ section, onOpen }: { section: MonthSection; onOpen: (a: MonthActivity) => void }) {
   return (
-    <div className="tm-fan">
-      {three.map((a, i) => (
-        <button
-          key={a.slug}
-          type="button"
-          onClick={() => onOpen(a)}
-          aria-label={`Open ${a.title}`}
-          className="tm-fan-card"
-          style={{ left: pos[i].left, top: pos[i].top, zIndex: pos[i].z, transform: `rotate(${pos[i].rot}deg)`, ['--r' as string]: `${pos[i].rot}deg` }}
-        >
-          <Cover a={a} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} />
+    <div className="tm-all">
+      {section.activities.map((a) => (
+        <button key={a.slug} type="button" onClick={() => onOpen(a)} className="tm-all-card">
+          <span style={{ position: 'relative', display: 'block', aspectRatio: '4 / 5', borderRadius: 10, overflow: 'hidden', boxShadow: PAPER, background: '#fffdf8' }}>
+            <Cover a={a} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} />
+          </span>
+          <span style={{ display: 'block', fontSize: 13.5, fontWeight: 700, color: 'var(--am-ink)', marginTop: 8, lineHeight: 1.25 }}>{a.title}</span>
+          <span style={{ display: 'block', fontSize: 12.5, color: 'var(--am-muted)', marginTop: 2 }}>{minsLabel(a.effort)}</span>
         </button>
       ))}
-      {activities.length > 0 && (
-        <button type="button" onClick={onAll} className="tm-fan-all" style={{ background: accentDeep }}>
-          See all {activities.length} activities <span aria-hidden="true">&rarr;</span>
-        </button>
-      )}
     </div>
-  );
-}
-
-/* ── every activity in a set, as covers ────────────────────────────────── */
-function AllSheet({ section, onPick, onClose }: { section: MonthSection; onPick: (a: MonthActivity) => void; onClose: () => void }) {
-  return (
-    <Sheet label={section.title} onClose={onClose} maxWidth={640}>
-      <div style={{ ...mono, fontSize: 11, fontWeight: 700, color: section.accentDeep }}>{section.eyebrow}</div>
-      <h3 style={{ ...plate, fontSize: 'clamp(22px,4vw,28px)', color: 'var(--am-ink)', margin: '6px 44px 16px 0', lineHeight: 1.08 }}>{section.title}</h3>
-      <div className="tm-all">
-        {section.activities.map((a) => (
-          <button key={a.slug} type="button" onClick={() => onPick(a)} className="tm-all-card">
-            <span style={{ position: 'relative', display: 'block', aspectRatio: '4 / 5', borderRadius: 10, overflow: 'hidden', boxShadow: PAPER, background: '#fffdf8' }}>
-              <Cover a={a} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} />
-            </span>
-            <span style={{ display: 'block', fontSize: 13.5, fontWeight: 700, color: 'var(--am-ink)', marginTop: 8, lineHeight: 1.25 }}>{a.title}</span>
-            <span style={{ display: 'block', fontSize: 12, color: 'var(--am-muted)', marginTop: 2 }}>{minsLabel(a.effort)}</span>
-          </button>
-        ))}
-      </div>
-    </Sheet>
   );
 }
 
@@ -547,17 +474,18 @@ function ExtrasStrip({ section }: { section: MonthSection }) {
 }
 
 /* ── a themed set: text on one side, the fanned covers on the other ────── */
-function Section({ section, flip }: { section: MonthSection; flip?: boolean }) {
+function Section({ id, section, flip }: { id: string; section: MonthSection; flip?: boolean }) {
   const [active, setActive] = useState<MonthActivity | null>(null);
-  const [all, setAll] = useState(false);
   const { accent, accentDeep } = section;
   return (
-    <section>
+    <section id={id} style={{ scrollMarginTop: 80 }}>
       <div className={flip ? 'tm-sec tm-sec-flip' : 'tm-sec'}>
-        {section.activities.length > 0 && <Fan section={section} onOpen={setActive} onAll={() => setAll(true)} />}
-        <div className="tm-sec-text">
+        <div className="tm-sec-title">
           <div style={{ ...mono, fontSize: 11.5, fontWeight: 700, color: accentDeep }}>{section.eyebrow}</div>
-          <h2 style={{ ...plate, fontSize: 'clamp(28px,4.2vw,40px)', letterSpacing: '-0.02em', color: 'var(--am-ink)', margin: '6px 0 10px', lineHeight: 1.04 }}>{section.title}</h2>
+          <h2 style={{ ...plate, fontSize: 'clamp(28px,4.2vw,40px)', letterSpacing: '-0.02em', color: 'var(--am-ink)', margin: '6px 0 0', lineHeight: 1.04 }}>{section.title}</h2>
+        </div>
+        {section.activities.length > 0 && <div className="tm-sec-covers"><Covers section={section} onOpen={setActive} /></div>}
+        <div className="tm-sec-text">
           <p style={{ fontSize: 15.5, color: 'var(--am-muted)', lineHeight: 1.6, margin: 0, maxWidth: '58ch' }}>{section.blurb}</p>
           {section.extras?.mindset && (
             <p style={{ margin: '16px 0 0', fontSize: 14.5, fontStyle: 'italic', lineHeight: 1.55, color: accentDeep, borderLeft: `3px solid ${accent}`, paddingLeft: 12, maxWidth: '58ch' }}>
@@ -569,14 +497,6 @@ function Section({ section, flip }: { section: MonthSection; flip?: boolean }) {
       <div style={{ marginTop: 24 }}>
         <ExtrasStrip section={section} />
       </div>
-
-      {all && (
-        <AllSheet
-          section={section}
-          onClose={() => setAll(false)}
-          onPick={(a) => { setAll(false); setActive(a); }}
-        />
-      )}
       {active && <ActivityModal a={active} accent={accent} accentDeep={accentDeep} onClose={() => setActive(null)} />}
     </section>
   );
@@ -632,84 +552,81 @@ function Confetti() {
 
 /* ── page shell ────────────────────────────────────────────────────────── */
 export default function ThisMonthView(data: ThisMonthData) {
-  const lineup: [string, string, string][] = [
-    [data.skill.accent, data.skill.eyebrow, data.skill.title],
-    [data.seasonal.accent, data.seasonal.eyebrow, data.seasonal.title],
-    ['#d0684a', 'Family challenge', data.challenge.title],
+  const lineup: [string, string, string, string][] = [
+    ['skill', data.skill.accent, data.skill.eyebrow, data.skill.title],
+    ['seasonal', data.seasonal.accent, data.seasonal.eyebrow, data.seasonal.title],
+    ['challenge', '#d0684a', 'Family challenge', data.challenge.title],
   ];
+  if (data.basecamp) lineup.push(['basecamp', '#2F5D4A', 'Basecamp', `${data.basecamp.dayLabel}, ${data.basecamp.timeLabel}`]);
   return (
     <main style={{ position: 'relative', background: 'linear-gradient(180deg,var(--am-bg1),var(--am-bg2))', minHeight: '100vh', color: 'var(--am-ink)', overflow: 'hidden' }}>
       <style>{`
         @keyframes tmFall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(420px) rotate(360deg)}}
         @keyframes tmPop{0%{opacity:0;transform:translateY(10px) scale(.98)}100%{opacity:1;transform:none}}
         .tm-modal{animation:tmPop .22s ease}
-        .tm-hero{display:grid;gap:34px;align-items:center}
-        @media (min-width:860px){.tm-hero{grid-template-columns:1fr 300px;gap:48px}}
-        .tm-leaf{transform:rotate(1.2deg)}
-        @media (max-width:520px){.tm-leaf{transform:none}}
-        .tm-day:not(:disabled):hover{box-shadow:0 0 0 2px rgba(208,104,74,.45)}
+        .tm-hero{display:grid;gap:18px;align-items:end}
+        @media (min-width:860px){.tm-hero{grid-template-columns:1fr 1fr;gap:48px}}
+        .tm-week:hover{box-shadow:0 0 0 2px rgba(184,73,47,.4)}
+        .tm-challenge{display:grid;gap:20px;align-items:center;scroll-margin-top:80px}
+        @media (min-width:820px){.tm-challenge{grid-template-columns:1fr 330px;gap:44px}}
         .tm-how summary{list-style:none}
         .tm-how summary::-webkit-details-marker{display:none}
         .tm-how summary::after{content:' +'}
         .tm-how[open] summary::after{content:' \\2212'}
-        .tm-lineup{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:9px}
-        .tm-lineup li{display:grid;grid-template-columns:10px 1fr;column-gap:10px;align-items:baseline;font-size:15px}
+        .tm-lineup{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+        .tm-lineup a{display:grid;grid-template-columns:10px 1fr;column-gap:10px;align-items:baseline;font-size:15px;color:inherit;text-decoration:none;padding:4px 0}
+        .tm-lineup a:hover .t{text-decoration:underline;text-underline-offset:3px}
         .tm-lineup .k{font-family:var(--font-catalog),monospace;text-transform:uppercase;letter-spacing:.14em;font-size:10.5px;color:var(--am-muted)}
-        @media (min-width:560px){.tm-lineup li{grid-template-columns:10px 150px 1fr}}
-        @media (max-width:559px){.tm-lineup .t{grid-column:2}}
-        .tm-sec{display:grid;gap:26px;align-items:center}
-        .tm-sec .tm-sec-text{order:-1}
+        @media (min-width:560px){.tm-lineup a{grid-template-columns:10px 150px 1fr}}
+        @media (min-width:560px){.tm-only-phone{display:none}}
+        @media (max-width:559px){.tm-lineup .k{display:none}}
+        .tm-sec{display:grid;gap:18px;grid-template-areas:"title" "covers" "text"}
+        .tm-sec-title{grid-area:title}.tm-sec-covers{grid-area:covers}.tm-sec-text{grid-area:text}
         @media (min-width:820px){
-          .tm-sec{grid-template-columns:380px 1fr;gap:48px}
-          .tm-sec .tm-sec-text{order:0}
-          .tm-sec-flip{grid-template-columns:1fr 380px}
-          .tm-sec-flip .tm-fan{order:2}
+          .tm-sec{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:48px;row-gap:12px;grid-template-areas:"covers title" "covers text"}
+          .tm-sec-flip{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"title covers" "text covers"}
         }
-        .tm-fan{position:relative;height:clamp(250px,62vw,300px);max-width:400px;width:100%;margin:0 auto}
-        @media (min-width:820px){.tm-fan{height:290px}}
-        .tm-fan-card{position:absolute;width:42%;aspect-ratio:4/5;padding:0;border:5px solid #fffdf8;border-radius:9px;overflow:hidden;cursor:pointer;background:#fffdf8;box-shadow:0 22px 40px -22px rgba(58,44,23,.6);transition:transform .25s ease}
-        .tm-fan-card:hover,.tm-fan-card:focus-visible{transform:rotate(var(--r)) translateY(-8px)!important}
-        .tm-fan-all{position:absolute;bottom:0;left:50%;transform:translateX(-50%);z-index:4;color:#fff;font-weight:700;font-size:13.5px;padding:9px 17px;border-radius:999px;border:none;cursor:pointer;white-space:nowrap;box-shadow:${PAPER}}
-        .tm-fan-all:hover{filter:brightness(1.1)}
         .tm-strip{display:grid;gap:10px}
         @media (min-width:760px){.tm-strip{grid-template-columns:repeat(3,1fr)}}
         .tm-chip{display:flex;gap:12px;align-items:center;min-width:0;text-align:left;background:#fffdf8;border:none;border-radius:12px;padding:12px 14px;box-shadow:${PAPER};cursor:pointer;text-decoration:none;color:inherit;font:inherit;transition:transform .2s ease}
         .tm-chip:hover{transform:translateY(-2px)}
-        .tm-all{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-        @media (min-width:520px){.tm-all{grid-template-columns:repeat(3,1fr)}}
+        .tm-all{display:grid;align-items:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}
+        @media (min-width:520px){.tm-all{gap:22px 18px}}
         .tm-all-card{display:block;text-align:left;background:none;border:none;padding:0;cursor:pointer;font:inherit;transition:transform .2s ease}
         .tm-all-card:hover{transform:translateY(-3px)}
         .tm-linkrow{transition:transform .15s ease}
         .tm-linkrow:hover{transform:translateX(2px)}
-        @media (prefers-reduced-motion:reduce){.tm-fan-card,.tm-chip,.tm-all-card,.tm-linkrow{transition:none}}
+        @media (prefers-reduced-motion:reduce){.tm-chip,.tm-all-card,.tm-linkrow{transition:none}}
       `}</style>
 
-      {/* hero: the month, its lineup, and the challenge calendar */}
-      <header style={{ position: 'relative', overflow: 'hidden', background: 'linear-gradient(180deg, var(--am-sky1), var(--am-sky2))', padding: 'clamp(26px,3.5vw,40px) clamp(16px,4vw,40px) clamp(44px,5vw,64px)' }}>
+      {/* hero: the month and a jump link to each part of the page */}
+      <header style={{ position: 'relative', overflow: 'hidden', background: 'linear-gradient(180deg, var(--am-sky1), var(--am-sky2))', padding: 'clamp(22px,3vw,34px) clamp(16px,4vw,40px) clamp(34px,4vw,52px)' }}>
         <HeroScene tone="light" hillHeight={110} />
         <div className="tm-hero" style={{ position: 'relative', maxWidth: 1040, margin: '0 auto' }}>
           <div>
             <div style={{ ...mono, fontSize: 12, fontWeight: 700, color: 'var(--am-trail)' }}>This month at Anywhere Learning</div>
             <h1 style={{ ...plate, fontSize: 'clamp(46px,8vw,84px)', letterSpacing: '-0.035em', color: 'var(--am-ink)', margin: '10px 0 0', lineHeight: 0.95 }}>{data.month}</h1>
             <p style={{ fontSize: 17, color: 'var(--am-muted)', margin: '14px 0 0', maxWidth: '40ch', lineHeight: 1.55 }}>{data.intro}</p>
-            <ul className="tm-lineup">
-              {lineup.map(([c, k, t]) => (
-                <li key={k}>
+          </div>
+          <ul className="tm-lineup">
+            {lineup.map(([to, c, k, t]) => (
+              <li key={to}>
+                <a href={`#${to}`}>
                   <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: 3, background: c, transform: 'translateY(1px)' }} />
                   <span className="k">{k}</span>
-                  <span className="t" style={{ fontWeight: 600 }}>{t}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <CalendarLeaf id={data.challengeId} month={data.month} year={data.year} title={data.challenge.title} short={data.challenge.short} text={data.challenge.text} />
+                  <span className="t" style={{ fontWeight: 600 }}>{to === 'basecamp' && <span className="tm-only-phone">Basecamp: </span>}{t}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </header>
 
       <div style={{ position: 'relative', maxWidth: 1000, margin: '0 auto', padding: 'clamp(30px,4vw,52px) clamp(16px,4vw,40px) 72px', display: 'flex', flexDirection: 'column', gap: 'clamp(48px,6vw,68px)' }}>
-        {data.basecamp && <BasecampCard data={data.basecamp} />}
-        <Section section={data.skill} />
-        <Section section={data.seasonal} flip />
+        <Section id="skill" section={data.skill} />
+        <Section id="seasonal" section={data.seasonal} flip />
+        <ChallengeCard id={data.challengeId} month={data.month} {...data.challenge} />
+        {data.basecamp && <div id="basecamp" style={{ scrollMarginTop: 80 }}><BasecampCard data={data.basecamp} /></div>}
 
         <p style={{ textAlign: 'center', fontSize: 12.5, color: 'var(--am-muted)', margin: 0 }}>
           Refreshed at the start of every month. Something new is always on the way.

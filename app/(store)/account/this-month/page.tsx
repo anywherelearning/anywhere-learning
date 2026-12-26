@@ -59,7 +59,6 @@ export default async function ThisMonthPage({ searchParams }: { searchParams: Pr
   return (
     <ThisMonthView
       month={THIS_MONTH.month}
-      year={THIS_MONTH.year}
       intro={THIS_MONTH.intro}
       challengeId={`${THIS_MONTH.month}:${THIS_MONTH.challenge.title}`}
       skill={skill}

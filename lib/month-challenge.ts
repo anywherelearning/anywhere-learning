@@ -14,6 +14,8 @@ import { notifyLocalChanged } from './account-sync';
 const KEY = 'al_month_challenge_v1';
 
 export type MonthChallengeStatus = 'accepted' | 'done';
+/** 'weekly' has a box per week; 'once' is a single thing to do. */
+export type ChallengeRhythm = 'weekly' | 'once';
 
 export interface MonthChallengeEntry {
   status: MonthChallengeStatus;
@@ -21,7 +23,7 @@ export interface MonthChallengeEntry {
   title: string;
   /** ISO timestamp of the last status change. */
   at: string;
-  /** Days of the month ticked on the This Month streak chart (1-based). */
+  /** Weeks ticked on This Month (1 to 4). Entries from before 2027 may hold days. */
   days?: number[];
 }
 
@@ -68,9 +70,25 @@ export function clearChallenge(id: string): void {
   }
 }
 
-/** The challenge the family has accepted but not yet finished (most recent). */
-export function activeQuest(all: Record<string, MonthChallengeEntry> = readChallenges()): MonthChallengeEntry | null {
-  const accepted = Object.values(all).filter((e) => e.status === 'accepted');
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const GRACE_DAYS = 3;
+
+/** An accepted challenge belongs to its month, plus three days to tap "done". */
+function stillOn(e: MonthChallengeEntry, now: Date): boolean {
+  const at = Date.parse(e.at);
+  // Same month name a year later is a different challenge.
+  if (Number.isFinite(at) && now.getTime() - at > 60 * 24 * 60 * 60 * 1000) return false;
+  const grace = new Date(now);
+  grace.setDate(grace.getDate() - GRACE_DAYS);
+  return [now, grace].some((d) => MONTH_NAMES[d.getMonth()] === e.month);
+}
+
+/** The challenge the family has accepted and can still finish (most recent). */
+export function activeQuest(
+  all: Record<string, MonthChallengeEntry> = readChallenges(),
+  now: Date = new Date(),
+): MonthChallengeEntry | null {
+  const accepted = Object.values(all).filter((e) => e.status === 'accepted' && stillOn(e, now));
   if (!accepted.length) return null;
   return accepted.sort((a, b) => (a.at < b.at ? 1 : -1))[0];
 }

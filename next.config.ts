@@ -40,6 +40,8 @@ const nextConfig: NextConfig = {
   // The step reader reads guide content files and their pictures from disk.
   outputFileTracingIncludes: {
     "/account/view/[slug]": ["./guides/content/*.json"],
+    // The Library search reads each guide's vocabulary.
+    "/account": ["./guides/content/*.json"],
     "/api/guide-art/[...path]": ["./guides/clipart/wc/*", "./guides/assets/*"],
   },
   images: {

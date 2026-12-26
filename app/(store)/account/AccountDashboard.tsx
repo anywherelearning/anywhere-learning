@@ -12,7 +12,9 @@ import HeroScene from '@/components/account/HeroScene';
 import { TERRITORIES, territoriesForSlug } from '@/lib/roadmap';
 import { completionLog } from '@/lib/completions';
 import { addToWeek, FAMILY_TARGET } from '@/lib/week';
-import { effortFor } from '@/lib/activity-effort';
+import type { Effort } from '@/lib/activity-effort';
+import { minsLabel } from '@/lib/activity-visuals';
+import { buildIndex, searchLibrary } from '@/lib/library-search';
 import { notifyLocalChanged } from '@/lib/account-sync';
 import { DOWNLOAD_CAP_PER_WINDOW, DOWNLOAD_CAP_WINDOW_DAYS, IS_FOUNDER_PHASE, MEMBERSHIP_PRICE_YEAR } from '@/lib/membership';
 import { guideVideo } from '@/lib/guide-videos';
@@ -27,6 +29,9 @@ export interface DashboardActivity {
   trackDeep: string;
   ageRange: string;
   imageUrl?: string | null;
+  effort: Effort | null;
+  /** The guide's own vocabulary, for search (lib/guide-search-words). */
+  words: string;
 }
 
 // 'guest' renders the full library as a preview; the account layout covers it
@@ -76,6 +81,15 @@ const TRACK_OPTIONS = [
   { value: '', label: 'All areas' },
   ...TERRITORIES.map((t) => ({ value: t.slug, label: t.name })),
   { value: WORLDSCHOOLING_FILTER, label: 'Worldschooling · travel' },
+];
+
+const SEARCH_IDEAS = ['cooking', 'fractions', 'money', 'nature', 'rainy day', 'building', 'writing', 'feelings'];
+
+const TIME_OPTIONS: { value: Effort | ''; label: string }[] = [
+  { value: '', label: 'Any' },
+  { value: 'Quick', label: minsLabel('Quick') },
+  { value: 'Half-Day', label: minsLabel('Half-Day') },
+  { value: 'Project', label: minsLabel('Project') },
 ];
 
 type LibFilter = 'all' | 'done' | 'todo' | 'saved';
@@ -166,6 +180,7 @@ export default function AccountDashboard({
   const [query, setQuery] = useState('');
   const [trackFilter, setTrackFilter] = useState('');
   const [ageFilter, setAgeFilter] = useState('All ages');
+  const [timeFilter, setTimeFilter] = useState<Effort | ''>('');
   const [statusFilter, setStatusFilter] = useState<LibFilter>('all');
   const [sort, setSort] = useState('recommended');
   const [page, setPage] = useState(1);
@@ -231,13 +246,19 @@ export default function AccountDashboard({
     [activities, fit, doneSet],
   );
 
+  // Search (lib/library-search): null while the box is empty.
+  const index = useMemo(
+    () => buildIndex(activities.map((a) => ({ ...a, areas: [a.categoryLabel, ...areasOf(a.slug).map((t) => t.name)].join(' ') }))),
+    [activities],
+  );
+  const search = useMemo(() => (query.trim().length >= 2 ? searchLibrary(index, query) : null), [index, query]);
+  const hits = useMemo(() => (search ? new Map(search.hits.map((h) => [h.slug, h])) : null), [search]);
+
   // Filtered list
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
     let list = (sort === 'recommended' ? recommended : activities).filter((a) => {
-      if (q && !a.title.toLowerCase().includes(q) && !a.excerpt.toLowerCase().includes(q)) {
-        return false;
-      }
+      if (hits && !hits.has(a.slug)) return false;
+      if (timeFilter && a.effort !== timeFilter) return false;
       if (trackFilter === WORLDSCHOOLING_FILTER) {
         if (a.category !== WORLDSCHOOLING_FILTER) return false;
       } else if (trackFilter && !territoriesForSlug(a.slug).includes(trackFilter)) {
@@ -255,14 +276,23 @@ export default function AccountDashboard({
       // "Recently added" = reverse of catalog order, which getFallbackProducts()
       // returns oldest-first. If that source order ever changes, revisit this.
       list = [...list].reverse();
+    } else if (hits) {
+      // Best match first; ties keep the family's recommended order.
+      list = [...list].sort((a, b) => hits.get(b.slug)!.score - hits.get(a.slug)!.score);
     }
     return list;
-  }, [activities, recommended, query, trackFilter, ageFilter, statusFilter, sort, doneSet, pinned]);
+  }, [activities, recommended, hits, trackFilter, ageFilter, timeFilter, statusFilter, sort, doneSet, pinned]);
 
   // Reset to page 1 whenever the filtered set changes (filters, sort, search).
   useEffect(() => {
     setPage(1);
-  }, [query, trackFilter, ageFilter, statusFilter, sort]);
+  }, [query, trackFilter, ageFilter, timeFilter, statusFilter, sort]);
+
+  // The search itself came up empty (as opposed to the filters hiding matches).
+  const nothingFound = !!hits && hits.size === 0;
+  function clearFilters() {
+    setTrackFilter(''); setAgeFilter('All ages'); setTimeFilter(''); setStatusFilter('all');
+  }
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
@@ -295,6 +325,9 @@ export default function AccountDashboard({
   }
   if (ageFilter !== 'All ages') {
     activeFilterPills.push({ label: ageFilter, clear: () => setAgeFilter('All ages') });
+  }
+  if (timeFilter) {
+    activeFilterPills.push({ label: minsLabel(timeFilter), clear: () => setTimeFilter('') });
   }
   if (statusFilter !== 'all') {
     activeFilterPills.push({
@@ -423,7 +456,7 @@ export default function AccountDashboard({
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search activities..."
+              placeholder="Try fractions, cooking, rainy day"
               aria-label="Search activities"
               className="appearance-none w-full border border-[rgba(58,44,23,0.14)] bg-[#fffdf8] rounded-full py-2.5 pr-4 pl-10 font-body text-[14px] text-ink outline-none focus:shadow-[0_0_0_1px_var(--color-forest),0_0_0_4px_rgba(88,129,87,0.18)] transition-shadow"
             />
@@ -459,6 +492,15 @@ export default function AccountDashboard({
                   </button>
                 );
               })}
+            </div>
+
+            <div className="lib-side-label">Time</div>
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Time">
+              {TIME_OPTIONS.map((t) => (
+                <button key={t.value || 'any'} type="button" onClick={() => setTimeFilter(t.value)} aria-pressed={timeFilter === t.value} className="lib-pill" data-on={timeFilter === t.value || undefined}>
+                  {t.label}
+                </button>
+              ))}
             </div>
 
             <div className="lib-side-label">Ages</div>
@@ -503,7 +545,7 @@ export default function AccountDashboard({
                           {a.title}
                         </Link>
                         <div className="flex items-center gap-3 mt-1">
-                          {effortFor(a.slug) && (
+                          {a.effort && (
                             <button
                               type="button"
                               onClick={() => {
@@ -534,7 +576,10 @@ export default function AccountDashboard({
               {filtered.length === 0
                 ? 'No activities match'
                 : `Showing ${(currentPage - 1) * PAGE_SIZE + 1}–${Math.min(currentPage * PAGE_SIZE, filtered.length)} of ${filtered.length}`}
-              {sort === 'recommended' && fit.ages.length > 0 && filtered.length > 0 && (
+              {search && !search.exact && filtered.length > 0 && (
+                <span className="block text-[12.5px] text-forest-dark">Nothing matches every word, so these are the closest.</span>
+              )}
+              {!search && sort === 'recommended' && fit.ages.length > 0 && filtered.length > 0 && (
                 <span className="block text-[12.5px] text-forest-dark">
                   Best next ones first{fit.names.length ? ` for ${new Intl.ListFormat('en-US').format(fit.names)}` : ''}: ages, what you&apos;ve done{fit.learning.length > 0 ? ", what they're learning" : ''}
                 </span>
@@ -573,7 +618,7 @@ export default function AccountDashboard({
               ))}
               <button
                 type="button"
-                onClick={() => { setTrackFilter(''); setAgeFilter('All ages'); setStatusFilter('all'); setQuery(''); }}
+                onClick={() => { setTrackFilter(''); setAgeFilter('All ages'); setTimeFilter(''); setStatusFilter('all'); setQuery(''); }}
                 className="text-gray-500 font-body font-medium text-[12.5px] bg-transparent border-0 cursor-pointer underline decoration-gray-400/40 underline-offset-[3px] hover:text-forest-dark ml-1.5"
               >
                 Clear all
@@ -633,6 +678,9 @@ export default function AccountDashboard({
                         {a.title}
                       </Link>
                       <p className="m-0 mt-1 text-[13.5px] leading-[1.45] text-gray-600">{a.excerpt}</p>
+                      {hits?.get(a.slug)?.how && (
+                        <p className="m-0 mt-1 text-[13px] leading-[1.45] font-medium text-forest-dark">{hits.get(a.slug)!.how}</p>
+                      )}
                       <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-body text-[12px] text-gray-500">
                         {areas.slice(0, 3).map((t) => (
                           <span key={t.slug} className="inline-flex items-center gap-1.5">
@@ -642,6 +690,7 @@ export default function AccountDashboard({
                         ))}
                         {areas.length > 3 && <span>+{areas.length - 3}</span>}
                         <span>{a.ageRange}</span>
+                        {a.effort && <span className="font-semibold text-gray-600">{minsLabel(a.effort)}</span>}
                         {guideVideo(a.slug) && (
                           <span className="inline-flex items-center gap-1 font-semibold text-forest">
                             <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
@@ -663,7 +712,7 @@ export default function AccountDashboard({
                       >
                         Open <span aria-hidden="true">&rarr;</span>
                       </Link>
-                      {effortFor(a.slug) && <AddToWeekButton slug={a.slug} title={a.title} variant="text" />}
+                      {a.effort && <AddToWeekButton slug={a.slug} title={a.title} variant="text" />}
                       <button
                         type="button"
                         onClick={() => togglePin(a.slug)}
@@ -691,21 +740,32 @@ export default function AccountDashboard({
               })}
             </div>
           ) : (
-            <div className="text-center py-16 px-6 bg-[#fffdf8] rounded-[18px]">
-              <p className="font-[family-name:var(--font-plate)] font-extrabold text-[22px] text-[#C97B5C] mb-2.5">
-                No activities match those filters.
+            <div className="text-center py-14 px-6 bg-[#fffdf8] rounded-[18px]">
+              <p className="font-[family-name:var(--font-plate)] font-extrabold text-[22px] text-ink mb-2.5">
+                {nothingFound ? <>Nothing for &ldquo;{query.trim()}&rdquo; yet.</> : 'No activities match those filters.'}
               </p>
-              <p className="font-body text-[15px] text-gray-600 m-0">
-                Try clearing one to see more, or{' '}
-                <button
-                  type="button"
-                  onClick={() => { setQuery(''); setTrackFilter(''); setAgeFilter('All ages'); setStatusFilter('all'); }}
-                  className="text-forest-dark font-body font-semibold underline decoration-forest/25 underline-offset-2 bg-transparent border-0 cursor-pointer hover:text-forest"
-                >
-                  clear all filters
-                </button>
-                .
-              </p>
+              {nothingFound ? (
+                <>
+                  <p className="font-body text-[15px] text-gray-600 m-0 mb-4">Try one of these, or a simpler word.</p>
+                  <div className="flex flex-wrap justify-center gap-1.5">
+                    {SEARCH_IDEAS.map((w) => (
+                      <button key={w} type="button" onClick={() => setQuery(w)} className="lib-pill">{w}</button>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <p className="font-body text-[15px] text-gray-600 m-0">
+                  {hits && hits.size > 0 ? `${hits.size} ${hits.size === 1 ? 'guide fits' : 'guides fit'} your search, but not these filters. ` : 'Try clearing one to see more, or '}
+                  <button
+                    type="button"
+                    onClick={clearFilters}
+                    className="text-forest-dark font-body font-semibold underline decoration-forest/25 underline-offset-2 bg-transparent border-0 cursor-pointer hover:text-forest"
+                  >
+                    {hits && hits.size > 0 ? 'Clear the filters' : 'clear all filters'}
+                  </button>
+                  .
+                </p>
+              )}
             </div>
           )}
 

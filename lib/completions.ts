@@ -48,6 +48,24 @@ export function recordCompletion(slug: string, child: string) {
   write(list);
 }
 
+/**
+ * Give one entry its real date. Returns the timestamp it was saved under, or
+ * null when the entry isn't there. Two entries never share a timestamp for the
+ * same activity and kid: notes and edited times are filed under it.
+ */
+export function moveCompletion(slug: string, child: string, at: string, to: string): string | null {
+  const list = read();
+  const entry = list.find((c) => c.slug === slug && c.child === child && c.at === at);
+  if (!entry) return null;
+  let next = to;
+  while (list.some((c) => c !== entry && c.slug === slug && c.child === child && c.at === next)) {
+    next = new Date(Date.parse(next) - 1000).toISOString();
+  }
+  entry.at = next;
+  write(list);
+  return next;
+}
+
 /** Completion counts per child within the last `days` (recent momentum). */
 export function recentDoneByChild(days = 30): Record<string, number> {
   const cutoff = Date.now() - days * 24 * 60 * 60 * 1000;
